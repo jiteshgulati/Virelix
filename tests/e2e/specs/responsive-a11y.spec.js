@@ -3,7 +3,7 @@ const AxeBuilder = require("@axe-core/playwright").default;
 const { unique, signInAs, signInOwner, noHorizontalOverflow, csrfHeaders } = require("./helpers");
 
 const WIDTHS = [1920, 1440, 1024, 768, 390, 320];
-const PAGES = ["/", "/search?q=inverted%20index", "/search?q=index&tab=overview", "/documents/doc-9150e1b0da", "/history", "/saved", "/collections", "/files", "/settings/appearance", "/help", "/admin", "/admin/documents", "/admin/index", "/admin/users", "/owner/admins", "/owner/platform"];
+const PAGES = ["/", "/search?q=inverted%20index", "/search?q=index&tab=overview", "/documents/doc-9150e1b0da", "/history", "/saved", "/collections", "/files", "/settings/appearance", "/help", "/admin", "/admin/documents", "/admin/index", "/admin/users", "/admin/analytics", "/owner/admins", "/owner/platform"];
 
 test.describe("Responsive layouts", () => {
   for (const width of WIDTHS) {
@@ -68,7 +68,7 @@ test.describe("Accessibility", () => {
         await fetch("/api/me/prefs", { method: "PATCH", headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf }, body: JSON.stringify({ theme: t, motion: "reduce" }) });
       }, theme);
       const problems = [];
-      for (const path of ["/", "/search?q=inverted%20index", "/search?q=index&tab=overview", "/documents/doc-9150e1b0da", "/settings/appearance", "/admin/documents", "/owner/admins"]) {
+      for (const path of ["/", "/search?q=inverted%20index", "/search?q=index&tab=overview", "/documents/doc-9150e1b0da", "/settings/appearance", "/settings/privacy", "/admin/documents", "/admin/analytics?dataset=benchmark", "/owner/admins", "/owner/platform"]) {
         await page.goto(path);
         await page.waitForLoadState("networkidle");
         await page.waitForTimeout(250);

@@ -91,8 +91,14 @@ test("documentation screenshots", async ({ page, browser }) => {
   await shot(page, "17-admin-documents");
   await page.goto("/admin/users");
   await shot(page, "18-admin-users");
-  await page.goto("/admin/analytics");
+  // Search analytics from a real benchmark trace (fixed, non-sensitive queries).
+  await page.request.post("/api/admin/analytics/benchmark", { headers, data: { repetitions: 3 } });
+  await page.goto("/admin/analytics?dataset=benchmark");
+  await page.locator("img[data-chart]").first().waitFor();
+  await page.evaluate(() => Promise.all([...document.querySelectorAll("img[data-chart]")].map((i) => i.decode().catch(() => {}))));
   await shot(page, "19-admin-analytics");
+  await page.locator("#df-h").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(OUT, "19b-admin-analytics-document-frequency.png") });
   await page.goto("/admin/system");
   await shot(page, "20-admin-system");
 

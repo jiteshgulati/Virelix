@@ -65,8 +65,11 @@ test.describe("Administration", () => {
 
   test("analytics, quality and system pages are truthful", async ({ page }) => {
     await page.goto("/admin/analytics");
-    await expect(page.getByText("No analytics data yet.")).toBeVisible();
-    await expect(page.locator("canvas, svg.chart")).toHaveCount(0);
+    // A fresh installation has collected nothing: no usage figures or charts, only the index profile.
+    await expect(page.getByRole("heading", { name: "Usage collection is off" })).toBeVisible();
+    await expect(page.locator(".vx-figures .figure").first()).toHaveText("0");
+    await expect(page.locator("img[data-chart]")).toHaveCount(1);
+    await expect(page.locator("img[data-chart]")).toHaveAttribute("src", /document-frequency/);
     await page.goto("/admin/quality");
     await expect(page.getByLabel("Precision@5 not computed")).toHaveText("—");
     await page.goto("/admin/system");

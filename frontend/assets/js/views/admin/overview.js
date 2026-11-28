@@ -39,6 +39,18 @@ export default async function overview(root, ctx) {
             <div><dt>Last built</dt><dd>${s ? `${datetime(s.built_at)} · ${s.build_ms} ms` : "—"}</dd></div>
             <div><dt>Ranking</dt><dd>${d.index.retrieval_enabled ? "Term frequency (sum of query-term occurrences)" : "Unavailable until the index is built"}</dd></div>
           </dl><a class="vx-btn mt-3" href="/admin/index">${icon("index", "sm")} Manage index</a></div></section>
+        <section class="vx-panel"><div class="vx-panel-head"><h2 class="section-title">Search activity</h2>${d.search.available ? html`<span class="meta">usage · all time</span>` : ""}</div>
+          <div class="vx-panel-body">${!d.search.available
+            ? html`<p class="meta">Search analytics needs pandas and matplotlib on the server (<span class="mono">python -m pip install -r requirements.txt</span>).</p>`
+            : html`<dl class="vx-ledger">
+              <div><dt>Recorded searches</dt><dd class="tabular">${num(d.search.searches)} <span class="meta">${d.search.collection_enabled ? "· collection on" : "· collection off"}</span></dd></div>
+              <div><dt>Mean response</dt><dd class="tabular">${d.search.mean_latency_ms === null ? "—" : `${d.search.mean_latency_ms.toFixed(2)} ms`}</dd></div>
+              <div><dt>No-result searches</dt><dd class="tabular">${d.search.zero_result_rate === null ? "—" : `${(d.search.zero_result_rate * 100).toFixed(1)}%`}</dd></div>
+              <div><dt>Benchmark trace</dt><dd class="tabular">${plural(d.search.benchmark_events, "search", "searches")}</dd></div>
+            </dl>`}
+            <a class="vx-btn mt-3" href="/admin/analytics">${icon("chart", "sm")} Open search analytics</a></div></section>
+      </div>
+      <div class="vx-split">
         <section class="vx-panel"><div class="vx-panel-head"><h2 class="section-title">Corpus health</h2></div>
           <div class="vx-panel-body vx-stack">
             ${d.corpus.skipped.length ? html`<ul class="vx-list mx-0">${d.corpus.skipped.slice(0, 6).map((f) => html`<li class="px-0"><div class="grow"><div class="mono">${f.filename}</div><div class="sub">${f.reason.replace("_", " ")}${f.detail ? ` · ${f.detail}` : ""}</div></div></li>`)}</ul>`
@@ -50,7 +62,7 @@ export default async function overview(root, ctx) {
         ${[["/admin/documents", "folder", "Global documents", "Upload, preview and remove shared .txt files."],
            ["/admin/index", "index", "Index management", "Inspect vocabulary and postings; rebuild."],
            ["/admin/users", "users", "Users", "Find accounts, suspend or reactivate members."],
-           ["/admin/analytics", "chart", "Search analytics", "Aggregate search analysis. Not available yet."],
+           ["/admin/analytics", "chart", "Search analytics", "Query volume, top terms, response times and document frequency."],
            ["/admin/quality", "target", "Search quality", "Retrieval evaluation. No evaluation data yet."],
            ["/admin/system", "monitor", "System", "Process, storage and email status."],
            ...(owner ? [["/owner/admins", "key", "Admin management", "Invite and remove Admins."]] : [])]
