@@ -174,6 +174,21 @@ reachable through administration endpoints. Admins and the Owner can't see other
 attachments in search, vocabulary or postings. Results from both indexes are merged by score,
 because each score is a plain count within one document.
 
+## 8b. Search telemetry
+
+```
+GET /api/search?…&record=1&event=<submission id>
+  └─ App.h_search ── SearchService.search (timed with perf_counter) ── results returned
+        └─ AnalyticsService.record_search ── eligibility: submission ID · Owner switch · member opt-in ·
+                                             no private index read ── EventLog.append (JSON Lines)
+data/analytics/usage_events.jsonl      opted-in shared-corpus searches (no account data)
+data/analytics/benchmark_events.jsonl  controlled query set (scripts/benchmark_trace.py or the dashboard)
+```
+
+`backend/telemetry/` holds the event schema, the append-only store (one lock, ID de-duplication,
+damaged-line tolerance, retention pruning) and the benchmark runner. `backend/services/analytics.py`
+applies the collection policy and owns the Owner/Admin operations. Full policy, schema and timing
+definition: [search-analytics.md](search-analytics.md).
 
 ## 9. Roles and permissions
 
@@ -196,10 +211,11 @@ See [api.md](api.md). Errors always have the shape `{"error": {"code", "message"
 | User ↔ user | Every workspace query is keyed by the session's user ID; foreign IDs return `404` |
 | Files | Safe basenames, `.txt` only, size limits, NUL/binary rejection; attachments stored per user outside `frontend/` |
 | Static serving | Only `frontend/assets/*` with allow-listed extensions; resolved path must stay inside `frontend/` |
+| Search telemetry | No account data in events; searches that read a private index are never logged; Admins get aggregates only; raw export, switching and deletion are Owner-only and audited |
 | Dev mailbox | Development mode only; loopback *socket* address (Host and forwarded headers ignored); console-printed developer key required; not linked from the UI |
 
 ## 12. Future integration points
 
-- **Week 3:** a query-log writer at the `h_search` boundary; `analysis/` with pandas and matplotlib; charts on `/admin/analytics`.
+- **Week 3:** query telemetry at the `h_search` boundary (section 8b); `analysis/` with pandas and matplotlib; charts on `/admin/analytics`.
 - **Week 4:** `data/evaluation/judgments.json`, an evaluation script, and metrics on `/admin/quality`.
 - **After Week 4:** an email provider behind `DevMailbox.send`; AI Answers, Research Mode, semantic or hybrid search behind the existing entry points.

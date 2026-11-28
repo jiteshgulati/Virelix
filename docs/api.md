@@ -32,7 +32,7 @@ Base path `/api`. JSON in, JSON out (`Content-Type: application/json`). Uploads 
 | `GET /me` | user | Profile, prefs, unread count. `role` is the *effective* role (an Owner shows as `admin` while governance is locked by a configuration conflict) |
 | `PATCH /me` | user | `{name}` |
 | `POST /me/password` | user | `{current_password, new_password, confirm_password}`; other sessions revoked; 5 wrong current passwords → `429` for 15 min |
-| `PATCH /me/prefs` | user | Any of: `theme` (light·dark·oled·system), `accent`, `text_size`, `density`, `sidebar`, `motion`, `save_history`, `default_mode`, `per_page` (10·20·30), `default_sources`, `show_excerpts`, `show_matched_terms`, `notify_*`. Unknown keys → 400 |
+| `PATCH /me/prefs` | user | Any of: `theme` (light·dark·oled·system), `accent`, `text_size`, `density`, `sidebar`, `motion`, `save_history`, `share_search_analytics`, `default_mode`, `per_page` (10·20·30), `default_sources`, `show_excerpts`, `show_matched_terms`, `notify_*`. Unknown keys → 400 |
 | `GET /me/sessions` · `DELETE /me/sessions/{id}` · `POST /me/sessions/revoke-others` | user | Session management |
 | `GET /notifications` · `POST /notifications/read {ids?}` · `DELETE /notifications` | user | In-app only |
 
@@ -94,6 +94,21 @@ Base path `/api`. JSON in, JSON out (`Content-Type: application/json`). Uploads 
 | `GET /owner/admins` · `POST /owner/admins/{id}/remove` | Remove Admin access |
 | `GET /owner/platform` | Ownership (masked `OWNER_EMAIL`, `state.conflict`), security posture, capability availability |
 | `GET /owner/audit?limit=` | Privileged-action log, newest first |
+
+## Search telemetry
+
+Policy, schema and counting rules: [search-analytics.md](search-analytics.md).
+
+| Method & path | Auth | Notes |
+|---|---|---|
+| `GET /search` with `record=1&event=<id>` | user | `event` is a 32-hex (or UUID) submission ID. The search is logged only if the Owner has enabled collection, the member opted in (`share_search_analytics` preference) and no private index was read. Duplicate IDs are stored once |
+| `GET /analytics/notice` | user | `{collection_enabled, retention_days, collected[], not_collected[], visible_to, opted_in}` |
+| `GET /admin/analytics/policy` | admin | `{collection_enabled, changed_at, retention_days, opted_in_members, datasets{usage,benchmark}{events,bytes,updated_at,version}, benchmark_runs, write_failures, timing_scope, storage}` |
+| `POST /admin/analytics/benchmark` | admin | `{repetitions: 1–10}` (default 3) → `201` run record (environment, corpus and vocabulary size, timing scope) · `400 validation_error` |
+| `GET /admin/analytics/benchmark/runs` | admin | `{runs[]}` newest first |
+| `POST /owner/analytics/collection` | owner | `{enabled: bool}` → policy · audited |
+| `POST /owner/analytics/reset` | owner | `{dataset: usage·benchmark}` → `{dataset, removed}` · audited |
+| `GET /owner/analytics/export/raw.csv` | owner | `dataset=usage·benchmark` → `text/csv` attachment, no account data, formula-like cells prefixed with `'` · audited |
 
 ## Development only
 
