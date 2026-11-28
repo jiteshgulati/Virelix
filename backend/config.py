@@ -67,6 +67,7 @@ class Config:
     reset_token_minutes: int = 30
     invite_hours: int = 72
     register_rate_limit: int = 20               # sign-ups per client address per hour
+    analytics_retention_days: int = 90           # search telemetry older than this is deleted
     quiet: bool = False
     extra: dict = field(default_factory=dict)
 
@@ -103,6 +104,7 @@ def from_env(**overrides) -> Config:
         public_base_url=os.environ.get("VIRELIX_PUBLIC_URL", ""),
         quiet=_bool("VIRELIX_QUIET", False),
         register_rate_limit=int(os.environ.get("VIRELIX_REGISTER_RATE_LIMIT", "20")),
+        analytics_retention_days=min(3650, max(1, int(os.environ.get("VIRELIX_ANALYTICS_RETENTION_DAYS", "90")))),
     )
     for key, value in overrides.items():
         setattr(cfg, key, value)

@@ -24,7 +24,7 @@ PREF_CHOICES = {
     "motion": {"system", "reduce", "full"},
     "default_mode": {"all", "any", "phrase"},
 }
-PREF_BOOLS = {"save_history", "show_excerpts", "show_matched_terms", "notify_security", "notify_roles", "notify_corpus"}
+PREF_BOOLS = {"save_history", "share_search_analytics", "show_excerpts", "show_matched_terms", "notify_security", "notify_roles", "notify_corpus"}
 SOURCES = {"corpus", "attachments"}
 MAX_HISTORY = 300
 MAX_SAVED = 500

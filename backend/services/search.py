@@ -50,6 +50,7 @@ class SearchService:
         page = max(1, min(page, pages))
         window = hits[(page - 1) * per_page: page * per_page]
         results = [self._result_view(h, docs[h.source][h.doc_id], query) for h in window]
+        elapsed_ms = (time.perf_counter() - started) * 1000
         return {
             "query": query.raw,
             "terms": list(query.terms),
@@ -64,7 +65,11 @@ class SearchService:
             "ranking": "term_frequency",
             "method": engine.RANKING_METHOD,
             "results": results,
-            "response_time_ms": round((time.perf_counter() - started) * 1000, 2),
+            "response_time_ms": round(elapsed_ms, 2),
+            # Internal: the unrounded measurement and token count for search telemetry. The search
+            # handler removes both before responding.
+            "elapsed_ms": elapsed_ms,
+            "token_count": len(query.tokens),
         }
 
     @staticmethod

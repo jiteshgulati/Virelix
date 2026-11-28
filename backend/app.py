@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 from backend import __version__
 from backend import security as sec
 from backend.search.engine import QueryError
+from backend.services.analytics import AnalyticsService
 from backend.services.auth import DEFAULT_PREFS, AuthService
 from backend.services.common import Auditor, Notifier, forbidden, has_role, iso, now, public_user
 from backend.services.corpus import CorpusService
@@ -58,6 +59,7 @@ class App:
         self.corpus = CorpusService(cfg, self.db, self.audit)
         self.ws = WorkspaceService(cfg, self.db, self.corpus)
         self.search = SearchService(self.corpus, self.ws)
+        self.analytics = AnalyticsService(cfg, self.db, self.corpus, self.ws, self.search, self.audit)
         self.owner_state = self.auth.reconcile_owner()
         self.router = Router()
         self._routes()
@@ -138,6 +140,7 @@ class App:
         r("GET", "/api/search", self.h_search)
         r("GET", "/api/search/overview", self.h_overview)
         r("GET", "/api/search/facets", self.h_facets)
+        r("GET", "/api/analytics/notice", self.h_analytics_notice)
         r("GET", "/api/documents/{doc_id}", self.h_document)
         # workspace
         r("GET", "/api/attachments", self.h_att_list)
@@ -178,6 +181,9 @@ class App:
         r("POST", "/api/admin/users/{uid}/suspend", self.h_user_suspend, auth="admin")
         r("POST", "/api/admin/users/{uid}/reactivate", self.h_user_reactivate, auth="admin")
         r("GET", "/api/admin/system", self.h_system, auth="admin")
+        r("GET", "/api/admin/analytics/policy", self.h_analytics_policy, auth="admin")
+        r("POST", "/api/admin/analytics/benchmark", self.h_analytics_benchmark, auth="admin")
+        r("GET", "/api/admin/analytics/benchmark/runs", self.h_analytics_runs, auth="admin")
         # owner
         r("GET", "/api/owner/invitations", self.h_invites, auth="owner")
         r("POST", "/api/owner/invitations", self.h_invite, auth="owner")
@@ -187,6 +193,9 @@ class App:
         r("POST", "/api/owner/admins/{uid}/remove", self.h_admin_demote, auth="owner")
         r("GET", "/api/owner/platform", self.h_platform, auth="owner")
         r("GET", "/api/owner/audit", self.h_audit, auth="owner")
+        r("POST", "/api/owner/analytics/collection", self.h_analytics_collection, auth="owner")
+        r("POST", "/api/owner/analytics/reset", self.h_analytics_reset, auth="owner")
+        r("GET", "/api/owner/analytics/export/raw.csv", self.h_analytics_raw_export, auth="owner")
 
     # --------------------------------------------------------------- helpers
     def _me(self, ctx: Ctx) -> dict:
@@ -363,10 +372,42 @@ class App:
         result["sources"] = sources
         result["categories"] = categories
         if q.get("record") == "1":
+            # Search telemetry: only a submission (record=1) that carries its event ID can be logged;
+            # eligibility, consent and privacy rules live in AnalyticsService.record_search.
+            self.analytics.record_search(ctx.user, result, sources=sources, categories=categories, event_id=q.get("event"))
+        result.pop("elapsed_ms", None)
+        result.pop("token_count", None)
+        if q.get("record") == "1":
             self.ws.record_search(ctx.user, {"query": result["query"], "mode": result["mode"], "sort": result["sort"], "sources": sources,
                                              "categories": categories, "category_tab": (q.get("tab") or "all")[:20],
                                              "result_count": result["total"]})
         return result
+
+    # ------------------------------------------------------------ analytics
+    def h_analytics_notice(self, ctx):
+        return {**self.analytics.notice(), "opted_in": bool((ctx.user.get("prefs") or {}).get("share_search_analytics"))}
+
+    def h_analytics_policy(self, ctx):
+        return self.analytics.policy()
+
+    def h_analytics_benchmark(self, ctx):
+        body = ctx.req.json() if ctx.req.body else {}
+        return json_response(self.analytics.run_benchmark(ctx.user, body.get("repetitions", 3)), 201)
+
+    def h_analytics_runs(self, ctx):
+        return {"runs": list(reversed(self.analytics.benchmark_runs()))}
+
+    def h_analytics_collection(self, ctx):
+        return self.analytics.set_collection(ctx.user, ctx.req.json().get("enabled"))
+
+    def h_analytics_reset(self, ctx):
+        return self.analytics.reset(ctx.user, ctx.req.json().get("dataset"))
+
+    def h_analytics_raw_export(self, ctx):
+        text, filename = self.analytics.export_raw_csv(ctx.req.query.get("dataset", "usage"))
+        self.audit.log(ctx.user, "analytics.raw_export", ctx.req.query.get("dataset", "usage"))
+        return Response(body=text.encode("utf-8-sig"), content_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "no-store"})
 
     def h_overview(self, ctx):
         q = ctx.req.query
@@ -634,7 +675,9 @@ class App:
                  "detail": "Inverted-index retrieval ranked by term frequency (sum of query-term occurrences)."},
                 {"name": "Extractive overview", "available": True, "detail": "Quotes sentences from matching documents with references."},
                 {"name": "Document index", "available": True, "detail": "Built automatically, rebuilt on every corpus change, inspectable by administrators."},
-                {"name": "Search analytics", "available": False, "detail": "No aggregate query data is collected."},
+                {"name": "Search telemetry", "available": True,
+                 "detail": ("Collecting opted-in shared-corpus searches." if self.analytics.collection_enabled()
+                            else "Usage collection is off; controlled benchmark traces only.")},
                 {"name": "Search evaluation", "available": False, "detail": "No relevance judgments exist."},
                 {"name": "Email delivery", "available": False,
                  "detail": "Development mailbox only (local server console)." if self.cfg.dev_mailbox else "No provider configured."},

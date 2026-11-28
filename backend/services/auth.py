@@ -14,6 +14,7 @@ DEFAULT_PREFS = {
     "sidebar": "expanded",        # expanded | collapsed
     "motion": "system",           # system | reduce | full
     "save_history": True,
+    "share_search_analytics": False,  # opt-in: contribute shared-corpus searches to Search Analytics
     "default_mode": "any",        # any | all | phrase; any = a document matches if it contains at least one query term
     "per_page": 10,
     "default_sources": ["corpus", "attachments"],
