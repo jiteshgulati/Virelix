@@ -1,0 +1,27 @@
+{
+  "run_id": "run_11237c7627ef",
+  "started_at": "2026-11-28T17:53:16.514Z",
+  "finished_at": "2026-11-28T17:53:16.892Z",
+  "queries_in_set": 26,
+  "repetitions": 3,
+  "events": 78,
+  "corpus_documents": 31,
+  "vocabulary_size": 2073,
+  "total_tokens": 7285,
+  "index_generation": 1,
+  "per_page": 10,
+  "timing_scope": "SearchService.search, timed with time.perf_counter(): query parsing and normalisation, posting-list retrieval, scoring, filtering, sorting, pagination and snippet generation for the returned page. It excludes the network, the session lookup and JSON serialisation.",
+  "environment": {
+    "python": "3.14.4",
+    "implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.18.33.2-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "processor": null,
+    "cpu_count": 16,
+    "timer": "time.perf_counter()",
+    "timer_resolution_s": 1e-09
+  },
+  "recorded_at": "2026-11-28T17:53:16+00:00",
+  "stored_events": 78
+}

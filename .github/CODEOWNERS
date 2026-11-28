@@ -18,7 +18,6 @@
 /docs/roles-and-onboarding.md       @jiteshgulati
 /.gitignore                         @jiteshgulati
 /.env.example                       @jiteshgulati
-/requirements.txt                   @jiteshgulati
 
 # Interface, documents, data and evaluation (Chaitain)
 /frontend/                          @chaitanya-gupta-07
@@ -29,6 +28,9 @@
 /corpus/                            @chaitanya-gupta-07
 /scripts/corpus_inventory.py        @chaitanya-gupta-07
 /analysis/                          @chaitanya-gupta-07
+/requirements.txt                   @chaitanya-gupta-07
+/frontend/assets/js/views/admin/analytics.js @chaitanya-gupta-07
+/tests/backend/test_analysis.py     @chaitanya-gupta-07
 /tests/backend/test_loader.py       @chaitanya-gupta-07
 /tests/backend/test_preprocess.py   @chaitanya-gupta-07
 /tests/e2e/                         @chaitanya-gupta-07
@@ -42,6 +44,12 @@
 /backend/search/overview.py         @jiteshgulati @chaitanya-gupta-07
 /backend/services/search.py         @jiteshgulati @chaitanya-gupta-07
 /backend/services/corpus.py         @jiteshgulati @chaitanya-gupta-07
+/backend/services/analytics_reports.py @jiteshgulati @chaitanya-gupta-07
+/tests/backend/test_analytics_api.py @jiteshgulati @chaitanya-gupta-07
+/docs/search-analytics.md           @jiteshgulati @chaitanya-gupta-07
+/docs/analytics/                    @jiteshgulati @chaitanya-gupta-07
+/docs/week3-checklist.md            @jiteshgulati @chaitanya-gupta-07
+/docs/week4-handoff.md              @jiteshgulati @chaitanya-gupta-07
 /tests/backend/test_search_api.py   @jiteshgulati @chaitanya-gupta-07
 /tests/backend/test_api_workspace.py @jiteshgulati @chaitanya-gupta-07
 /docs/test-results.md               @jiteshgulati @chaitanya-gupta-07

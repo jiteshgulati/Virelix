@@ -29,11 +29,12 @@ library and a vanilla HTML/CSS/JavaScript front end, with no packages and no bui
 | Workspace | Search history, saved results and previews, collections, private `.txt` attachments (24 h) searched through a private per-user index, in-app notifications |
 | Accounts | Registration, email verification, sign-in with throttling, remember me, password reset and change, session management |
 | Administration | Corpus overview, global documents (upload, preview, bulk removal), inverted-index status, inspection and rebuild, user suspension, system status |
-| Governance | Admin invitations (email-bound, expiring, single use), Admin removal, audit log, ownership status |
+| Search analytics | Opt-in query telemetry (Owner switch + member consent; no account data; private searches never logged); pandas analysis of volume, top searched terms, success rate and latency (mean, median, p95); document frequency and a Zipf-like log–log fit of the shared index; three matplotlib figures; activity per day; date periods; CSV and PNG exports; controlled benchmark traces |
+| Governance | Admin invitations (email-bound, expiring, single use), Admin removal, audit log, ownership status, search-analytics collection, deletion and raw export |
 | Appearance | Light (default), dark, OLED and system themes; six accents; text size, density, sidebar and motion preferences; responsive from 320 px |
 
 **Not available yet**, and labelled as such in the app: AI Answers, Research Mode,
-voice search, web/academic/code/media sources, search analytics, search-quality metrics and email delivery.
+voice search, web/academic/code/media sources, search-quality metrics and email delivery.
 
 ## Technology
 
@@ -43,6 +44,7 @@ voice search, web/academic/code/media sources, search analytics, search-quality 
 | Storage | JSON files with atomic writes and per-store locks; the sample corpus as `.txt` files |
 | Search engine | Custom loader, preprocessing pipeline and inverted index (`dict[term, dict[doc_id, Posting]]`) |
 | Frontend | HTML5, CSS3, Bootstrap 5.3 (vendored), vanilla JavaScript ES modules, no bundler |
+| Analysis | pandas and matplotlib (Search analytics only; see `requirements.txt`) |
 | Testing | `unittest` (backend), Playwright and axe-core (browser, development only) |
 
 ## Architecture
@@ -56,8 +58,12 @@ backend/app.py      route table · session resolution · CSRF and role checks ·
    ├── services/auth.py        accounts, sessions, verification, reset, Owner designation
    ├── services/governance.py  Admin invitations, Admin removal, suspension
    ├── services/workspace.py   history, saved items, collections, attachments, preferences
-   └── services/corpus.py      shared corpus and index lifecycle
-backend/search/     loader.py · preprocess.py · index.py · engine.py · overview.py
+   ├── services/corpus.py      shared corpus and index lifecycle
+   ├── services/analytics.py   search telemetry policy, benchmark runs, retention, raw export
+   └── services/analytics_reports.py   cached analysis snapshots, charts and CSV for the dashboard
+backend/search/     loader.py · preprocess.py · index.py · engine.py · overview.py · snippets.py
+backend/telemetry/  events.py (schema) · store.py (JSON Lines log) · benchmark.py (controlled query set)
+analysis/           pandas analysis and matplotlib figures (records · terms · docfreq · zipf · performance · charts · report)
 backend/storage.py  atomic JSON stores in data/   ·   corpus/ sample documents
 ```
 
@@ -65,7 +71,7 @@ Details: [docs/architecture.md](docs/architecture.md) · [docs/api.md](docs/api.
 
 ## Getting started
 
-Requirements: **Python 3.11 or newer**. Nothing to install, and no WSL, Docker or Node.js is needed to run Virelix.
+Requirements: **Python 3.11 or newer**. Search and every page except Search analytics run on the standard library alone; Search analytics needs pandas and matplotlib (`requirements.txt`). No WSL, Docker or Node.js is needed.
 
 **Windows** (PowerShell or Command Prompt)
 
@@ -73,6 +79,7 @@ Requirements: **Python 3.11 or newer**. Nothing to install, and no WSL, Docker o
 git clone https://github.com/jiteshgulati/Virelix.git
 cd Virelix
 copy .env.example .env     # then edit .env: set OWNER_EMAIL to the address that should own this installation
+py -m pip install -r requirements.txt   # pandas and matplotlib, for Search analytics
 py run.py                  # or: python run.py   →  http://localhost:8000
 ```
 
@@ -82,6 +89,7 @@ py run.py                  # or: python run.py   →  http://localhost:8000
 git clone https://github.com/jiteshgulati/Virelix.git
 cd Virelix
 cp .env.example .env      # then edit .env: set OWNER_EMAIL
+python3 -m pip install -r requirements.txt   # pandas and matplotlib (a virtual environment is recommended)
 python3 run.py            # →  http://localhost:8000
 ```
 
@@ -98,6 +106,7 @@ corpus status, Owner status and, in development mode, where verification links a
 | `VIRELIX_SECURE_COOKIES` | `0` | Set to `1` behind HTTPS |
 | `VIRELIX_DATA_DIR` / `VIRELIX_CORPUS_DIR` | `data/`, `corpus/` | Storage locations |
 | `VIRELIX_DEV_MAILBOX_KEY` | random per start | Key for the developer mailbox page |
+| `VIRELIX_ANALYTICS_RETENTION_DAYS` | `90` | Search-analytics events older than this are deleted |
 | `VIRELIX_SECRET_KEY` | unset | Reserved; nothing is signed with it yet |
 
 Real environment variables take precedence over `.env`. Both `.env` and `data/` are git-ignored and
@@ -112,8 +121,8 @@ never leave your machine. Only one server may use a data folder at a time.
 | | Member | Admin | Owner |
 |---|:-:|:-:|:-:|
 | Search, documents, own workspace and settings | ✅ | ✅ | ✅ |
-| Administration: corpus, index, users, system | ⛔ | ✅ | ✅ |
-| Governance: Admin invitations and removal, audit log | ⛔ | ⛔ | ✅ |
+| Administration: corpus, index, users, system, aggregate search analytics | ⛔ | ✅ | ✅ |
+| Governance: Admin invitations and removal, audit log, analytics collection, deletion and raw export | ⛔ | ⛔ | ✅ |
 | Another person's private data | ⛔ | ⛔ | ⛔ |
 
 One shared installation has exactly one Owner; ownership never transfers automatically. See
@@ -128,6 +137,22 @@ One shared installation has exactly one Owner; ownership never transfers automat
 5. **Ranking.** `Score(d, q) = Σ tf(t, d)` over the query's distinct words, so a document mentioning "python" three times and "programming" twice scores 5 for `python programming`. Repeating a query word doesn't change any score. Equal scores are ordered by title, then document ID. Sorting and filters apply to the full result set before pagination.
 6. **Snippets.** For each result on the page, the 160–240 character passage containing the most distinct query words is shown, cut at sentence or word boundaries with the words highlighted. When the words only occur in the title, the document's opening is shown instead.
 
+## Search analytics
+
+* **What is recorded.** Nothing, until the Owner switches collection on *and* a member opts in under
+  *Settings → Privacy*. Then each submitted shared-corpus search adds one event (query, normalised
+  terms, mode, result count, measured backend time, UTC timestamp) to `data/analytics/`. No account
+  data is stored, and a search that read a member's private files is never recorded. Paging,
+  sorting, filters and reloads don't create events.
+* **Benchmark traces.** `scripts/benchmark_trace.py` (or *Collect benchmark trace* on the dashboard)
+  runs a fixed, non-sensitive set of 26 queries through the real engine and records the same fields,
+  labelled separately from usage.
+* **Analysis.** pandas computes volume, unique queries, top searched terms, success rate and
+  latency (mean, median, p95); document frequency comes from the shared index's posting lists and is
+  fitted on log–log axes to explore a Zipf-like distribution. matplotlib draws the three figures.
+* **Access.** Admins see aggregates; only the Owner can export individual queries, switch collection
+  or delete data. Everything is defined in [docs/search-analytics.md](docs/search-analytics.md).
+
 ## Screenshots
 
 | | |
@@ -135,6 +160,7 @@ One shared installation has exactly one Owner; ownership never transfers automat
 | ![Ranked results](docs/screenshots/04-search-results.png) Ranked results | ![Extractive overview](docs/screenshots/06-extractive-overview.png) Extractive overview |
 | ![Document viewer](docs/screenshots/08-document-viewer.png) Document viewer | ![Index management](docs/screenshots/15-admin-index.png) Index management |
 | ![Admin management](docs/screenshots/21-owner-admin-management.png) Admin management | ![Dark theme](docs/screenshots/23-dark-search.png) Dark theme |
+| ![Search analytics](docs/screenshots/19-admin-analytics.png) Search analytics | ![Document frequency and log–log fit](docs/screenshots/19b-admin-analytics-document-frequency.png) Document frequency and log–log fit |
 
 All screenshots are in [docs/screenshots/](docs/screenshots/) and are generated from synthetic accounts with `npx playwright test screenshots`.
 
@@ -142,6 +168,9 @@ All screenshots are in [docs/screenshots/](docs/screenshots/) and are generated 
 
 ```bash
 python3 -m unittest discover -s tests/backend -t .     # backend (Windows: py -m unittest discover -s tests/backend -t .)
+                                                       # analysis tests skip unless pandas and matplotlib are installed
+python3 scripts/benchmark_trace.py                     # controlled benchmark trace (isolated data folder)
+python3 -m analysis --events analysis/output/benchmark/benchmark_events.jsonl --dataset benchmark
 cd tests/e2e && npm ci && npx playwright install chromium
 npx playwright test                                    # browser; isolated server on port 8799
 python3 scripts/smoke_test.py                          # start-up smoke test (from the project root)
@@ -167,10 +196,10 @@ backend/                  server, routing, security, storage, services, search e
 frontend/                 index.html, CSS, ES-module JavaScript, vendored Bootstrap and fonts
 corpus/                   31 sample .txt documents + inventory.json
 data/                     runtime data (git-ignored)
-analysis/                 reserved for query analysis
-scripts/                  corpus_inventory.py · owner_recovery.py · smoke_test.py
+analysis/                 query-log analysis (pandas) and figures (matplotlib); python -m analysis
+scripts/                  benchmark_trace.py · corpus_inventory.py · owner_recovery.py · smoke_test.py
 tests/backend/  tests/e2e/
-docs/                     architecture, API, roles, design system, team, test results, screenshots
+docs/                     architecture, API, search analytics, roles, design system, team, test results, screenshots
 ```
 
 ## Development workflow
@@ -215,8 +244,10 @@ query analytics; evaluation and delivery. Academic planning stays separate from 
 - [Week 1 acceptance checklist](docs/week1-checklist.md)
 - [Limitations and Week 2 handoff](docs/week2-handoff.md) (the Week 1 plan for Week 2)
 - [Week 2 acceptance checklist](docs/week2-checklist.md)
-- [Week 3 handoff](docs/week3-handoff.md)
-- [Analysis plan](analysis/README.md)
+- [Week 3 handoff](docs/week3-handoff.md) (the Week 2 plan for Week 3)
+- [Week 3 acceptance checklist](docs/week3-checklist.md)
+- [Week 4 handoff](docs/week4-handoff.md)
+- [Search analytics: telemetry, privacy and analysis](docs/search-analytics.md)
 - [Team responsibilities by milestone](docs/team-responsibilities.md)
 
 **Development assistance.** AI-based coding assistance was used during development of this project.

@@ -1,0 +1,16 @@
+metric,value
+searches,78
+unique_queries,25
+with_results,69
+zero_results,9
+success_rate,0.8846153846153846
+zero_result_rate,0.11538461538461539
+p95_method,"pandas Series.quantile(0.95, interpolation='linear')"
+latency_ms_mean,4.727729487179487
+latency_ms_median,3.49055
+latency_ms_p95,11.45452
+latency_ms_min,0.015
+latency_ms_max,13.788
+latency_ms_sample_size,78
+range,All time
+timezone,UTC

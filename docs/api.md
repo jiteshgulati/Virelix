@@ -109,26 +109,8 @@ Policy, schema and counting rules: [search-analytics.md](search-analytics.md).
 | `POST /owner/analytics/collection` | owner | `{enabled: bool}` → policy · audited |
 | `POST /owner/analytics/reset` | owner | `{dataset: usage·benchmark}` → `{dataset, removed}` · audited |
 | `GET /owner/analytics/export/raw.csv` | owner | `dataset=usage·benchmark` → `text/csv` attachment, no account data, formula-like cells prefixed with `'` · audited |
-
-## Development only
-
-| Method & path | Notes |
-|---|---|
-| `GET /dev/mailbox` · `DELETE /dev/mailbox` | Requires development mode (otherwise `404`), a loopback socket address (otherwise `403`; `Host`/`X-Forwarded-*` ignored) **and** header `X-Dev-Mailbox-Key` matching the key printed at start-up (otherwise `403 dev_key_required`) |
-
-## Ranking
-
-`score` is `Σ tf(t, d)` over the query's distinct normalised terms: the number of times those
-words occur in the document's title and body. It isn't a percentage, probability or confidence.
-`term_frequencies` shows the parts of the sum, so `score == sum(term_frequencies.values())` for
-every result. Results are ordered by score (descending), then case-folded title, then `doc_id`.
-Candidates come from posting lists (union for `any`, intersection for `all`, intersection plus
-a positional check for `phrase`). Filtering and sorting apply to the full result set before
-pagination.
-
-`response_time_ms` is measured with a monotonic clock from query parsing to the finished
-response body (not including network time).
-
-Shared-corpus results and the caller's own attachments (`source: "attachment"`) are ranked
-together. Attachments are indexed per member, in memory, and are never visible to anyone else,
-including Admins and the Owner.
+| `GET /admin/analytics/summary` | admin | `dataset=usage·benchmark`, `range=7d·30d·all·custom`, `from`/`to` (`YYYY-MM-DD`). Snapshot from the pandas pipeline: `summary` (searches, unique_queries, with/zero results, success and zero-result rates, latency mean/median/p95/min/max, sample size), `top_terms`, `activity`, `latency_histogram`, `modes`, `records`, `index`, `document_frequency` (fits for df and cf), `range`, `freshness`, `policy`; `by_query_class` for benchmark data · `400 invalid_range` · `503 analysis_unavailable` without pandas/matplotlib |
+| `GET /admin/analytics/document-frequency` | admin | `q`, `sort=rank·term·df·cf`, `order`, `page`, `per_page` (5–100) → `{items[{rank, term, df, cf}], total, page, pages, index}` (shared index only) |
+| `GET /admin/analytics/charts/{top-terms·document-frequency·latency}` | admin | `image/png` (matplotlib); `download=1` for an attachment · `404 no_data` when there is nothing to plot |
+| `GET /admin/analytics/export/{top_terms·query_terms·activity·performance·document_frequency}.csv` | admin | Aggregate CSV for the period; never contains individual queries |
+| `GET /admin/overview` | admin | Also returns `search` `{available, searches, mean_latency_ms, zero_result_rate, collection_enabled, benchmark_events}` (usage, all time) |

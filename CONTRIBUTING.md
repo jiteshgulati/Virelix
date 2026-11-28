@@ -10,10 +10,11 @@ primary maintainer of an area reviews changes to it.
 git clone https://github.com/jiteshgulati/Virelix.git
 cd Virelix
 cp .env.example .env        # Windows: copy .env.example .env   (local only, never committed)
+python3 -m pip install -r requirements.txt   # pandas, matplotlib (Windows: py -m pip ...); a venv is recommended
 python3 run.py              # Windows: py run.py   →  http://localhost:8000
 ```
 
-- Python 3.11+ only; the application has **no** package dependencies and **no** build step, and runs natively on Windows, Linux and macOS. Never signal or probe processes with `os.kill`: it terminates the target on Windows. Use the portable `DataDirLock` for exclusion.
+- Python 3.11+; search and every page except Search analytics use the standard library only, and there is **no** build step. Search analytics needs pandas and matplotlib (`requirements.txt`); keep them out of every other module, and runs natively on Windows, Linux and macOS. Never signal or probe processes with `os.kill`: it terminates the target on Windows. Use the portable `DataDirLock` for exclusion.
 - Each developer's own copy is a separate installation with its own `.env` and `data/`. Put **your own** address in `OWNER_EMAIL` for local work. The shared installation has a single Owner (see [docs/roles-and-onboarding.md](docs/roles-and-onboarding.md)).
 - In development, verification links are printed in the server console.
 
@@ -74,7 +75,8 @@ imperative, ≤ 72 characters, e.g. `feat(index): store term positions`,
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests/backend -t .      # backend, standard library only
+python3 -m unittest discover -s tests/backend -t .      # backend; analysis tests need requirements.txt installed
+python3 scripts/benchmark_trace.py --repetitions 1      # benchmark trace in a temporary data folder
 
 cd tests/e2e
 npm ci                                                  # uses the committed lockfile
@@ -91,10 +93,12 @@ accounts. They never touch `data/` or a running instance. Stop anything else usi
 - Never commit `.env`, anything in `data/` (accounts, tokens, sessions, private user content), logs, or browser-test output. `.gitignore` covers these, so check `git status` before every commit.
 - **Never paste GitHub tokens or passwords into chat, code, issues, commit messages or remote URLs.** Authenticate with `gh auth login` (browser flow) or a credential manager. If a token is exposed, revoke it immediately.
 - Test data must be synthetic (`@virelix.test`, `@example.test`). Never use real addresses in tests or docs.
+- Search-analytics logs (`data/analytics/`) and generated reports (`analysis/output/`) are runtime data and are git-ignored. Only benchmark output (fixed, non-sensitive queries) may be published, in `docs/analytics/`; never commit usage logs or their exports.
 - Admins uploading documents in a local copy add files to `corpus/`. Don't commit those unless they're intended sample documents. Then regenerate the inventory with `python3 scripts/corpus_inventory.py`.
 
 ## Milestone boundaries
 
 Work is planned against the academic PRD. See [docs/week1-checklist.md](docs/week1-checklist.md)
-and [docs/week2-handoff.md](docs/week2-handoff.md). Implement a milestone only when the team
+[docs/week2-handoff.md](docs/week2-handoff.md), [docs/week3-checklist.md](docs/week3-checklist.md) and
+[docs/week4-handoff.md](docs/week4-handoff.md). Implement a milestone only when the team
 starts it, and keep the product interface free of milestone wording.

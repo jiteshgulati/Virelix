@@ -1,0 +1,353 @@
+{
+  "analysis_version": 1,
+  "generated_at": "2026-11-28T17:53:20.280615Z",
+  "dataset": "benchmark",
+  "range": {
+    "key": "all",
+    "label": "All time",
+    "timezone": "UTC",
+    "start": null,
+    "end": null,
+    "first_event": "2026-11-28T17:53:16.524000Z",
+    "last_event": "2026-11-28T17:53:16.891000Z"
+  },
+  "records": {
+    "lines": 78,
+    "accepted": 78,
+    "rejected": 0,
+    "rejected_by_reason": {}
+  },
+  "summary": {
+    "searches": 78,
+    "unique_queries": 25,
+    "with_results": 69,
+    "zero_results": 9,
+    "success_rate": 0.8846153846153846,
+    "zero_result_rate": 0.11538461538461539,
+    "latency_ms": {
+      "mean": 4.727729487179487,
+      "median": 3.49055,
+      "p95": 11.45452,
+      "min": 0.015,
+      "max": 13.788,
+      "sample_size": 78
+    },
+    "p95_method": "pandas Series.quantile(0.95, interpolation='linear')"
+  },
+  "modes": {
+    "any": 51,
+    "all": 15,
+    "phrase": 12
+  },
+  "top_terms": [
+    {
+      "rank": 1,
+      "term": "index",
+      "frequency": 12,
+      "queries": 12,
+      "share": 0.0975609756097561
+    },
+    {
+      "rank": 2,
+      "term": "search",
+      "frequency": 9,
+      "queries": 9,
+      "share": 0.07317073170731707
+    },
+    {
+      "rank": 3,
+      "term": "inverted",
+      "frequency": 6,
+      "queries": 6,
+      "share": 0.04878048780487805
+    },
+    {
+      "rank": 4,
+      "term": "acid",
+      "frequency": 3,
+      "queries": 3,
+      "share": 0.024390243902439025
+    },
+    {
+      "rank": 5,
+      "term": "algorithms",
+      "frequency": 3,
+      "queries": 3,
+      "share": 0.024390243902439025
+    },
+    {
+      "rank": 6,
+      "term": "binary",
+      "frequency": 3,
+      "queries": 3,
+      "share": 0.024390243902439025
+    },
+    {
+      "rank": 7,
+      "term": "blockchain",
+      "frequency": 3,
+      "queries": 3,
+      "share": 0.024390243902439025
+    },
+    {
+      "rank": 8,
+      "term": "caching",
+      "frequency": 3,
+      "queries": 3,
+      "share": 0.024390243902439025
+    },
+    {
+      "rank": 9,
+      "term": "cap",
+      "frequency": 3,
+      "queries": 3,
+      "share": 0.024390243902439025
+    },
+    {
+      "rank": 10,
+      "term": "concordance",
+      "frequency": 3,
+      "queries": 3,
+      "share": 0.024390243902439025
+    }
+  ],
+  "distinct_terms": 35,
+  "activity": [
+    {
+      "date": "2026-11-28",
+      "searches": 78,
+      "zero_results": 9
+    }
+  ],
+  "latency_histogram": {
+    "edges_ms": [
+      0.015,
+      1.7366249999999999,
+      3.45825,
+      5.179875,
+      6.9014999999999995,
+      8.623125,
+      10.344750000000001,
+      12.066375,
+      13.788
+    ],
+    "counts": [
+      27,
+      12,
+      7,
+      7,
+      6,
+      10,
+      7,
+      2
+    ]
+  },
+  "index": {
+    "generation": null,
+    "documents": 31,
+    "vocabulary": 2073,
+    "total_tokens": 7285,
+    "built_at": "2026-11-28T17:53:20+00:00"
+  },
+  "document_frequency": {
+    "terms": 2073,
+    "top": [
+      {
+        "rank": 1,
+        "term": "a",
+        "df": 31,
+        "cf": 266
+      },
+      {
+        "rank": 2,
+        "term": "and",
+        "df": 31,
+        "cf": 249
+      },
+      {
+        "rank": 3,
+        "term": "the",
+        "df": 31,
+        "cf": 329
+      },
+      {
+        "rank": 4,
+        "term": "of",
+        "df": 30,
+        "cf": 121
+      },
+      {
+        "rank": 5,
+        "term": "that",
+        "df": 30,
+        "cf": 87
+      },
+      {
+        "rank": 6,
+        "term": "to",
+        "df": 30,
+        "cf": 109
+      },
+      {
+        "rank": 7,
+        "term": "is",
+        "df": 29,
+        "cf": 119
+      },
+      {
+        "rank": 8,
+        "term": "in",
+        "df": 28,
+        "cf": 92
+      },
+      {
+        "rank": 9,
+        "term": "as",
+        "df": 26,
+        "cf": 69
+      },
+      {
+        "rank": 10,
+        "term": "with",
+        "df": 26,
+        "cf": 60
+      },
+      {
+        "rank": 11,
+        "term": "or",
+        "df": 25,
+        "cf": 42
+      },
+      {
+        "rank": 12,
+        "term": "such",
+        "df": 25,
+        "cf": 47
+      },
+      {
+        "rank": 13,
+        "term": "are",
+        "df": 24,
+        "cf": 51
+      },
+      {
+        "rank": 14,
+        "term": "for",
+        "df": 24,
+        "cf": 58
+      },
+      {
+        "rank": 15,
+        "term": "on",
+        "df": 22,
+        "cf": 41
+      },
+      {
+        "rank": 16,
+        "term": "an",
+        "df": 21,
+        "cf": 34
+      },
+      {
+        "rank": 17,
+        "term": "it",
+        "df": 21,
+        "cf": 53
+      },
+      {
+        "rank": 18,
+        "term": "each",
+        "df": 20,
+        "cf": 33
+      },
+      {
+        "rank": 19,
+        "term": "be",
+        "df": 19,
+        "cf": 32
+      },
+      {
+        "rank": 20,
+        "term": "by",
+        "df": 19,
+        "cf": 35
+      }
+    ],
+    "terms_in_one_document": 1260,
+    "fit_df": {
+      "column": "df",
+      "terms": 2073,
+      "s": 0.6758942831239261,
+      "C": 140.83331835875154,
+      "r_squared": 0.9362488731403791,
+      "max_frequency": 31,
+      "min_frequency": 1,
+      "distinct_frequencies": 28,
+      "terms_at_frequency_1": 1260,
+      "largest_tie": 1260
+    },
+    "fit_cf": {
+      "column": "cf",
+      "terms": 2073,
+      "s": 0.8335981605645001,
+      "C": 461.87150388005614,
+      "r_squared": 0.959973343300417,
+      "max_frequency": 329,
+      "min_frequency": 1,
+      "distinct_frequencies": 50,
+      "terms_at_frequency_1": 1138,
+      "largest_tie": 1138
+    }
+  },
+  "by_query_class": [
+    {
+      "query_class": "all_terms",
+      "searches": 12,
+      "median": 1.88495,
+      "p95": 4.1310899999999995,
+      "max": 4.5998
+    },
+    {
+      "query_class": "common_term",
+      "searches": 12,
+      "median": 10.367149999999999,
+      "p95": 11.884924999999999,
+      "max": 12.3769
+    },
+    {
+      "query_class": "exact_phrase",
+      "searches": 12,
+      "median": 3.5938999999999997,
+      "p95": 6.172399999999999,
+      "max": 6.8566
+    },
+    {
+      "query_class": "multi_word",
+      "searches": 18,
+      "median": 7.83375,
+      "p95": 12.290809999999997,
+      "max": 13.788
+    },
+    {
+      "query_class": "rare_term",
+      "searches": 12,
+      "median": 0.9802500000000001,
+      "p95": 1.16448,
+      "max": 1.1834
+    },
+    {
+      "query_class": "single_term",
+      "searches": 3,
+      "median": 7.3144,
+      "p95": 7.6186,
+      "max": 7.6524
+    },
+    {
+      "query_class": "zero_result",
+      "searches": 9,
+      "median": 0.0193,
+      "p95": 0.05026,
+      "max": 0.0543
+    }
+  ]
+}

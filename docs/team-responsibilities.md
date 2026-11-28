@@ -29,7 +29,7 @@ wrote the existing code:
 |---|---|---|
 | Foundation | Backend architecture, persistence, authentication, authorization, index structure | Frontend, document loader, preprocessing, corpus and corpus management |
 | Search engine | Inverted-index construction, retrieval, query processing, relevance ranking | Snippet generation, search-result integration, highlighting, filters |
-| Data analysis | Analytics APIs, backend integration, benchmark traces, privacy | Query logging, pandas analysis, document frequency, Zipf analysis, matplotlib, analytics interface |
+| Data analysis | Search instrumentation and query-event lifecycle, response-time measurement, event store and concurrency, collection policy and privacy enforcement, analytics API and authorization, benchmark traces, CI | Query-record loading and validation, pandas analysis, query-term and document frequency, rank–frequency (Zipf-like) analysis, matplotlib charts, CSV reports, Search analytics dashboard, analysis and browser tests |
 | Final evaluation | Performance benchmarking, security, backend testing, architecture and API documentation | Search-quality evaluation (P@5, R@5, MRR), browser testing, quality dashboard, README |
 | Final submission | Shared | Shared |
 
@@ -98,13 +98,17 @@ changes; *Reviewer* reviews pull requests that touch it. Shared rows name a lead
 | `frontend/assets/js/views/admin/`, `views/owner/`, `views/dev/` | Administration and governance screens | C | J | C builds the interfaces; J reviews the permission behaviour |
 | `frontend/assets/vendor/`, `frontend/assets/fonts/` | Bootstrap 5.3.9, fonts and their licences | C | J | Asset maintenance |
 
-### Analysis and evaluation (later milestones)
+### Search telemetry, analysis and evaluation
 
 | Path | Purpose | Primary | Reviewer | Reason |
 |---|---|---|---|---|
-| `analysis/` | Query-log analysis with pandas and matplotlib | C | J | Data analysis |
-| `requirements-analysis.txt` (when analysis starts) | Analysis dependencies | C | J | Data tooling |
-| Analytics and benchmark APIs (not yet built) | Backend analytics, benchmark traces | J | C | Analytics integration and performance |
+| `backend/telemetry/` (`events.py`, `store.py`, `benchmark.py`) | Event schema, append-only event log, benchmark query set and runner | J | C | Instrumentation, persistence and performance telemetry. C reviews the schema the analysis reads |
+| `backend/services/analytics.py` | Collection policy, eligibility, retention, reset, raw export | J | C | Privacy enforcement and authorization |
+| `backend/services/analytics_reports.py` | Report endpoints' inputs, caching and freshness | J | C | Analytics API integration |
+| `scripts/benchmark_trace.py` | Isolated benchmark trace collection | J | C | Benchmarking |
+| `analysis/` (`records`, `terms`, `docfreq`, `zipf`, `performance`, `charts`, `report`, `__main__`) | Query-record validation, pandas analysis, Zipf-like fit, matplotlib figures, CSV reports, CLI | C | J | Data engineering and analysis |
+| `frontend/assets/js/views/admin/analytics.js` | Search analytics dashboard | C | J | Analytics interface |
+| `requirements.txt` | pandas and matplotlib for Search analytics | C | J | Analysis dependencies |
 | Evaluation data and metrics (not yet built) | Test queries, judgments, P@5, R@5, MRR | C | J | Search-quality evaluation |
 
 ### Tests
@@ -117,6 +121,9 @@ changes; *Reviewer* reviews pull requests that touch it. Shared rows name a lead
 | `tests/backend/test_api_auth.py`, `test_api_roles.py`, `test_governance_security.py` | Authentication, roles, governance, security, start-up | J | C | Security testing |
 | `tests/backend/test_api_workspace.py` | Search, workspace, admin corpus, static security | **Shared** | both | Crosses services |
 | `tests/backend/helpers.py` | Isolated test server fixtures | J | C | Backend test harness |
+| `tests/backend/test_query_logging.py` | Event creation, submission semantics, consent, privacy, concurrency, failures, access | J | C | Telemetry and privacy testing |
+| `tests/backend/test_analysis.py` | pandas calculations, document frequency, Zipf fit, charts (hand-computed expectations) | C | J | Analysis correctness |
+| `tests/backend/test_analytics_api.py` | Analytics endpoints: real figures, validation, freshness, privacy, roles | **Shared** | both | Crosses telemetry and analysis |
 | `tests/e2e/` (specs, config, `serve_e2e.py`, manifests) | Playwright browser, responsive, accessibility and role tests | C | J | Browser testing. J reviews the security assertions |
 
 ### Documentation and repository
@@ -127,9 +134,10 @@ changes; *Reviewer* reviews pull requests that touch it. Shared rows name a lead
 | `docs/architecture.md`, `docs/roles-and-onboarding.md` | Architecture, security, roles | J | C |
 | `docs/design-system.md`, `docs/corpus-inventory.md`, `docs/screenshots/` | Design system, corpus, screenshots | C | J |
 | `docs/test-results.md` | Verified test results | Shared | both |
-| `docs/week1-checklist.md`, `docs/week2-handoff.md`, `docs/week2-checklist.md`, `docs/week3-handoff.md` | Academic acceptance and handoff | Shared | both |
+| `docs/search-analytics.md`, `docs/analytics/` | Telemetry policy, analysis method and verified benchmark output | Shared | both |
+| `docs/week1-checklist.md`, `docs/week2-handoff.md`, `docs/week2-checklist.md`, `docs/week3-handoff.md`, `docs/week3-checklist.md`, `docs/week4-handoff.md` | Academic acceptance and handoff | Shared | both |
 | `docs/team-responsibilities.md`, `CONTRIBUTING.md`, `THIRD_PARTY_NOTICES.md` | Collaboration and licences | Shared | both |
-| `.gitignore`, `.env.example`, `requirements.txt` | Repository safety and configuration | J | C |
+| `.gitignore`, `.env.example` | Repository safety and configuration | J | C |
 
 ## Balance
 

@@ -1,8 +1,52 @@
 # Verified test results
 
-Recorded from the final local runs on **2026-11-24 (UTC)** against the code on `feature/search-experience`,
-which includes `feature/ranked-retrieval`. GitHub Actions results for each pull request are linked from the
-pull requests.
+## Search analytics run (2026-11-28 UTC)
+
+Recorded from local runs against `feature/search-analytics`, which includes `feature/analytics-backend`.
+GitHub Actions results are linked from the pull requests.
+
+| Suite | Command | Result |
+|---|---|---|
+| Backend, Linux, with pandas and matplotlib | `python -m unittest discover -s tests/backend -t .` | **215/215 passed**, 0 skipped |
+| Backend, Linux, standard library only | same, without `requirements.txt` installed | **215 run, 184 passed, 31 skipped** (the analysis tests skip with an install message) |
+| Backend, native Windows (Python 3.14.7, regular interpreter, no packages) | `py -m unittest discover -s tests/backend -t .` | **215 run, OK, 32 skipped** (31 analysis tests and the Unix-only permission test) |
+| Backend, native Windows, virtual environment with pandas 3.1.1 and matplotlib 3.11.2 | same, in the venv | **214 passed, 1 failed, 1 skipped**: every analysis, telemetry and API test passed. The failure is the existing `test_datadir_lock` PID check: a Windows venv's `python.exe` is a launcher that starts the interpreter as a child process, so the lock holder's PID differs from the child's. It passes with the regular interpreter (above); not caused by this change |
+| Start-up smoke test, Linux and native Windows | `python scripts/smoke_test.py` | **Passed** on both |
+| Benchmark trace and analysis CLI, Linux and native Windows | `python scripts/benchmark_trace.py`, `python -m analysis …` | **Passed** on both (Windows: 26 searches, report and figures written) |
+| Browser (Playwright, Chromium), every spec including screenshots | `cd tests/e2e && npx playwright test` | **63/63 passed**, 0 failed, 0 flaky (10.9 min, 1 worker) |
+
+New tests:
+
+| Module | Tests | Covers |
+|---|---:|---|
+| `tests/backend/test_query_logging.py` | 24 | Event fields and measured values, zero-result searches, repeated submissions, retry de-duplication (also hyphenated UUIDs), paging/sorting/history-only/overview exclusions, invalid queries, consent (Owner switch × member opt-in), history setting independence, private and mixed sources, members without attachments, no account data in events, 24 concurrent submissions, write failure, role checks on every operation, Owner switch audit, formula-safe raw export, dataset reset, benchmark run (hand-checked counts), event-log unit tests (missing file, damaged lines, retention prune, append failure, validation) |
+| `tests/backend/test_analysis.py` | 21 | Rejection reasons for 15 kinds of bad lines, repeated submissions, UTC conversion and half-open ranges, the specification's term-frequency example, engine-tokenizer normalisation, repeated terms in one query, top-ten capping and tie order, mean/median/p95 (hand-computed 80.8), unique queries, empty data as unavailable, daily activity, histogram counts, the specification's document-frequency example, index updates, sample-corpus vocabulary, exact power-law recovery (s = 1.2, R² = 1), degenerate fits, period resolution, report JSON and exports, PNG generation without pyplot |
+| `tests/backend/test_analytics_api.py` | 10 | Figures equal to the searches made, cache refresh on new events and on corpus upload, document-frequency paging/sorting/validation, private attachment terms absent from every endpoint and export, period validation, custom inclusive range, charts and CSV content, benchmark/usage separation, Member refusal, overview consistency |
+| `tests/e2e/specs/telemetry.spec.js` | 1 | One event per submission; none for paging, sorting, filters, reloads, or with collection off |
+| `tests/e2e/specs/analytics.spec.js` | 3 | Benchmark collection, figures, chart images, period filters, custom range, refresh, df sorting/filtering/paging, CSV and PNG downloads, clear filters; Member refusal (page and API), Owner navigation, keyboard, dark and OLED themes; 390 px layout |
+
+Changed tests: `admin.spec.js` now expects the honest empty state of Search analytics (collection off,
+zero searches, only the index figure) instead of the old "No analytics data yet" page;
+`responsive-a11y.spec.js` adds `/admin/analytics`, the benchmark view, `/settings/privacy` and
+`/owner/platform` to the overflow and axe checks; `screenshots.spec.js` collects a benchmark trace
+before photographing Search analytics. No assertion was removed or weakened. The 160 earlier
+backend tests and 58 earlier browser tests pass unchanged.
+
+Defects found while integrating:
+
+- **History state was erased on every URL update.** `updateQuery` replaced the history entry's state
+  with `{}`, so a reload could not know it was the same submission. Fixed: replacing keeps the state.
+- **A NaN latency was reported as a missing field.** pandas treats NaN as missing; rejected lines are
+  now classified from the original JSON, so a NaN measurement is reported as `invalid_latency`.
+- No defect was found in retrieval, ranking or snippet generation.
+
+Environment: Python 3.14.4 (Linux, WSL2) and 3.14.7 (Windows 11) · pandas 3.1.1 · matplotlib 3.11.2 ·
+numpy 2.5.5 · Node 24.21 · Playwright 1.65.1 · Chromium headless · axe-core 4.14. All tests use synthetic
+accounts, temporary data folders and a copied corpus.
+
+## Earlier run: ranked retrieval (2026-11-24 UTC)
+
+Recorded against `feature/search-experience`, which includes `feature/ranked-retrieval`.
 
 | Suite | Command | Result |
 |---|---|---|
@@ -23,7 +67,7 @@ headless · Linux (WSL2) · axe-core 4.14 (WCAG 2.0/2.1 A and AA; serious and cr
 All tests use synthetic `@virelix.test` / `@example.test` accounts, temporary data folders and a
 copied corpus; none touch `data/` or a running instance.
 
-## Backend tests by module
+### Backend tests by module
 
 | Module | Passed | Covers |
 |---|---:|---|
@@ -39,7 +83,7 @@ copied corpus; none touch `data/` or a running instance.
 | `tests/backend/test_search_engine.py` | 24 | Query parsing, hand-counted ranking, phrases, posting-list evidence, index lifecycle |
 | `tests/backend/test_snippets.py` | 15 | Offset tokenizer parity, snippet windows, boundaries, ellipses, phrases, fallback |
 
-### Hand-counted ranking fixture
+#### Hand-counted ranking fixture
 
 | Document | Text | python | programming | Score | Any term | All terms |
 |---|---|---:|---:|---:|---|---|
@@ -68,7 +112,7 @@ shows that only the two query terms' posting lists were read.
 These are spot measurements on one machine, not a benchmark; formal performance measurement is
 planned for Week 4. Each search response reports its own `response_time_ms`.
 
-## Browser tests
+### Browser tests
 
 | Spec | Test | Time |
 |---|---|---:|
@@ -132,7 +176,7 @@ planned for Week 4. Each search response reports its own `response_time_ms`.
 | `workspace.spec.js` | Personal workspace and settings › private attachments: validate, attach, search privately, view, remove | 3.9s |
 | `workspace.spec.js` | Personal workspace and settings › unavailable entry points explain themselves | 3.4s |
 
-## Defects found and fixed in this pass
+### Defects found and fixed in this pass
 
 - **Titles from a document's first line were indexed twice.** A document without a metadata header takes its title from its first line, which is also part of the body, so those words had double term frequencies. Fixed in `index.indexable_text`.
 - **Short snippets near the end of a document.** When the match was in the last sentence, the snippet could be under 160 characters. It now extends backwards to an earlier sentence.
@@ -140,7 +184,7 @@ planned for Week 4. Each search response reports its own `response_time_ms`.
 - **A test left a child process pipe open**, producing a `ResourceWarning` on Windows (`test_datadir_lock.py`).
 - **Browser test races in the new spec**: reading result lists before they rendered. The reads now wait for results first.
 
-## Cross-platform verification
+### Cross-platform verification
 
 - **Windows (native):** the full backend suite and `scripts/smoke_test.py` ran on Windows Python 3.14.7. The smoke test starts `run.py`, checks pages, assets and the `/data/…` 404, signs a synthetic account in, runs a ranked search, and confirms that a second instance on the same data folder is refused while the first keeps running.
 - **Linux:** full backend and browser suites ran (WSL2 Ubuntu, Python 3.14.4).
@@ -153,5 +197,5 @@ planned for Week 4. Each search response reports its own `response_time_ms`.
 
 - Real email delivery: none exists; the development mailbox is exercised instead.
 - Browsers other than Chromium.
-- Load and performance testing.
+- Formal load and performance testing (the benchmark traces are spot measurements on one machine).
 - Manual screen-reader passes (automated axe checks and keyboard tests only).
