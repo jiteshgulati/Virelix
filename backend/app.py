@@ -14,6 +14,7 @@ from backend import __version__
 from backend import security as sec
 from backend.search.engine import QueryError
 from backend.services.analytics import AnalyticsService
+from backend.services.analytics_reports import AnalyticsReports
 from backend.services.auth import DEFAULT_PREFS, AuthService
 from backend.services.common import Auditor, Notifier, forbidden, has_role, iso, now, public_user
 from backend.services.corpus import CorpusService
@@ -60,6 +61,7 @@ class App:
         self.ws = WorkspaceService(cfg, self.db, self.corpus)
         self.search = SearchService(self.corpus, self.ws)
         self.analytics = AnalyticsService(cfg, self.db, self.corpus, self.ws, self.search, self.audit)
+        self.reports = AnalyticsReports(self.analytics, self.corpus)
         self.owner_state = self.auth.reconcile_owner()
         self.router = Router()
         self._routes()
@@ -184,6 +186,10 @@ class App:
         r("GET", "/api/admin/analytics/policy", self.h_analytics_policy, auth="admin")
         r("POST", "/api/admin/analytics/benchmark", self.h_analytics_benchmark, auth="admin")
         r("GET", "/api/admin/analytics/benchmark/runs", self.h_analytics_runs, auth="admin")
+        r("GET", "/api/admin/analytics/summary", self.h_analytics_summary, auth="admin")
+        r("GET", "/api/admin/analytics/document-frequency", self.h_analytics_df, auth="admin")
+        r("GET", "/api/admin/analytics/charts/{chart}", self.h_analytics_chart, auth="admin")
+        r("GET", "/api/admin/analytics/export/{name}", self.h_analytics_export, auth="admin")
         # owner
         r("GET", "/api/owner/invitations", self.h_invites, auth="owner")
         r("POST", "/api/owner/invitations", self.h_invite, auth="owner")
@@ -397,6 +403,25 @@ class App:
     def h_analytics_runs(self, ctx):
         return {"runs": list(reversed(self.analytics.benchmark_runs()))}
 
+    def h_analytics_summary(self, ctx):
+        return self.reports.summary(ctx.req.query)
+
+    def h_analytics_df(self, ctx):
+        return self.reports.document_frequency(ctx.req.query, ctx.req.int_query("page", 1, 1, 100000),
+                                               ctx.req.int_query("per_page", 25, 5, 100))
+
+    def h_analytics_chart(self, ctx):
+        png, filename = self.reports.chart(ctx.params["chart"], ctx.req.query)
+        disposition = "attachment" if ctx.req.query.get("download") == "1" else "inline"
+        return Response(body=png, content_type="image/png",
+                        headers={"Content-Disposition": f'{disposition}; filename="{filename}"', "Cache-Control": "no-store"})
+
+    def h_analytics_export(self, ctx):
+        name = ctx.params["name"].removesuffix(".csv")
+        text, filename = self.reports.export(name, ctx.req.query)
+        return Response(body=text.encode("utf-8-sig"), content_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "no-store"})
+
     def h_analytics_collection(self, ctx):
         return self.analytics.set_collection(ctx.user, ctx.req.json().get("enabled"))
 
@@ -529,7 +554,8 @@ class App:
             if not u.get("email_verified"):
                 by_status["unverified"] += 1
         return {"corpus": self.corpus.overview(), "index": self.corpus.index_status(),
-                "users": {"total": len(users), "by_role": by_role, "by_status": by_status}}
+                "users": {"total": len(users), "by_role": by_role, "by_status": by_status},
+                "search": self.reports.overview()}
 
     def h_admin_docs(self, ctx):
         q = ctx.req.query
@@ -675,6 +701,9 @@ class App:
                  "detail": "Inverted-index retrieval ranked by term frequency (sum of query-term occurrences)."},
                 {"name": "Extractive overview", "available": True, "detail": "Quotes sentences from matching documents with references."},
                 {"name": "Document index", "available": True, "detail": "Built automatically, rebuilt on every corpus change, inspectable by administrators."},
+                {"name": "Search analytics", "available": self.reports.available,
+                 "detail": ("Aggregate query statistics, document frequency and charts (pandas, matplotlib)."
+                            if self.reports.available else "pandas and matplotlib aren't installed on the server.")},
                 {"name": "Search telemetry", "available": True,
                  "detail": ("Collecting opted-in shared-corpus searches." if self.analytics.collection_enabled()
                             else "Usage collection is off; controlled benchmark traces only.")},
