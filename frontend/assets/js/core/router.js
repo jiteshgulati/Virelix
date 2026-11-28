@@ -75,7 +75,8 @@ export function updateQuery(params, { replace = true } = {}) {
     if (v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length)) url.searchParams.delete(k);
     else url.searchParams.set(k, Array.isArray(v) ? v.join(",") : String(v));
   });
-  history[replace ? "replaceState" : "pushState"]({}, "", url.pathname + url.search);
+  // Replacing keeps this entry's state (e.g. the search submission ID); a new entry starts empty.
+  history[replace ? "replaceState" : "pushState"](replace ? (history.state || {}) : {}, "", url.pathname + url.search);
 }
 
 async function loadView(name) {

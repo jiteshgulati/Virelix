@@ -40,6 +40,13 @@ const MODE_GUIDE = [["any", "Any term", "hashing sorting → documents with eith
 const scoreParts = (r) => Object.entries(r.term_frequencies || {}).map(([t, n]) => `${t} ×${n}`).join(" + ");
 const FKEY = "vx-search-filters";
 
+/** A random 32-hex submission ID. It lets the server store each intentional search once for Search
+ *  Analytics, even if the request is retried or the page is reloaded. */
+function newSubmissionId() {
+  if (crypto.randomUUID) return crypto.randomUUID().replaceAll("-", "");
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function readFilters(query, prefs) {
   let stored = {};
   try { stored = JSON.parse(sessionStorage.getItem(FKEY) || "{}"); } catch { /* ignore */ }
@@ -70,6 +77,10 @@ export default async function search(root, ctx) {
     page: Math.max(1, parseInt(ctx.query.get("page") || "1", 10) || 1),
     filters: readFilters(ctx.query, prefs),
     record: true,
+    // Search submission identity. Arriving at a results URL counts as a submission; a reload or
+    // back/forward to the same history entry reuses its ID, so it is never counted twice.
+    submission: history.state?.vxSubmission || newSubmissionId(),
+    sendSubmission: true,
   };
   let controller = null;
   let facets = { sources: [], categories: [], document_types: [] };
@@ -104,7 +115,7 @@ export default async function search(root, ctx) {
   const body = $("[data-body]", root);
   const tabsEl = $("[data-tabs]", root);
   const { input } = bindSearchbar(root, {
-    onSubmit: (q) => { state.q = q; state.page = 1; state.record = true; sync(); run(); },
+    onSubmit: (q) => { state.q = q; state.page = 1; state.record = true; newSubmission(); sync(); run(); },
   });
   if (!state.q) input.focus();
 
@@ -132,11 +143,14 @@ export default async function search(root, ctx) {
     el.textContent = String(n);
     $("[data-filter-trigger]", root).setAttribute("aria-label", n ? `Filter, ${n} active` : "Filter");
   }
+  function newSubmission() { state.submission = newSubmissionId(); state.sendSubmission = true; }
+
   function sync() {
     updateQuery({ q: state.q, tab: state.tab !== "all" ? state.tab : "", sort: state.sort !== "relevance" ? state.sort : "",
       page: state.page > 1 ? state.page : "", mode: state.filters.mode !== defaults.mode ? state.filters.mode : "",
       sources: state.filters.sources.join() !== defaults.sources.join() ? state.filters.sources : "",
       categories: state.filters.categories });
+    try { history.replaceState({ ...(history.state || {}), vxSubmission: state.submission }, "", location.href); } catch { /* ignore */ }
     try { sessionStorage.setItem(FKEY, JSON.stringify(state.filters)); } catch { /* ignore */ }
     setTitle(state.q ? `“${state.q}”` : "Search");
     renderTabs();
@@ -182,9 +196,11 @@ export default async function search(root, ctx) {
 
   async function runAll(signal) {
     const params = { q: state.q, mode: state.filters.mode, sort: state.sort, page: state.page, per_page: prefs.per_page,
-      sources: state.filters.sources, categories: state.filters.categories, record: state.record && state.page === 1 ? 1 : "", tab: "all" };
+      sources: state.filters.sources, categories: state.filters.categories, record: state.record && state.page === 1 ? 1 : "", tab: "all",
+      event: state.record && state.sendSubmission && state.page === 1 ? state.submission : "" };
     const data = await get(`/api/search${qs(params)}`, { signal });
     state.record = false;
+    state.sendSubmission = false;
     if (data.page !== state.page) { state.page = data.page; sync(); }
     const showEx = prefs.show_excerpts !== false;
     const showTerms = prefs.show_matched_terms !== false;
@@ -344,7 +360,7 @@ export default async function search(root, ctx) {
     state.q = `${state.q} ${extra}`.slice(0, 300);
     input.value = state.q;
     input.dispatchEvent(new Event("input"));
-    state.page = 1; state.record = true;
+    state.page = 1; state.record = true; newSubmission();
     sync(); run();
   });
 

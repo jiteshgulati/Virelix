@@ -178,6 +178,12 @@ async function privacy(slot) {
       ${setting({ title: "Clear search history", desc: "Permanently delete every saved search.", control: html`<button type="button" class="vx-btn danger" data-clear-history>${icon("trash", "sm")} Clear history</button>` })}
       ${setting({ title: "Private attachments", desc: "Delete every file you've attached. Attachments expire after 24 hours anyway.", control: html`<button type="button" class="vx-btn danger" data-clear-att>${icon("trash", "sm")} Clear attachments</button>` })}
     </section>
+    <section class="vx-panel vx-panel-pad" aria-labelledby="sa-h">
+      <h2 class="section-title mb-1" id="sa-h">Search Analytics</h2>
+      <p class="meta mb-3">Separate from your search history above. Your history is only ever visible to you.</p>
+      ${setting({ title: "Contribute my searches to Search Analytics", desc: "Adds your shared-corpus searches, without your name or account, to the statistics administrators use to improve the corpus. Off by default; you can stop at any time.", control: toggle("share_search_analytics", p.share_search_analytics, "Contribute my searches to Search Analytics") })}
+      <div data-analytics-notice><div class="vx-skeleton vx-skel-line w-75"></div></div>
+    </section>
     <section class="vx-panel"><div class="vx-panel-head"><h2 class="section-title">Active sessions</h2>
       <button type="button" class="vx-btn sm" data-revoke-others>${icon("logout", "sm")} Sign out other sessions</button></div>
       <div data-sessions class="vx-panel-body"><div class="vx-skeleton vx-skel-line w-75"></div></div></section>
@@ -188,6 +194,15 @@ async function privacy(slot) {
         <div><dt>Sign-in throttling</dt><dd>Five failed attempts lock sign-in for 15 minutes.</dd></div></dl></section>
   </div>`);
   bindPrefInputs(slot);
+  const noticeBox = $("[data-analytics-notice]", slot);
+  get("/api/analytics/notice").then((n) => {
+    mount(noticeBox, html`${n.collection_enabled ? "" : html`<div class="vx-notice mb-3">${icon("info")}<div><strong>Collection is switched off for this installation.</strong> Nothing is recorded, even if you opt in, until the Owner turns it on.</div></div>`}
+      <dl class="vx-ledger">
+        <div><dt>Recorded</dt><dd>${n.collected.join(", ")}.</dd></div>
+        <div><dt>Never recorded</dt><dd>${n.not_collected.join(", ")}.</dd></div>
+        <div><dt>Who can see it</dt><dd>${n.visible_to}</dd></div>
+        <div><dt>Kept for</dt><dd>${n.retention_days} days, then deleted automatically.</dd></div></dl>`);
+  }).catch((err) => mount(noticeBox, errorBlock(err, false)));
   const box = $("[data-sessions]", slot);
   const loadSessions = async () => {
     try {
