@@ -12,6 +12,15 @@ licence texts are included alongside the files.
 The minified Bootstrap files keep their original copyright headers; only the trailing source-map
 comments were removed.
 
+## Python packages installed with `requirements.txt` (not redistributed)
+
+Used only by Search analytics; installed by `pip`, never committed:
+
+| Package | Licence |
+|---|---|
+| pandas (and its dependencies numpy, python-dateutil, tzdata) | BSD-3-Clause (numpy: BSD-3-Clause; python-dateutil: Apache-2.0/BSD; tzdata: Apache-2.0) |
+| matplotlib (and its dependencies, including Pillow, contourpy, kiwisolver, fonttools, cycler, pyparsing, packaging) | Matplotlib licence (PSF-based); dependencies under their own permissive licences |
+
 ## Development-only tools (not redistributed)
 
 Declared in `tests/e2e/package.json` and `package-lock.json`, installed with `npm ci`, and never

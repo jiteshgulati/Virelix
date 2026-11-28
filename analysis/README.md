@@ -1,13 +1,27 @@
-# analysis/ — reserved for Week 3
+# analysis/ — query-log analysis with pandas and matplotlib
 
-Week 3 adds **aggregate query logging** and its analysis:
+Turns a query-event log (JSON Lines, schema in [`backend/telemetry/events.py`](../backend/telemetry/events.py))
+and the shared inverted index into statistics, figures and CSV reports. The Search analytics page
+calls this package through the server; the command line runs the same code.
 
-1. The search API appends one anonymised event per submitted query (normalised terms, mode,
-   result count, timestamp) to `data/analytics/queries.jsonl`. This is separate from members'
-   private search history, which is never used for analytics.
-2. `analysis/query_analysis.py` will load the log with **pandas**, compute top searched terms,
-   document frequency and rank–frequency data.
-3. **matplotlib** charts (top terms bar chart, Zipf log–log plot) are written to
-   `data/analytics/charts/` and shown on the Admin → Search analytics page.
+| Module | Does |
+|---|---|
+| `records.py` | Loads events into a DataFrame, validates every field, counts each rejected line by reason, filters by UTC period |
+| `terms.py` | Normalises queries with the engine's tokenizer; term frequency (`frequency` = occurrences, `queries` = submissions containing the term); top ten |
+| `docfreq.py` | Document frequency (`df`), collection frequency (`cf`) and rank from the shared index's posting lists |
+| `zipf.py` | Least-squares fit of log frequency against log rank: `f ≈ C / rank^s`, with R² |
+| `performance.py` | Searches, unique queries, success and zero-result rates, latency mean/median/p95/min/max, activity per day, latency histogram |
+| `charts.py` | The three matplotlib figures (Agg canvas, no pyplot) |
+| `report.py` | One snapshot (`build`), period resolution, formula-safe CSV exports |
+| `__main__.py` | `python -m analysis` |
 
-The analysis dependencies (pandas, matplotlib) will be declared in `requirements-analysis.txt` when that work starts. They aren't needed to run Week 1.
+```bash
+python -m pip install -r requirements.txt
+python scripts/benchmark_trace.py                                   # collect a benchmark trace
+python -m analysis --events analysis/output/benchmark/benchmark_events.jsonl --dataset benchmark
+python -m analysis --help
+```
+
+Outputs go to `analysis/output/` (git-ignored). Definitions, the privacy policy and the
+interpretation of the Zipf-like fit are in [docs/search-analytics.md](../docs/search-analytics.md);
+verified example output is in [docs/analytics/](../docs/analytics/).

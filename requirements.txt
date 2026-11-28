@@ -1,2 +1,5 @@
-# Virelix runs on the Python 3.11+ standard library only. No packages are required.
-
+# Search engine, web server and every page except Search analytics run on the Python 3.11+ standard
+# library alone. Search analytics (query-log analysis and charts) needs these two packages:
+#   python -m pip install -r requirements.txt        (Windows: py -m pip install -r requirements.txt)
+pandas>=2.2,<4
+matplotlib>=3.8,<4
