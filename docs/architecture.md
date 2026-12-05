@@ -1,6 +1,7 @@
-# Virelix — Requirements and Architecture (Week 1)
+# Virelix requirements and architecture
 
-Project PST_AD_164 · Search Engine Backend (Mini Elasticsearch) · Team G393 · four-week plan, Week 1 deliverable.
+Project PST_AD_164 · Search Engine Backend (Mini Elasticsearch) · Team G393. How each academic requirement maps to code,
+tests and documentation is in [§13](#13-academic-requirements-and-evidence).
 
 ## 1. Problem statement
 
@@ -14,15 +15,15 @@ roles and personal workspaces.
 
 ## 2. Objectives
 
-| # | Objective | Milestone |
+| # | Objective | Status |
 |---|---|---|
-| O1 | Load a TXT corpus robustly, with stable IDs and metadata | Week 1 ✔ |
-| O2 | Preprocess text consistently for documents and queries | Week 1 ✔ |
-| O3 | Define and inspect the inverted-index data structure | Week 1 ✔ (foundation) |
-| O4 | Provide a usable search interface, honest about its current capability | Week 1 ✔ (preview) |
-| O5 | Full index construction, query processing, TF ranking, snippets | Week 2 ✔ (retrieval and ranking; snippets with the search experience) |
-| O6 | Aggregate query logging; pandas analysis; Zipf and top-term charts | Week 3 |
-| O7 | Precision@5, Recall@5, MRR; edge cases; performance; report and demo | Week 4 |
+| O1 | Load a TXT corpus robustly, with stable IDs and metadata | Done |
+| O2 | Preprocess text consistently for documents and queries | Done |
+| O3 | Build, validate and inspect the inverted index | Done |
+| O4 | Provide a usable search interface that is honest about what it does | Done |
+| O5 | Query processing, posting-list retrieval, term-frequency ranking and snippets | Done |
+| O6 | Query logging; pandas analysis; Zipf-like and top-term charts | Done |
+| O7 | Precision@5, Recall@5 and MRR; edge cases; performance benchmarking | Done |
 
 ## 3. Target users
 
@@ -46,10 +47,10 @@ roles and personal workspaces.
 | FR9 | Accounts: register, verify email, sign in or out, remember me, reset password, change password, sessions | Done |
 | FR10 | Roles: Member/Admin/Owner enforced in the backend; Owner from `OWNER_EMAIL`; Admin by invitation | Done |
 | FR11 | Workspace: history, saved results, collections, private attachments, preferences, in-app notifications | Done |
-| FR12 | Admin: overview, global documents, index management, users, analytics (Week 3 state), quality (Week 4 state), system | Done |
-| FR13 | Ranked retrieval with TF (posting-list retrieval; any, all, exact phrase); private per-user index; snippets | Done (Week 2) |
-| FR14 | Aggregate query logging and analysis | **Week 3** |
-| FR15 | Retrieval evaluation | **Week 4** |
+| FR12 | Admin: overview, global documents, index management, users, analytics, search quality, system | Done |
+| FR13 | Ranked retrieval with TF (posting-list retrieval; any, all, exact phrase); private per-user index; snippets | Done |
+| FR14 | Consented query logging, benchmark traces and pandas/matplotlib analysis | Done ([search-analytics.md](search-analytics.md)) |
+| FR15 | Retrieval evaluation (Precision@5, Recall@5, MRR) and benchmarking | Done ([search-quality.md](search-quality.md)) |
 
 ## 5. Non-functional requirements
 
@@ -59,7 +60,7 @@ roles and personal workspaces.
 - **Honesty:** no fabricated scores, results, analytics, deliveries or AI output; unavailable features say so. Scores are raw term-frequency counts, never shown as percentages.
 - **Accessibility:** WCAG 2.1 AA target. Semantic HTML, labels, focus management, ≥4.5:1 text contrast, reduced-motion support; automated axe checks.
 - **Responsiveness:** usable from 320 px to 1920 px; verified at 1920, 1440, 1024, 768, 390 and 320.
-- **Performance:** the corpus and its index are held in memory. Measured locally (Python 3.14, WSL2, OneDrive-synced folder, 31 documents, 2,073 terms): loading the files takes about 240 ms and building the index about 17 ms. Retrieval and ranking for a typical two-word query take well under a millisecond (median about 0.04 ms in Any mode, 0.01 ms in All or Exact phrase). Every search response reports its own `response_time_ms`, measured with a monotonic clock. Formal benchmarking is a Week 4 task.
+- **Performance:** the corpus and its index are held in memory. Measured locally (Python 3.14, WSL2, OneDrive-synced folder, 31 documents, 2,073 terms): loading the files takes about 240 ms and building the index about 17 ms. Retrieval and ranking for a typical two-word query take well under a millisecond (median about 0.04 ms in Any mode, 0.01 ms in All or Exact phrase). Every search response reports its own `response_time_ms`, measured with a monotonic clock. Formal benchmarks are in [search-quality.md](search-quality.md) and [engineering-audit.md](engineering-audit.md).
 
 ## 6. Core modules
 
@@ -96,13 +97,14 @@ roles and personal workspaces.
 | `backend/services/governance.py` | Owner-only invitations; Admin user management; suspension |
 | `backend/services/corpus.py` | Shared corpus; index lifecycle (load, validate, rebuild atomically on change), status and inspection |
 | `backend/services/workspace.py` | Per-user history, saved items, collections, attachments, preferences; private per-user attachment index |
-| `backend/services/mailer.py` | Development mailbox (stored and printed; never delivered) |
+| `backend/services/mailer.py` | SMTP transactional mail or an isolated development mailbox |
 | `frontend/assets/js/core` | Router with guards, API client, safe templating, preferences |
 
 ## 7. Frontend/backend interaction
 
-- The browser loads one HTML shell; the router lazy-loads view modules (`/assets/js/views/*.js`).
-- On boot, on any `403`, on navigation (at most every 15 s) and on back/forward-cache restores, the client calls `GET /api/auth/session` so role and status changes made by the server are reflected immediately.
+- The browser loads one HTML shell; the router lazy-loads view modules (`/assets/js/views/*.js`). The shell lists the static import graph of `main.js` as `modulepreload` hints, so those modules download in parallel; a backend test keeps the list in step with the source.
+- Static assets carry a weak `ETag` (file size and modification time). A browser revalidating an unchanged asset receives `304 Not Modified` without a body. Text assets (CSS, JavaScript, SVG, JSON, text) are gzip-encoded for clients that send `Accept-Encoding: gzip`, compressed once per file version and kept in memory, with `Vary: Accept-Encoding`; fonts are already compressed. `Cache-Control` is `no-cache` in development and `public, max-age=3600` in production; the HTML shell is never given a validator because sign-in pages can carry a per-response nonce. API responses are `no-store`.
+- On boot, on any `403`, on navigation (at most every 15 s, and not within 15 s of the last session read) and on back/forward-cache restores, the client calls `GET /api/auth/session` so role and status changes made by the server are reflected immediately.
 - On boot the client calls `GET /api/auth/session`. Every response sets a non-HttpOnly `vx_csrf` cookie if one is missing.
 - State-changing requests send `X-CSRF-Token` matching that cookie. The server also rejects mismatched `Origin` headers.
 - The session is an HttpOnly `vx_session` cookie (random 256-bit token; only its SHA-256 is stored).
@@ -130,21 +132,22 @@ Persistent JSON stores in `data/`: `users.json` (id → user), `sessions.json` (
 
 ## 8a. Ranked retrieval
 
-**Query processing.** A query goes through the same `preprocess.tokenize` pipeline as documents
-(NFKC, case folding, apostrophe joining, punctuation to space). The engine keeps two views:
-the token sequence, with duplicates, for phrase matching, and the *distinct* terms, in first-seen
-order, for scoring. Queries are limited to 300 characters and 24 distinct terms.
+**Query processing.** Queries share the index tokenizer (NFKC, case folding, apostrophe joining,
+punctuation to space). The query policy keeps the submitted text, the original token sequence,
+any required phrases, and the distinct effective terms in first-seen order. Ordinary queries skip
+selected grammatical words and question framing. Queries are limited to 300 characters and
+24 distinct normalized terms before filtering. [Query preprocessing](query-preprocessing.md)
 
 **Retrieval** reads only the posting lists of the query terms. Document text is never scanned
 to find matches.
 
 | Mode | Candidate set |
 |---|---|
-| Any term (default for new accounts) | Union of the terms' posting lists |
-| All terms | Intersection, starting from the term with the lowest document frequency |
+| Any term (default for new accounts) | Union of the effective terms' posting lists. When quotes are present, intersect the quoted terms and verify every quoted sequence. Other effective terms can contribute to the score. |
+| All terms | Intersection of the effective terms, starting from the term with the lowest document frequency. Verify every quoted sequence. |
 | Exact phrase | All-terms intersection, then a positional check that the tokens occur consecutively and in order (repeated tokens handled) |
 
-**Scoring.** `Score(d, q) = Σ tf(t, d)` over the distinct terms `t` of `q`. Repeating a word in the
+**Scoring.** `Score(d, q) = Σ tf(t, d)` over the distinct effective terms `t` of `q`. Repeating a word in the
 query doesn't raise any score. Titles are indexed with the body (a title taken from the first line
 isn't counted twice). A score is a count of occurrences, not a probability or percentage.
 
@@ -190,6 +193,23 @@ damaged-line tolerance, retention pruning) and the benchmark runner. `backend/se
 applies the collection policy and owns the Owner/Admin operations. Full policy, schema and timing
 definition: [search-analytics.md](search-analytics.md).
 
+## Controlled evaluation and benchmarking
+
+`backend/search/evaluation.py` validates the frozen dataset and shared-corpus fingerprint, calls the
+production search engine for complete ranking and computes per-query and macro metrics.
+`backend/search/benchmarking.py` compares indexed retrieval with an independent full scan over
+preprocessed documents, verifies ranking and score equivalence, and measures index stages and
+controlled synthetic collections.
+
+`backend/services/quality.py` runs one bounded administrative evaluation or benchmark at a time.
+The worker persists validated artifacts atomically and serves them through the existing Admin
+authorization. The CLI and pandas/matplotlib reports use the same measurement functions. These
+paths have no dependency on Groq, workspace data or the query-event logger.
+
+Optional AI lives in the intelligence service and provider adapter. That service can read authorized
+retrieval evidence for explicit AI requests. It has no role in local ranking or evaluation.
+[Search Quality](search-quality.md) · [Groq configuration](ai-integration.md)
+
 ## 9. Roles and permissions
 
 The authoritative permission matrix and onboarding workflow are in [roles-and-onboarding.md](roles-and-onboarding.md).
@@ -214,8 +234,63 @@ See [api.md](api.md). Errors always have the shape `{"error": {"code", "message"
 | Search telemetry | No account data in events; searches that read a private index are never logged; Admins get aggregates only; raw export, switching and deletion are Owner-only and audited |
 | Dev mailbox | Development mode only; loopback *socket* address (Host and forwarded headers ignored); console-printed developer key required; not linked from the UI |
 
-## 12. Future integration points
+## 12. Current scope
 
-- **Week 3:** query telemetry at the `h_search` boundary (section 8b); `analysis/` with pandas and matplotlib; charts on `/admin/analytics`.
-- **Week 4:** `data/evaluation/judgments.json`, an evaluation script, and metrics on `/admin/quality`.
-- **After Week 4:** an email provider behind `DevMailbox.send`; AI Answers, Research Mode, semantic or hybrid search behind the existing entry points.
+The intended public origin is `https://virelix.search-platform.workers.dev`. Its API routes were unavailable when last checked (2026-12-03), so the hosted application is not usable yet.
+See the [release-readiness report](release-readiness.md) for observed routing, storage requirements and production verification limits.
+
+The SMTP transport supports account verification, password recovery and invitations. The local development mailbox remains available for isolated tests. Google identities use the same sessions and workspace schemas. See [authentication architecture and deployment](authentication.md). The optional AI services leave search ordering to
+the term-frequency engine. See [optional AI and external research](ai-integration.md).
+
+## 13. Academic requirements and evidence
+
+Virelix was built for the academic project above in four stages: search-engine foundation, ranked
+retrieval, query logging and analysis, and evaluation. The table maps each stage's requirements to the
+code, the tests that verify them and the documentation. Verified test counts are in
+[test-results.md](test-results.md).
+
+| Requirement | Implementation | Verified by | Documentation |
+|---|---|---|---|
+| Problem statement, objectives, users, functional and non-functional requirements | — | Review | §1–5 above |
+| Organised repository, configuration template, ignore rules, start-up command, no secrets | `run.py`, `.env.example`, `.gitignore` | `StartupTests`, `scripts/smoke_test.py` | [README](../README.md) |
+| About 30 meaningful `.txt` documents with metadata and an inventory | `corpus/` (31 documents, 12 subjects), `corpus/inventory.json` | `test_sample_corpus_loads_completely` | [corpus-inventory.md](corpus-inventory.md) |
+| Robust loading: stable IDs, titles, metadata; empty, unsupported, binary, non-UTF-8, unreadable files and missing folders | `backend/search/loader.py` | `test_loader.py` | §4 (FR1–FR4) |
+| Preprocessing shared by documents and queries | `backend/search/preprocess.py` | `test_preprocess.py`, `OffsetTokenizerTests` | §8a, [query-preprocessing.md](query-preprocessing.md) |
+| Inverted index with term frequencies and positions; validated, versioned persistence; automatic rebuild on change | `backend/search/index.py`, `backend/services/corpus.py` | `test_index.py`, `CorpusIndexLifecycleTests` | §8, §8a |
+| Retrieval from posting lists only (any, all, exact phrase), never a linear scan | `backend/search/engine.py` | `PostingRetrievalEvidenceTests`, `PhraseTests` | §8a |
+| `Score(d, q) = Σ tf(t, d)` over distinct terms; deterministic ties; ranking before pagination | `engine.retrieve`, `engine.rank` | `RankingTests` (hand-counted fixture), `test_pagination_is_complete_stable_and_ranked_before_paging` | §8a |
+| Query-aware snippets with safe, structured highlighting | `backend/search/snippets.py` | `SnippetTests`, `ranked.spec.js` | §8a |
+| Private documents searched only by their owner | `WorkspaceService.private_index` | `PrivateIndexIsolationTests`, `workspace.spec.js` | §8a, §11 |
+| Query logging: query, timestamp, result count, measured response time, in a structured log | `backend/telemetry/`, `AnalyticsService.record_search` | `test_query_logging.py`, `telemetry.spec.js` | [search-analytics.md](search-analytics.md) |
+| Genuine benchmark traces | `scripts/benchmark_trace.py`, `backend/telemetry/benchmark.py` | `BenchmarkTests`, CI step | [search-analytics.md](search-analytics.md) §7 |
+| pandas analysis: normalised terms, top ten, document frequency and rank; Zipf exploration; two to three matplotlib charts | `analysis/` | `test_analysis.py`, `test_analytics_api.py`, `analytics.spec.js` | [search-analytics.md](search-analytics.md) §9–13, [analysis/README.md](../analysis/README.md) |
+| Precision@5, Recall@5 and MRR on judged queries; edge cases; performance | `backend/search/evaluation.py`, `backend/search/benchmarking.py`, `evaluation/` | `test_search_quality.py`, `search-quality.spec.js` | [search-quality.md](search-quality.md), [evaluation/README.md](../evaluation/README.md) |
+| Report, demonstration and screenshots | — | `screenshots.spec.js` | [demo-search-quality.md](demo-search-quality.md), [screenshots/](screenshots/) |
+| Product: roles enforced in the backend, a single Owner from a verified `OWNER_EMAIL`, Admins by invitation | `services/auth.py`, `services/governance.py` | `RoleAuthorizationTests`, `OwnerBootstrapTests`, `roles.spec.js` | [roles-and-onboarding.md](roles-and-onboarding.md) |
+| Product: registration, verification, recovery, session security | `services/auth.py`, `backend/security.py` | `test_api_auth.py`, `auth.spec.js` | [authentication.md](authentication.md) |
+| Product: responsive (320–1920 px) and accessible (axe, WCAG 2.1 A/AA) in every theme | `frontend/` | `responsive-a11y.spec.js` | [design-system.md](design-system.md) |
+| Product: no academic schedule wording on any screen | `frontend/`, `backend/` | `TerminologyTests`, `professional.spec.js` | — |
+
+The two developers each led parts of every stage and reviewed each other's pull requests. See
+[team-responsibilities.md](team-responsibilities.md).
+
+## 14. Known limitations
+
+These are deliberate scope decisions or current limits, not defects.
+
+- **Ranking.** Scores are raw term frequency, as the project requires: no length normalisation,
+  TF-IDF, BM25 or field weighting, so titles count the same as body text.
+- **Text processing.** No stemming or lemmatisation ("index" and "indexes" are different terms). The
+  tokenizer covers ASCII digits and Latin, Greek and Cyrillic letters; other scripts are not tokenised.
+- **Phrases and snippets.** Phrases match exact consecutive tokens, without proximity search. Each
+  result shows one snippet window.
+- **`response_time_ms`** covers parsing, retrieval, ranking and building the requested page of results.
+  It excludes network time and the session lookup.
+- **Private files.** At most 10 attachments of 512 KB each per member, kept for 24 hours. Their private
+  index is held in memory and rebuilt after a restart on the member's next search.
+- **Throttles.** Login and rate-limit counters are held in memory and reset when the server restarts.
+- **Scale.** JSON files and an in-memory corpus suit a coursework-sized collection, not many users or
+  large corpora. Analytics and evaluation limits are in [search-analytics.md](search-analytics.md) and
+  [search-quality.md](search-quality.md).
+- **`VIRELIX_SECRET_KEY`** is reserved. Tokens are random and stored only as SHA-256 hashes, so nothing
+  is signed with it yet.

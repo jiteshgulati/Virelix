@@ -109,7 +109,7 @@ changes; *Reviewer* reviews pull requests that touch it. Shared rows name a lead
 | `analysis/` (`records`, `terms`, `docfreq`, `zipf`, `performance`, `charts`, `report`, `__main__`) | Query-record validation, pandas analysis, Zipf-like fit, matplotlib figures, CSV reports, CLI | C | J | Data engineering and analysis |
 | `frontend/assets/js/views/admin/analytics.js` | Search analytics dashboard | C | J | Analytics interface |
 | `requirements.txt` | pandas and matplotlib for Search analytics | C | J | Analysis dependencies |
-| Evaluation data and metrics (not yet built) | Test queries, judgments, P@5, R@5, MRR | C | J | Search-quality evaluation |
+| `evaluation/` and the Search Quality metrics | Test queries, judgments, P@5, R@5, MRR | C | J | Search-quality evaluation |
 
 ### Tests
 
@@ -135,7 +135,7 @@ changes; *Reviewer* reviews pull requests that touch it. Shared rows name a lead
 | `docs/design-system.md`, `docs/corpus-inventory.md`, `docs/screenshots/` | Design system, corpus, screenshots | C | J |
 | `docs/test-results.md` | Verified test results | Shared | both |
 | `docs/search-analytics.md`, `docs/analytics/` | Telemetry policy, analysis method and verified benchmark output | Shared | both |
-| `docs/week1-checklist.md`, `docs/week2-handoff.md`, `docs/week2-checklist.md`, `docs/week3-handoff.md`, `docs/week3-checklist.md`, `docs/week4-handoff.md` | Academic acceptance and handoff | Shared | both |
+| `docs/architecture.md` §13–14, `docs/search-quality.md`, `docs/demo-search-quality.md` | Academic requirements map, known limitations, evaluation and demonstration | Shared | both |
 | `docs/team-responsibilities.md`, `CONTRIBUTING.md`, `THIRD_PARTY_NOTICES.md` | Collaboration and licences | Shared | both |
 | `.gitignore`, `.env.example` | Repository safety and configuration | J | C |
 

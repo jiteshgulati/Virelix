@@ -63,7 +63,7 @@ a separate copy on their own machine has a separate installation with its own `.
 1. **Configure.** Put the Owner's address in `.env` as `OWNER_EMAIL=…` (never in `.env.example` or source code).
 2. **Start** with `python run.py` (or `python3 run.py`). The console shows the Owner status.
 3. **Register** at `/register` using exactly that address.
-4. **Verify.** No email is sent in development. The verification link is printed in the server console, and in the developer mailbox, whose key is also printed there. Opening that link proves access to the server console, not control of the mailbox.
+4. **Verify.** In SMTP mode, open the verification email sent to the designated address. In the explicit development mailbox mode, retrieve the test link locally from the developer mailbox. Google registration cannot bootstrap Owner access. An established Owner can connect Google after password reauthentication. See [authentication and email](authentication.md).
 5. **Sign in.** The account menu shows *Owner*, and the Governance section appears.
 6. **Invite an Admin** from Governance → Admin management. The invited person registers or signs in with *that* address, verifies, and opens the invitation link.
 7. **Accept.** Only the invited, verified account can accept. Links expire after 72 hours, work once, and stop working when resent or revoked.

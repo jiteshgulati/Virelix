@@ -14,13 +14,13 @@ python3 -m pip install -r requirements.txt   # pandas, matplotlib (Windows: py -
 python3 run.py              # Windows: py run.py   →  http://localhost:8000
 ```
 
-- Python 3.11+; search and every page except Search analytics use the standard library only, and there is **no** build step. Search analytics needs pandas and matplotlib (`requirements.txt`); keep them out of every other module, and runs natively on Windows, Linux and macOS. Never signal or probe processes with `os.kill`: it terminates the target on Windows. Use the portable `DataDirLock` for exclusion.
+- Python 3.11+ runs the application directly on Windows, Linux and macOS. Local search uses the standard library. Search Analytics and Search Quality chart generation use pandas and matplotlib from `requirements.txt`. Use the portable `DataDirLock` for process exclusion because Windows process signals have different semantics.
 - Each developer's own copy is a separate installation with its own `.env` and `data/`. Put **your own** address in `OWNER_EMAIL` for local work. The shared installation has a single Owner (see [docs/roles-and-onboarding.md](docs/roles-and-onboarding.md)).
 - In development, verification links are printed in the server console.
 
 ## Non-negotiable conventions
 
-- **Stack:** Python standard library backend; HTML5, CSS3, Bootstrap 5, vanilla JavaScript ES modules. No frameworks, TypeScript, bundlers or external backend services. Node.js and Playwright are development-only.
+- **Stack:** Python standard-library backend with HTML5, CSS3, Bootstrap 5 and vanilla JavaScript ES modules. The application runs directly, without a build step. Optional AI and external search use the existing provider adapters. Node.js and Playwright are development tools.
 - **Rendering:** build HTML only with the `html` tagged template from `core/dom.js`, which escapes every value. Never assign untrusted strings to `innerHTML`. Link targets from data go through `safePath`.
 - **Authorization lives in the backend.** Every protected route declares its role in `backend/app.py`, and services re-check privileged operations. Hiding UI is never a security control.
 - **Privacy:** no role may read another account's history, saved items, collections, attachments, sessions or notifications.
@@ -96,9 +96,9 @@ accounts. They never touch `data/` or a running instance. Stop anything else usi
 - Search-analytics logs (`data/analytics/`) and generated reports (`analysis/output/`) are runtime data and are git-ignored. Only benchmark output (fixed, non-sensitive queries) may be published, in `docs/analytics/`; never commit usage logs or their exports.
 - Admins uploading documents in a local copy add files to `corpus/`. Don't commit those unless they're intended sample documents. Then regenerate the inventory with `python3 scripts/corpus_inventory.py`.
 
-## Milestone boundaries
+## Project requirements
 
-Work is planned against the academic PRD. See [docs/week1-checklist.md](docs/week1-checklist.md)
-[docs/week2-handoff.md](docs/week2-handoff.md), [docs/week3-checklist.md](docs/week3-checklist.md) and
-[docs/week4-handoff.md](docs/week4-handoff.md). Implement a milestone only when the team
-starts it, and keep the product interface free of milestone wording.
+Work is planned against the academic PRD. Its requirements, and the code and tests that satisfy them,
+are mapped in [docs/architecture.md §13](docs/architecture.md#13-academic-requirements-and-evidence);
+current limits are in [§14](docs/architecture.md#14-known-limitations). Keep the product interface free
+of academic schedule wording (`TerminologyTests` and `professional.spec.js` check this).

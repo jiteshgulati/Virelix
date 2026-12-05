@@ -1,5 +1,9 @@
 # Search analytics: telemetry, privacy and analysis
 
+Search Quality evaluations and paired algorithm benchmarks use separate controlled artifacts.
+They do not write into the usage or benchmark-trace datasets described below. See the [evaluation
+methodology and report](search-quality.md).
+
 This document describes how Virelix records searches, what it deliberately does not record, how
 response time is measured, how controlled benchmark traces are collected, and how the recorded data
 is analysed.
@@ -32,8 +36,8 @@ One JSON object per line in `data/analytics/usage_events.jsonl` or
 | `event_id` | 32 hex characters. For usage events, the ID the browser generated for the submission |
 | `timestamp` | UTC, millisecond precision, trailing `Z` |
 | `query` | The submitted query, trimmed: exactly what the engine parsed |
-| `normalized_terms` | Distinct terms after the engine's own preprocessing (`backend/search/preprocess.py`), in query order |
-| `token_count` | Tokens in the query, repeats included |
+| `normalized_terms` | Distinct effective terms in query order. New events exclude discarded question wording. |
+| `token_count` | Original normalized token count before query filtering, repeats included |
 | `matching_mode` | `any`, `all` or `phrase` |
 | `categories` | Subject filters (shared-corpus metadata) |
 | `result_count` | All matching documents, before pagination (`0` is valid and recorded) |

@@ -6,20 +6,22 @@ licence texts are included alongside the files.
 | Component | Version | Files | Licence | Licence text |
 |---|---|---|---|---|
 | Bootstrap | 5.3.9 | `frontend/assets/vendor/bootstrap/bootstrap.min.css`, `bootstrap.bundle.min.js` (includes Popper) | MIT, © 2011–2026 The Bootstrap Authors | `frontend/assets/vendor/bootstrap/LICENSE` |
-| Newsreader (variable, latin subset) | via @fontsource-variable 5.x | `frontend/assets/fonts/newsreader-latin-opsz-*.woff2` | SIL Open Font License 1.1, © 2020 The Newsreader Project Authors | `frontend/assets/fonts/LICENSE-Newsreader.txt` |
-| Geist and Geist Mono (variable, latin subset) | via @fontsource-variable 5.x | `frontend/assets/fonts/geist-*.woff2` | SIL Open Font License 1.1, © 2024 The Geist Project Authors | `frontend/assets/fonts/LICENSE-Geist.txt` |
+| Inter (variable, Latin subset) | Google Fonts v20 | `frontend/assets/fonts/inter.woff2`, outlined wordmarks and favicon | SIL Open Font License 1.1 | `frontend/assets/fonts/LICENSE-Inter.txt` |
+| JetBrains Mono (variable, Latin subset) | Google Fonts v24 | `frontend/assets/fonts/jetbrains-mono.woff2` | SIL Open Font License 1.1 | `frontend/assets/fonts/LICENSE-JetBrains-Mono.txt` |
 
 The minified Bootstrap files keep their original copyright headers; only the trailing source-map
 comments were removed.
 
 ## Python packages installed with `requirements.txt` (not redistributed)
 
-Used only by Search analytics; installed by `pip`, never committed:
+Search Analytics and Search Quality use these packages. Install them with `pip`.
 
 | Package | Licence |
 |---|---|
 | pandas (and its dependencies numpy, python-dateutil, tzdata) | BSD-3-Clause (numpy: BSD-3-Clause; python-dateutil: Apache-2.0/BSD; tzdata: Apache-2.0) |
 | matplotlib (and its dependencies, including Pillow, contourpy, kiwisolver, fonttools, cycler, pyparsing, packaging) | Matplotlib licence (PSF-based); dependencies under their own permissive licences |
+
+The optional Google verifier is installed from `requirements-auth.txt`. The Google Auth Python Library uses the Apache 2.0 license. Google Identity Services is served directly by Google and the front end uses its official button.
 
 ## Development-only tools (not redistributed)
 

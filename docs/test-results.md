@@ -1,5 +1,33 @@
 # Verified test results
 
+## Rationalization and performance pass (2026-12-03 UTC)
+
+These are local runs against the working tree of `refactor/codebase-cleanup`, with the uncommitted
+changes included. The report, decision register and limitations are in
+[engineering-audit.md](engineering-audit.md), Part A. Every run used temporary data folders.
+
+| Suite | Environment | Result |
+|---|---|---|
+| Backend unit, API, search and security tests | WSL2 Ubuntu, Python 3.14.7 | **314/314 passed** (45 s) |
+| Backend tests | Native Windows, Python 3.11 | **314 run, OK, 1 skipped** (the Unix-only permission test) |
+| Browser suite (Playwright, Chromium), every spec | WSL2, headless Chromium | **106/106 passed** on the first run (10.2 min, 1 worker) |
+| Browser suite | Native Windows, Google Chrome | **105 passed, 1 failed** in the full run. The failure is a pre-existing race in `google-auth.spec.js:311`: `page.goto` is called while the sign-out navigation is still in flight. Run alone 8 times, the baseline tree fails 2 of 8 with the identical `net::ERR_ABORTED`, and this tree passes 8 of 8. |
+| Start-up smoke test | WSL2 and native Windows | **Passed on both** |
+| Security probe (14 checks: headers, CSRF, roles, upload limits, path traversal, Owner protection) | WSL2 | **14/14 passed**; report identical to the earlier pass |
+| 281-probe retrieval dump | WSL2 | Byte-identical to the baseline tree |
+| Relevance evaluation (controlled set of 38 queries and natural-questions set) | WSL2 and native Windows | Per-query metrics byte-identical; P@5 0.200, R@5 0.977, MRR 0.954 |
+| Index against linear-scan benchmark | WSL2 | 380 equivalent retrieval pairs |
+| Browser suite, every spec | WSL2, Firefox 159 (Playwright build) | 99 passed, 7 failed; the same 7 fail on the baseline tree (Firefox and harness limitations, and one pre-existing Firefox-only overflow on `/owner/admins` at 320 px) |
+| Visual regression, 9 viewports × 3 themes plus the authenticated pages | WSL2, headless Chromium | No design differences. The only differences are the text caret, 1-pixel anti-aliasing, and one raster-tile-seam variant explained in the audit (§A6). Horizontal overflow is 0 px at all 108 viewport captures. |
+| Clean package built from `scripts/release-files.txt` | WSL2 | **302 files**; no `.env`, `data/`, keys or generated output; 314/314 backend tests and the smoke test pass from the extracted package |
+
+New tests:
+
+| Module | Tests | Covers |
+|---|---:|---|
+| `tests/backend/test_http_contracts.py` | 12 | Weak `ETag` format and stability; `304` for GET and HEAD with weak, strong, list and `*` validators; a full body for other validators; a new `ETag` after an edit; no validator on the HTML document; refused paths stay `404`; the same behaviour in production caching mode; gzip only when accepted (including `q=0`), byte-identical after decoding, never for fonts or the document, with `Vary: Accept-Encoding`, on `HEAD` and on `304`, recompressed after an edit |
+| `tests/backend/test_frontend_entry.py` | 2 | The `modulepreload` list equals the static import graph of `main.js`, with no duplicates and every file present, and it comes before the entry script |
+
 ## Search analytics run (2026-11-28 UTC)
 
 Recorded from local runs against `feature/search-analytics`, which includes `feature/analytics-backend`.
