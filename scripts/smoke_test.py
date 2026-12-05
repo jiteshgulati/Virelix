@@ -78,14 +78,15 @@ def main() -> int:
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     try:
         c = Client(port)
-        for _ in range(100):
+        # Up to about 30 s: a cold start indexes the full shared corpus (about 9 s for 1,500 documents).
+        for _ in range(300):
             try:
                 status, health = c.call("GET", "/api/health")
                 break
             except OSError:
                 time.sleep(0.1)
         else:
-            check("server started", False, "no response within 10 s")
+            check("server started", False, "no response within 30 s")
         check("health endpoint", status == 200 and health["status"] == "ok")
         status, page = c.call("GET", "/")
         check("interface served", status == 200 and b'type="module"' in page)

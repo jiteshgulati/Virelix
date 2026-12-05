@@ -290,7 +290,8 @@ These are deliberate scope decisions or current limits, not defects.
   index is held in memory and rebuilt after a restart on the member's next search.
 - **Throttles.** Login and rate-limit counters are held in memory and reset when the server restarts.
 - **Scale.** JSON files and an in-memory corpus suit a coursework-sized collection, not many users or
-  large corpora. Analytics and evaluation limits are in [search-analytics.md](search-analytics.md) and
+  large corpora. With the 1,500-document shared corpus, start-up takes about 9 s on a first start (index build and
+  save) and about 4 s when the saved index is reloaded, measured on a local WSL2 machine. Analytics and evaluation limits are in [search-analytics.md](search-analytics.md) and
   [search-quality.md](search-quality.md).
 - **`VIRELIX_SECRET_KEY`** is reserved. Tokens are random and stored only as SHA-256 hashes, so nothing
   is signed with it yet.

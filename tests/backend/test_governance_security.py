@@ -337,7 +337,8 @@ class StartupTests(unittest.TestCase):
         proc = subprocess.Popen([sys.executable, str(ROOT / "run.py")], cwd=ROOT, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         try:
-            for _ in range(50):
+            # Up to about 30 s: a cold start indexes the full shared corpus (about 9 s for 1,500 documents).
+            for _ in range(300):
                 try:
                     with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=1) as r:
                         health = json.loads(r.read())
