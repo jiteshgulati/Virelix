@@ -5,29 +5,21 @@ import { session } from "../core/store.js";
 import { updateQuery, currentPath } from "../core/router.js";
 import { date, num, plural, sourceLabel, modeLabel } from "../core/format.js";
 import { searchbar, bindSearchbar } from "../components/searchbar.js";
+import { retrievalPanel } from "../components/retrieval.js";
 import { createFilterPanel, countActive } from "../components/filter-panel.js";
 import { toggleSave, collectionPicker, copyLink } from "../components/workspace.js";
 import { toast, toastError, setBusy } from "../components/feedback.js";
-import { empty, errorBlock, unavailable } from "../components/states.js";
+import { empty, errorBlock } from "../components/states.js";
+import { capabilities, externalPanel, mountOverview } from "../components/intelligence.js";
 
 const TABS = [
   { id: "all", label: "All", icon: "layers" },
   { id: "overview", label: "AI Overview", icon: "quote" },
   { id: "web", label: "Web", icon: "globe" },
-  { id: "academic", label: "Academic", icon: "graduation" },
   { id: "code", label: "Code", icon: "code" },
   { id: "images", label: "Images", icon: "image" },
-  { id: "videos", label: "Videos", icon: "video" },
-  { id: "books", label: "Books", icon: "book" },
 ];
-const UNAVAILABLE = {
-  web: { iconName: "globe", title: "Web results aren't connected", body: "Virelix searches its shared corpus and your private attachments. No web search provider is integrated, so there are no web results to show.", points: ["Your query still runs against the corpus under All.", "Your private attachments are included when “My attachments” is selected."] },
-  academic: { iconName: "graduation", title: "No academic index is connected", body: "Scholarly databases (papers, citations, journals) aren't integrated. The shared corpus contains academic-style articles, which appear under All.", points: ["Use the Subject filter to narrow the corpus, e.g. Information Retrieval.", "Scholarly sources aren't connected."] },
-  code: { iconName: "code", title: "Code search isn't available", body: "There's no source-code index. Virelix currently indexes plain-text documents only.", points: ["Technical articles about algorithms and data structures appear under All."] },
-  images: { iconName: "image", title: "Image search isn't available", body: "Virelix doesn't process images. Image-based search isn't available.", points: ["Only .txt documents are supported."] },
-  videos: { iconName: "video", title: "Video search isn't available", body: "No video source is connected and media isn't indexed.", points: ["Only .txt documents are supported."] },
-  books: { iconName: "book", title: "Book search isn't connected", body: "No catalogue or book provider is integrated. Long-form documents you add to the corpus appear under All.", points: ["Admins can add .txt documents to the shared corpus."] },
-};
+const EXTERNAL_TABS = new Set(["web", "code", "images"]);
 const SORTS = [
   ["relevance", "Relevance"], ["title_asc", "Title A–Z"], ["title_desc", "Title Z–A"], ["date_desc", "Newest first"], ["date_asc", "Oldest first"],
 ];
@@ -58,6 +50,14 @@ function readFilters(query, prefs) {
   };
 }
 
+function readRefinements(query) {
+  try {
+    const values = JSON.parse(query.get("refine") || "[]");
+    if (Array.isArray(values) && values.length <= 5 && values.every((v) => typeof v === "string" && v.length <= 200)) return values;
+  } catch { /* Ignore malformed URL state. */ }
+  return [];
+}
+
 function pageList(page, pages) {
   const out = new Set([1, pages, page, page - 1, page + 1]);
   const list = [...out].filter((p) => p >= 1 && p <= pages).sort((a, b) => a - b);
@@ -70,13 +70,16 @@ export default async function search(root, ctx) {
   root.classList.add("wide");
   const prefs = session.user.prefs;
   const defaults = { sources: prefs.default_sources, mode: prefs.default_mode, categories: [] };
+  const refinements = readRefinements(ctx.query);
   const state = {
     q: (ctx.query.get("q") || "").trim(),
     tab: TABS.some((t) => t.id === ctx.query.get("tab")) ? ctx.query.get("tab") : "all",
     sort: (() => { const s = SORT_ALIASES[ctx.query.get("sort")] || ctx.query.get("sort"); return SORTS.some(([v]) => v === s) ? s : "relevance"; })(),
     page: Math.max(1, parseInt(ctx.query.get("page") || "1", 10) || 1),
     filters: readFilters(ctx.query, prefs),
-    record: true,
+    refinements,
+    refining: Boolean(refinements.length || history.state?.vxRefining),
+    record: !refinements.length && !history.state?.vxRefining,
     // Search submission identity. Arriving at a results URL counts as a submission; a reload or
     // back/forward to the same history entry reuses its ID, so it is never counted twice.
     submission: history.state?.vxSubmission || newSubmissionId(),
@@ -85,12 +88,14 @@ export default async function search(root, ctx) {
   let controller = null;
   let facets = { sources: [], categories: [], document_types: [] };
   let filterPanel = null;
+  let methodPopover = null;
+  const capabilityRequest = capabilities().catch(() => ({}));
 
   mount(root, html`
     <div class="vx-results-head">
       <h1 class="visually-hidden" data-h1>Search</h1>
       <div class="vx-results-tools">
-        ${searchbar({ value: state.q, attach: false, id: "results-q" })}
+        ${searchbar({ value: state.q, attach: false, voice: true, id: "results-q" })}
         <div class="vx-filter-anchor" data-filter-anchor>
           <button type="button" class="vx-btn vx-filter-btn" data-filter-trigger>${icon("filter", "sm")} Filter <span class="n" data-filter-count hidden></span></button>
         </div>
@@ -101,21 +106,23 @@ export default async function search(root, ctx) {
       </div>
       <div class="vx-tabs vx-results-tabs" role="tablist" aria-label="Result categories" data-tabs></div>
     </div>
+    <div data-refinements></div>
     <div class="vx-results-body" id="results-panel" role="tabpanel" data-body tabindex="-1"></div>
     <div class="vx-followup" data-followup hidden>
       <form data-followup-form novalidate>
         ${icon("plus", "sm")}
-        <label class="visually-hidden" for="followup">Refine this search with more words</label>
-        <input id="followup" name="followup" maxlength="200" autocomplete="off" placeholder="Refine — add words to this search">
+        <label class="visually-hidden" for="followup">Narrow these results</label>
+        <input id="followup" name="followup" maxlength="200" autocomplete="off" placeholder="Refine — require additional terms" aria-describedby="refine-note">
         <button type="submit" class="vx-btn primary sm">Refine</button>
       </form>
-      <div class="note">Follow-ups add terms to your current query. Conversational follow-up questions arrive with AI Answers, which isn't available yet.</div>
+      <div class="note" id="refine-note">Keep only documents that match these terms too.</div>
     </div>`);
 
   const body = $("[data-body]", root);
   const tabsEl = $("[data-tabs]", root);
-  const { input } = bindSearchbar(root, {
-    onSubmit: (q) => { state.q = q; state.page = 1; state.record = true; newSubmission(); sync(); run(); },
+  const { input, destroy: destroySearchbar } = bindSearchbar(root, {
+    capabilityRequest,
+    onSubmit: (q) => { state.q = q; state.refinements = []; state.refining = false; state.page = 1; state.record = true; newSubmission(); sync(); run(); },
   });
   if (!state.q) input.focus();
 
@@ -124,7 +131,7 @@ export default async function search(root, ctx) {
     tabsEl.hidden = !state.q;
     mount(tabsEl, html`${TABS.map((t) => html`<button type="button" class="vx-tab" role="tab" id="tab-${t.id}" data-tab="${t.id}"
       aria-selected="${state.tab === t.id}" aria-controls="results-panel" tabindex="${state.tab === t.id ? 0 : -1}">
-      ${icon(t.icon, "sm")} ${t.label}${UNAVAILABLE[t.id] ? html` <span class="vx-stamp" aria-label="not connected">n/a</span>` : ""}</button>`)}`);
+      ${t.label}</button>`)}`);
     body.setAttribute("aria-labelledby", `tab-${state.tab}`);
   }
   function renderSort() {
@@ -141,42 +148,56 @@ export default async function search(root, ctx) {
     const el = $("[data-filter-count]", root);
     el.hidden = !n;
     el.textContent = String(n);
-    $("[data-filter-trigger]", root).setAttribute("aria-label", n ? `Filter, ${n} active` : "Filter");
+    const trigger = $("[data-filter-trigger]", root);
+    trigger.setAttribute("aria-label", n ? `Filter, ${n} active` : "Filter");
+    trigger.disabled = EXTERNAL_TABS.has(state.tab);
   }
   function newSubmission() { state.submission = newSubmissionId(); state.sendSubmission = true; }
 
-  function sync() {
+  function sync({ replace = true } = {}) {
     updateQuery({ q: state.q, tab: state.tab !== "all" ? state.tab : "", sort: state.sort !== "relevance" ? state.sort : "",
       page: state.page > 1 ? state.page : "", mode: state.filters.mode !== defaults.mode ? state.filters.mode : "",
       sources: state.filters.sources.join() !== defaults.sources.join() ? state.filters.sources : "",
-      categories: state.filters.categories });
-    try { history.replaceState({ ...(history.state || {}), vxSubmission: state.submission }, "", location.href); } catch { /* ignore */ }
+      categories: state.filters.categories, refine: state.refinements.length ? JSON.stringify(state.refinements) : "" }, { replace });
+    try { history.replaceState({ ...(history.state || {}), vxSubmission: state.submission, vxRefining: state.refining }, "", location.href); } catch { /* ignore */ }
     try { sessionStorage.setItem(FKEY, JSON.stringify(state.filters)); } catch { /* ignore */ }
     setTitle(state.q ? `“${state.q}”` : "Search");
     renderTabs();
     renderSort();
     renderFilterCount();
     $("[data-followup]", root).hidden = !state.q || state.tab !== "all";
+    mount($("[data-refinements]", root), state.tab === "all" && state.refinements.length ? html`
+      <div class="vx-applied" role="group" aria-label="Active refinements">
+        ${state.refinements.map((value, i) => html`<button type="button" class="vx-btn sm quiet" data-remove-refinement="${i}"
+          aria-label="Remove refinement ${value}">${value} ${icon("x", "sm")}</button>`)}
+        ${state.refinements.length > 1 ? html`<button type="button" class="vx-btn sm quiet" data-clear-refinements>Clear refinements</button>` : ""}
+      </div>` : "");
   }
 
   // ---------- content ----------
   async function run() {
     controller?.abort();
+    methodPopover?.dispose();
+    methodPopover = null;
     controller = new AbortController();
     const signal = controller.signal;
-    if (!state.q) return renderLanding();
-    if (UNAVAILABLE[state.tab]) {
-      mount(body, unavailable({ ...UNAVAILABLE[state.tab], stamp: "Not connected", actions: html`<button type="button" class="vx-btn" data-tab-go="all">${icon("layers", "sm")} See corpus results</button>` }));
-      return;
-    }
+    if (!state.q) { body.removeAttribute("aria-busy"); return renderLanding(); }
     body.setAttribute("aria-busy", "true");
     mount(body, html`<div class="vx-results-meta"><div class="vx-skeleton vx-skel-line w-50"></div></div>${Array.from({ length: 4 }, () => html`
       <div class="vx-result"><span></span><div><div class="vx-skeleton vx-skel-line w-25"></div><div class="vx-skeleton vx-skel-line w-50"></div><div class="vx-skeleton vx-skel-line"></div><div class="vx-skeleton vx-skel-line w-75"></div></div></div>`)}`);
     try {
-      if (state.tab === "overview") await runOverview(signal);
-      else await runAll(signal);
+      if (state.tab === "overview") {
+        const [flags] = await Promise.all([capabilityRequest, runOverview(signal)]);
+        if (!signal.aborted && flags.answers) mountOverview(body, state.q, state.filters.mode, signal);
+      } else if (EXTERNAL_TABS.has(state.tab)) {
+        const flags = await capabilityRequest;
+        if (signal.aborted) return;
+        externalPanel(body, state.tab, state.q, { signal, canExplain: flags.answers,
+          enabled: state.tab === "web" ? flags.web : flags.catalogs,
+          state: flags.status?.[state.tab === "web" ? "web" : "catalogs"] });
+      } else await runAll(signal);
     } catch (err) {
-      if (err.name === "AbortError") return;
+      if (signal.aborted || err.name === "AbortError") return;
       mount(body, err.code === "invalid_query"
         ? empty({ glyph: "?", title: "That query can't be searched", body: `${err.message} Try words or numbers, e.g. “inverted index”.` })
         : errorBlock(err));
@@ -197,11 +218,17 @@ export default async function search(root, ctx) {
   async function runAll(signal) {
     const params = { q: state.q, mode: state.filters.mode, sort: state.sort, page: state.page, per_page: prefs.per_page,
       sources: state.filters.sources, categories: state.filters.categories, record: state.record && state.page === 1 ? 1 : "", tab: "all",
+      refine: state.refinements.length ? JSON.stringify(state.refinements) : "",
       event: state.record && state.sendSubmission && state.page === 1 ? state.submission : "" };
     const data = await get(`/api/search${qs(params)}`, { signal });
+    if (signal.aborted) return;
     state.record = false;
     state.sendSubmission = false;
-    if (data.page !== state.page) { state.page = data.page; sync(); }
+    if (data.page !== state.page || (data.refinements && data.refinements.length !== state.refinements.length)) {
+      state.page = data.page;
+      if (data.refinements) state.refinements = data.refinements;
+      sync();
+    }
     const showEx = prefs.show_excerpts !== false;
     const showTerms = prefs.show_matched_terms !== false;
     const offset = (data.page - 1) * data.per_page;
@@ -211,15 +238,19 @@ export default async function search(root, ctx) {
     const hasApplied = countActive(state.filters, defaults) > 0;
     const how = { all: "contain all of", any: "contain any of", phrase: "contain the phrase" }[data.mode];
 
-    mount(body, html`
+    mount(body, html`<div class="vx-results-layout">
+      <div class="vx-result-list">
       <div class="vx-results-meta">
         <div><strong class="tabular">${plural(data.total, "document")}</strong> ${how}
-          ${data.mode === "phrase" ? html`<span class="vx-term">${data.terms.join(" ")}</span>` : data.terms.map((t) => html` <span class="vx-term">${t}</span>`)}
+          ${data.mode === "phrase" ? html`<span class="vx-term">${(data.phrases?.[0] || data.terms).join(" ")}</span>` : data.terms.map((t) => html` <span class="vx-term">${t}</span>`)}
           <span class="ms-1">· searched ${num(data.searched)}</span></div>
-        <span class="vx-row gap-2"><span class="meta tabular" title="Time the server took to find and rank these results">${data.response_time_ms} ms</span>
-        <button type="button" class="vx-btn sm quiet" data-bs-toggle="popover" data-method>${icon("info", "sm")} How results are ranked</button></span>
+        <span class="meta mono" title="Time the server took to find and rank these results">${num(data.response_time_ms)} ms</span>
       </div>
       ${hasApplied ? html`<div class="vx-applied">${applied}<button type="button" class="vx-btn sm quiet" data-clear-filters>Clear filters</button></div>` : ""}
+      ${data.related_phrases?.length ? html`<p class="meta">Try an exact phrase ${data.related_phrases.map((phrase) => html`
+        <a class="vx-btn sm quiet" href="/search${qs({ q: phrase, mode: "phrase", sort: state.sort, sources: state.filters.sources, categories: state.filters.categories })}">${phrase}</a>`)}</p>` : ""}
+      ${data.suggested_refinements?.length && state.refinements.length < 5 ? html`<p class="meta">Narrow by subject ${data.suggested_refinements.map((phrase) => html`
+        <button type="button" class="vx-btn sm quiet" data-add-refinement="${phrase}">${phrase}</button>`)}</p>` : ""}
       ${data.terms_without_matches.length && data.total ? html`<div class="vx-notice">${icon("info")}<div>No document contains ${data.terms_without_matches.map((t) => html`<span class="vx-term missing">${t}</span> `)}</div></div>` : ""}
       ${data.total ? html`<ol class="vx-results" start="${offset + 1}" aria-label="Results">${data.results.map((r, i) => resultItem(r, offset + i + 1, data, showEx, showTerms))}</ol>
         ${data.pages > 1 ? html`<nav class="vx-results-foot" aria-label="Result pages"><span class="meta tabular">Showing ${num(offset + 1)}–${num(offset + data.results.length)} of ${num(data.total)}</span>
@@ -229,9 +260,24 @@ export default async function search(root, ctx) {
               : html`<li class="page-item ${p === data.page ? "active" : ""}"><button class="page-link" data-page="${p}" ${p === data.page ? html`aria-current="page"` : ""} aria-label="Page ${p}">${p}</button></li>`)}
             <li class="page-item ${data.page === data.pages ? "disabled" : ""}"><button class="page-link" data-page="${data.page + 1}" aria-label="Next page" ${data.page === data.pages ? "disabled" : ""}>${icon("arrowRight", "sm")}</button></li>
           </ul></nav>` : ""}`
-      : noResults(data)}`);
+      : noResults(data)}
+      </div>
+      ${retrievalPanel(data, { showTerms })}
+    </div>`);
     const pop = $("[data-method]", body);
-    if (pop) new window.bootstrap.Popover(pop, { content: `${data.method} A score is a count of occurrences, not a percentage.`, placement: "bottom", trigger: "focus click", customClass: "vx-popover" });
+    const notes = [
+      data.ignored_terms?.length && "Common wording was skipped for this search.",
+      data.mode !== "phrase" && data.phrases?.length && "Quoted phrases must occur in order.",
+      data.refinements?.length && "Refinements must also match. They leave the original score unchanged.",
+      "Highlighted title words and adjacent terms show matching evidence.",
+    ];
+    methodPopover = new window.bootstrap.Popover(pop, {
+      content: [`${data.method} A score is a count of occurrences, not a percentage.`, ...notes].filter(Boolean).join(" "),
+      placement: "bottom", trigger: "focus click", customClass: "vx-popover",
+    });
+    pop.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") methodPopover?.hide();
+    });
     announce(`${data.total} documents found`);
   }
 
@@ -241,7 +287,8 @@ export default async function search(root, ctx) {
     if (data.mode === "phrase") suggestions.push(html`<button type="button" class="vx-btn" data-mode-go="all">Match all terms anywhere</button>`);
     if (countActive(state.filters, defaults)) suggestions.push(html`<button type="button" class="vx-btn" data-clear-filters>Clear filters</button>`);
     return empty({ glyph: "∅", title: "No documents match", center: false,
-      body: data.terms_without_matches.length
+      body: data.refinements?.length ? "No document matches the search and all active refinements. Remove a refinement to broaden the results."
+        : data.terms_without_matches.length
         ? `None of the searched documents contain: ${data.terms_without_matches.join(", ")}. Check the spelling or try different words.`
         : "Each word appears somewhere, but no single document satisfies this matching mode and these filters.",
       actions: suggestions });
@@ -260,12 +307,13 @@ export default async function search(root, ctx) {
           ${r.category ? html`<span class="dot"></span><span>${r.category}</span>` : ""}
           ${r.date ? html`<span class="dot"></span><span>${date(r.date)}</span>` : ""}
           <span class="dot"></span><span class="mono">${r.filename}</span></div>
-        <h3><a href="${href}">${highlight(r.title, terms)}</a></h3>
+        <h3><a href="${href}">${highlight(r.title, r.title_matches || terms)}</a></h3>
         ${showEx ? snippetBlock(r, terms) : ""}
         <div class="foot">
           <div class="vx-provenance">
             <span class="vx-score" role="img" aria-label="Score ${r.score}: ${scoreParts(r)}" title="Score: total occurrences of your words in this document">score <b>${num(r.score)}</b></span>
             ${showTerms ? html`<span class="lbl">matched ${terms.length}/${data.terms.length}</span>
+            ${r.terms_together ? html`<span class="lbl" title="All scoring terms occur together in query order">terms together</span>` : ""}
             ${terms.map((t) => html`<span class="vx-term" title="${t} occurs ${r.term_frequencies[t]} ${r.term_frequencies[t] === 1 ? "time" : "times"}">${t}<span class="tf">×${r.term_frequencies[t]}</span></span>`)}${r.missing_terms.map((t) => html`<span class="vx-term missing" title="Not in this document">${t}</span>`)}` : ""}</div>
           <div class="acts">
             ${isCorpus ? html`<button type="button" class="vx-btn sm quiet" data-save="${r.doc_id}" aria-pressed="${r.saved}" aria-label="${r.saved ? "Remove from Saved Results" : "Save result"}">${icon("bookmark", "sm")}<span data-label>${r.saved ? "Saved" : "Save"}</span></button>
@@ -290,6 +338,7 @@ export default async function search(root, ctx) {
 
   async function runOverview(signal) {
     const data = await get(`/api/search/overview${qs({ q: state.q, mode: state.filters.mode })}`, { signal });
+    if (signal.aborted) return;
     if (!data.passages.length) {
       mount(body, empty({ glyph: "“", title: "Nothing to quote for this query", body: data.matching_documents
         ? "Matching documents were found, but no single sentence contains your terms. Open the results under All."
@@ -298,19 +347,17 @@ export default async function search(root, ctx) {
     }
     const refIndex = Object.fromEntries(data.references.map((r, i) => [r.doc_id, i + 1]));
     mount(body, html`<article class="vx-overview" aria-labelledby="ov-title">
-      <div class="vx-overview-head"><div class="vx-row gap-2"><h2 class="section-title" id="ov-title">Extractive preview</h2>
-        <span class="vx-stamp accent">Not generative AI</span></div>
-        <button type="button" class="vx-btn sm" data-save-overview>${icon("bookmark", "sm")} Save answer</button></div>
+      <div class="vx-overview-head"><h2 class="section-title" id="ov-title">Document excerpts</h2>
+        <button type="button" class="vx-btn sm" data-save-overview>${icon("bookmark", "sm")} Save excerpts</button></div>
       <div class="vx-overview-body">
-        <p class="meta">${data.method} Drawn from ${plural(data.matching_documents, "matching document")} in the shared corpus.</p>
+        <p class="meta">Quoted from the highest-ranked shared documents. ${plural(data.matching_documents, "document")} matched this search.</p>
         ${data.passages.map((p) => html`<div class="vx-quote"><span class="n">[${refIndex[p.doc_id]}]</span>
           <div><blockquote>${highlight(p.text, p.matched_terms)}</blockquote>
           <cite><a href="/documents/${encodeURIComponent(p.doc_id)}${qs({ terms: p.matched_terms.join(" "), from: currentPath() })}">${p.title}</a> · sentence ${p.sentence_index + 1}</cite></div></div>`)}
       </div>
       <ol class="vx-refs" aria-label="References">${data.references.map((r, i) => html`<li><span class="n">[${i + 1}]</span>
         <a href="/documents/${encodeURIComponent(r.doc_id)}">${r.title}</a><span class="meta">${sourceLabel(r.source)}</span></li>`)}</ol>
-    </article>
-    <div class="vx-notice">${icon("sparkle")}<div><strong>This isn't a generated answer.</strong> Every sentence above is quoted from a document in the shared corpus. AI Answers isn't available yet.</div></div>`);
+    </article>`);
   }
 
   // ---------- events ----------
@@ -330,6 +377,15 @@ export default async function search(root, ctx) {
     }),
     on(root, "click", "[data-tab-go]", (e, btn) => selectTab(btn.dataset.tabGo)),
     on(root, "click", "[data-sort]", (e, btn) => { state.sort = btn.dataset.sort; state.page = 1; sync(); run(); }),
+    on(root, "click", "[data-add-refinement]", (e, btn) => {
+      setRefinements([...state.refinements, btn.dataset.addRefinement]);
+      $("#followup", root).focus();
+    }),
+    on(root, "click", "[data-remove-refinement]", (e, btn) => {
+      setRefinements(state.refinements.filter((_, i) => i !== Number(btn.dataset.removeRefinement)));
+      $("#followup", root).focus();
+    }),
+    on(root, "click", "[data-clear-refinements]", () => { setRefinements([]); $("#followup", root).focus(); }),
     on(body, "click", "[data-page]", (e, btn) => {
       state.page = parseInt(btn.dataset.page, 10);
       sync(); run();
@@ -338,6 +394,7 @@ export default async function search(root, ctx) {
     }),
     on(body, "click", "[data-mode-go]", (e, btn) => applyFilters({ ...state.filters, mode: btn.dataset.modeGo })),
     on(body, "click", "[data-clear-filters]", () => applyFilters(structuredClone(defaults))),
+    on(body, "click", "[data-retry]", () => run()),
     on(body, "click", "[data-save]", (e, btn) => toggleSave(btn, btn.dataset.save, state.q)),
     on(body, "click", "[data-collect]", (e, btn) => collectionPicker(btn.dataset.collect, btn.dataset.title)),
     on(body, "click", "[data-copy]", (e, btn) => copyLink(btn.dataset.copy)),
@@ -348,7 +405,7 @@ export default async function search(root, ctx) {
         setBusy(btn, false);
         btn.disabled = true;
         btn.textContent = "Saved";
-        toast(html`Preview saved. <a href="/saved">View Saved Results</a>`);
+        toast(html`Excerpts saved. <a href="/saved">View Saved Results</a>`);
       } catch (err) { setBusy(btn, false); toastError(err); }
     }),
   ];
@@ -356,13 +413,24 @@ export default async function search(root, ctx) {
     e.preventDefault();
     const extra = e.target.followup.value.trim();
     if (!extra) { e.target.followup.focus(); return; }
+    if (state.refinements.some((value) => value.toLowerCase() === extra.toLowerCase())) {
+      toast("That refinement is already active.", { tone: "info" }); return;
+    }
+    if (state.refinements.length >= 5) {
+      toast("Remove a refinement before adding another.", { tone: "info" }); return;
+    }
     e.target.followup.value = "";
-    state.q = `${state.q} ${extra}`.slice(0, 300);
-    input.value = state.q;
-    input.dispatchEvent(new Event("input"));
-    state.page = 1; state.record = true; newSubmission();
-    sync(); run();
+    setRefinements([...state.refinements, extra]);
   });
+
+  function setRefinements(values) {
+    state.refinements = values;
+    state.refining = true;
+    state.page = 1;
+    state.record = false;
+    state.sendSubmission = false;
+    sync({ replace: false }); run();
+  }
 
   function selectTab(id) {
     if (state.tab === id) return;
@@ -373,10 +441,18 @@ export default async function search(root, ctx) {
   function applyFilters(next) {
     state.filters = next;
     filterPanel?.setValue(next);
-    state.page = 1; state.record = true;
+    state.page = 1; state.record = !state.refining;
     sync(); run();
     toast("Filters applied.", { tone: "info", timeout: 2000 });
   }
+
+  ctx.onCleanup(() => {
+    controller?.abort();
+    destroySearchbar();
+    offs.forEach((off) => off());
+    filterPanel?.destroy();
+    methodPopover?.dispose();
+  });
 
   sync();
   const runPromise = run();
@@ -384,15 +460,8 @@ export default async function search(root, ctx) {
     facets = await get("/api/search/facets");
     if (!ctx.isCurrent()) return;
     filterPanel = createFilterPanel($("[data-filter-anchor]", root), { facets, value: state.filters, defaults, onApply: applyFilters });
-  } catch (err) {
-    $("[data-filter-trigger]", root).disabled = true;
+  } catch {
+    if (ctx.isCurrent()) $("[data-filter-trigger]", root).disabled = true;
   }
   await runPromise;
-
-  return () => {
-    controller?.abort();
-    offs.forEach((off) => off());
-    filterPanel?.destroy();
-    $$("[data-method]", root).forEach((el) => window.bootstrap.Popover.getInstance(el)?.dispose());
-  };
 }

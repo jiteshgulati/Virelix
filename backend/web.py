@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from http.cookies import SimpleCookie
+from http.cookies import CookieError, SimpleCookie
 from typing import Any, Callable
 from urllib.parse import parse_qs, unquote
 
@@ -41,13 +41,16 @@ class Request:
         query = {k: v[-1] for k, v in parse_qs(qs, keep_blank_values=True).items()}
         lower = {k.lower(): v for k, v in headers.items()}
         cookies = {}
-        if "cookie" in lower:
+        # Browsers also send cookies written by Google Identity Services. An
+        # invalid value in one pair must not discard the application's cookies.
+        for pair in lower.get("cookie", "").split(";"):
             jar = SimpleCookie()
             try:
-                jar.load(lower["cookie"])
-                cookies = {k: m.value for k, m in jar.items()}
-            except Exception:
-                cookies = {}
+                jar.load(pair.strip())
+            except CookieError:
+                continue
+            for key, morsel in jar.items():
+                cookies.setdefault(key, morsel.value)
         return cls(method.upper(), unquote(path), query, lower, body, client_addr, cookies)
 
     def json(self) -> dict:

@@ -151,9 +151,10 @@ export default async function analytics(root, ctx) {
       </div>
       ${st.dataset === "usage" && !r.policy.collection_enabled && has ? html`<div class="vx-notice">${icon("info")}<div><strong>Collection is currently off.</strong> These are searches recorded while it was on.</div></div>` : ""}
 
-      <div class="vx-figures">
+      <div class="vx-figures emphasis">
         <div><div class="eyebrow">Searches</div><div class="figure">${num(s.searches)}</div><div class="note">${num(s.unique_queries)} unique queries</div></div>
-        <div><div class="eyebrow">Search success rate</div><div class="figure">${pct(s.success_rate)}</div><div class="note">${has ? `${num(s.zero_results)} with no results (${pct(s.zero_result_rate)})` : "No searches"}</div></div>
+        <div><div class="eyebrow">Search success rate</div><div class="figure">${pct(s.success_rate)}</div><div class="note">${has ? html`
+          <div>${num(s.with_results)} with results</div><div>${num(s.zero_results)} with no results (${pct(s.zero_result_rate)})</div>` : "No searches"}</div></div>
         <div><div class="eyebrow">Mean response</div><div class="figure">${ms(lat.mean)}</div><div class="note">median ${ms(lat.median)}</div></div>
         <div><div class="eyebrow">P95 response</div><div class="figure">${ms(lat.p95)}</div><div class="note">${has ? `of ${plural(lat.sample_size, "search", "searches")}` : "No measurements"}</div></div>
       </div>

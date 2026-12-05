@@ -12,6 +12,8 @@ FIX = {
     "fx-a.txt": "Title: Alpha Notes\nCategory: Fixtures\nDate: 2024-01-01\n---\nPython Python Python programming programming. This sentence is long enough to be quoted as a passage.",
     "fx-b.txt": "Title: Beta Notes\nCategory: Fixtures\nDate: 2024-03-01\n---\nPython programming is described here in a sentence long enough to quote.",
     "fx-c.txt": "Title: Gamma Notes\nCategory: Other\nDate: 2024-02-01\n---\nPython search appears in this sentence which is long enough to quote.",
+    "fx-context.txt": "Title: Context Notes\n---\nSearch appears here without the original subject.",
+    "fx-api.txt": "Title: REST API Design\n---\nPractical API authentication.",
 }
 for i in range(12):  # 12 documents that each mention "kestrel" once: pagination fixture
     FIX[f"fx-p{i:02}.txt"] = f"Title: Page Fixture {i:02}\nCategory: Paging\n---\nkestrel number {i}"
@@ -44,6 +46,24 @@ class RankedSearchApiTests(ServerTestCase):
         self.assertIsInstance(r["response_time_ms"], float)
         self.assertGreaterEqual(r["response_time_ms"], 0)
 
+    def test_question_history_and_snippets_use_the_right_form_of_query(self):
+        question = "What is Python programming?"
+        result = self.search(q=question, mode="all", record=1)
+        self.assertEqual((result["query"], result["terms"], result["ignored_terms"]),
+                         (question, ["python", "programming"], ["what", "is"]))
+        self.assertEqual([row["score"] for row in result["results"]], [5, 2])
+        self.assertEqual(self.c.get("/api/history")[1]["items"][0]["query"], question)
+        for row in result["results"]:
+            snippet = row["snippet"]
+            self.assertTrue(all(snippet["text"][start:end].casefold() in {"python", "programming"}
+                                for start, end in snippet["highlights"]))
+        phrase = self.search(q='"Python programming is"')['results']
+        self.assertEqual([row["title"] for row in phrase], ["Beta Notes"])
+        snippet = phrase[0]["snippet"]
+        self.assertEqual([snippet["text"][a:b] for a, b in snippet["highlights"]], ["Python programming is"])
+        status, error, _ = self.c.get(q("/api/search", q="what is"))
+        self.assertEqual((status, error["error"]["code"]), (400, "invalid_query"))
+
     def test_results_carry_structured_snippets(self):
         top = self.search(q="python programming")["results"][0]
         snip = top["snippet"]
@@ -58,6 +78,51 @@ class RankedSearchApiTests(ServerTestCase):
         self.assertEqual([x["title"] for x in self.search(q="python programming", mode="phrase")["results"]],
                          ["Alpha Notes", "Beta Notes"])
         self.assertEqual(self.search(q="programming python", mode="phrase")["total"], 0)
+
+    def test_technical_suggestion_and_title_evidence_leave_scores_unchanged(self):
+        question = self.search(q="What is API?")
+        keyword = self.search(q="api")
+        self.assertEqual(question["related_phrases"], ["application programming interface"])
+        self.assertEqual(question["suggested_refinements"], ['"rest api"'])
+        refined = self.search(q="What is API?", refine=json.dumps(['"rest api"']))
+        self.assertEqual(refined["results"], question["results"])
+        self.assertEqual(refined["suggested_refinements"], [])
+        self.assertEqual(question["results"], keyword["results"])
+        result = question["results"][0]
+        self.assertEqual(result["title_matches"], ["api"])
+        self.assertEqual(result["score"], result["term_frequencies"]["api"])
+        self.assertTrue(self.search(q="API authentication")["results"][0]["terms_together"])
+        self.assertEqual(self.search(q="Parau Api painting")["related_phrases"], [])
+        self.assertEqual(self.search(q='"API"')["related_phrases"], [])
+        self.assertEqual(self.search(q="application programming interface", mode="phrase")["phrases"],
+                         [["application", "programming", "interface"]])
+
+    def test_refine_preserves_modes_scores_and_history(self):
+        base = self.search(q="python programming", mode="any", record=1)
+        history = self.c.get("/api/history")[1]["items"]
+        narrowed = self.search(q="python programming", mode="any", refine=json.dumps(["search"]), record=1)
+        self.assertEqual(narrowed["results"], base["results"][-1:])
+        self.assertEqual(narrowed["terms"], ["python", "programming"])
+        self.assertEqual(narrowed["refinements"], ["search"])
+        self.assertEqual(self.c.get("/api/history")[1]["items"], history)
+
+        for mode in ("all", "phrase"):
+            refined = self.search(q="Python programming", mode=mode, sort="title_desc", categories="Fixtures",
+                                  refine=json.dumps(['"is described"', "sentence", "SENTENCE"]))
+            self.assertEqual((refined["mode"], refined["sort"], refined["categories"]), (mode, "title_desc", ["Fixtures"]))
+            self.assertEqual(refined["refinements"], ['"is described"', "sentence"])
+            self.assertEqual([(r["title"], r["score"]) for r in refined["results"]], [("Beta Notes", 2)])
+        self.assertEqual(self.search(q='"Python programming"', refine=json.dumps(['"described is"']))["total"], 0)
+        self.assertEqual(self.search(q="python programming", refine="[]")["results"], base["results"])
+
+    def test_refine_is_applied_before_pagination_and_validated(self):
+        narrowed = self.search(q="kestrel", per_page=5, page=3, refine=json.dumps(["number 11"]))
+        self.assertEqual((narrowed["total"], narrowed["page"], narrowed["results"][0]["title"]), (1, 1, "Page Fixture 11"))
+        for bad in ("invalid", "{}", '["  "]', '["what is"]', '[null]', '[' + '9' * 5000 + ']',
+                    json.dumps(["a" * 201]), json.dumps(["search"] * 6)):
+            with self.subTest(bad=bad):
+                status, data, _ = self.c.get(q("/api/search", q="python", refine=bad))
+                self.assertEqual((status, data["error"]["code"]), (400, "invalid_refinement"))
 
     def test_new_accounts_default_to_any_terms(self):
         self.assertEqual(self.search(q="python unicorn")["mode"], "any")
@@ -112,6 +177,27 @@ class RankedSearchApiTests(ServerTestCase):
 class PrivateIndexIsolationTests(ServerTestCase):
     corpus_files = []
     fixture_docs = {"shared.txt": "Title: Shared Notes\n---\nlapwing once"}
+
+    def test_refinement_only_intersects_the_callers_private_scope(self):
+        alice = self.signup("alice-refined@virelix.test")
+        bob = self.signup("bob-refined@virelix.test")
+        self.assertEqual(alice.upload("/api/attachments", "private.txt", b"lapwing lapwing seagrass")[0], 201)
+        self.assertEqual(bob.upload("/api/attachments", "unrelated.txt", b"seagrass")[0], 201)
+        url = q("/api/search", q="lapwing", sources="corpus,attachments", refine='["seagrass"]')
+        self.assertEqual([(r["source"], r["score"]) for r in alice.get(url)[1]["results"]], [("attachment", 2)])
+        self.assertEqual(bob.get(url)[1]["total"], 0)
+        self.assertEqual(self.owner().get(url)[1]["total"], 0)
+
+    def test_questions_use_effective_terms_in_a_combined_scope_without_sharing_private_results(self):
+        alice = self.signup("alice-question@virelix.test")
+        bob = self.signup("bob-question@virelix.test")
+        self.assertEqual(alice.upload("/api/attachments", "observations.txt", b"lapwing lapwing lapwing what is")[0], 201)
+        url = q("/api/search", q="What is a lapwing?", mode="all", sources="corpus,attachments")
+        self.assertEqual([(hit["source"], hit["score"]) for hit in alice.get(url)[1]["results"]],
+                         [("attachment", 3), ("corpus", 1)])
+        result = bob.get(url)[1]
+        self.assertEqual((result["terms"], result["total"]), (["lapwing"], 1))
+        self.assertEqual(result["results"][0]["source"], "corpus")
 
     def test_private_documents_are_ranked_but_only_for_their_owner(self):
         alice = self.signup("alice-private@virelix.test")

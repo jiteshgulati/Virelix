@@ -13,6 +13,7 @@ from urllib.parse import quote
 
 from backend.config import ROOT, Config
 from backend.server import create_server
+from tests.fixtures import copy_sample_corpus
 
 OWNER_EMAIL = "owner@virelix.test"
 DEV_KEY = "test-developer-key"
@@ -83,20 +84,20 @@ class ServerTestCase(unittest.TestCase):
 
     corpus_files: list[str] | None = None  # None = full sample corpus
     fixture_docs: dict[str, str] = {}      # extra synthetic documents: filename -> text
+    config_overrides: dict = {}            # Config fields to change for this class (e.g. env, frontend_dir)
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp(prefix="virelix-test-"))
         corpus = cls.tmp / "corpus"
-        corpus.mkdir()
-        for f in sorted((ROOT / "corpus").glob("*.txt")):
-            if cls.corpus_files is None or f.name in cls.corpus_files:
-                shutil.copy(f, corpus / f.name)
+        copy_sample_corpus(corpus, cls.corpus_files)
         for name, text in cls.fixture_docs.items():
             (corpus / name).write_text(text, encoding="utf-8")
         cls.cfg = Config(host="127.0.0.1", port=0, env="development", owner_email=OWNER_EMAIL,
                          secret_key="test", corpus_dir=corpus, data_dir=cls.tmp / "data",
                          frontend_dir=ROOT / "frontend", dev_mailbox=True, quiet=True, register_rate_limit=10_000, dev_mailbox_key=DEV_KEY)
+        for name, value in cls.config_overrides.items():
+            setattr(cls.cfg, name, value)
         cls.server, cls.app = create_server(cls.cfg)
         cls.port = cls.server.server_address[1]
         cls.cfg.port = cls.port

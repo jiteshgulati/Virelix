@@ -3,13 +3,13 @@ import { icon } from "../../core/icons.js";
 import { post } from "../../core/api.js";
 import { session } from "../../core/store.js";
 import { resetShell } from "../../core/router.js";
-import { authLayout, passwordField, bindReveal, strength } from "../../components/auth-layout.js";
+import { authToken, authLayout, passwordField, bindReveal, strength } from "../../components/auth-layout.js";
 import { setBusy, showFieldErrors, clearFieldErrors, formError } from "../../components/feedback.js";
 
 export default async function reset(root, ctx) {
-  const token = ctx.query.get("token") || "";
+  const token = authToken(ctx);
   history.replaceState({}, "", "/reset-password");
-  const card = authLayout(root, html`<div data-body><h1>Choose a new password</h1><p class="sub">Checking your link…</p></div>`);
+  const card = authLayout(root, ctx, html`<div data-body><h1>Choose a new password</h1><p class="sub">Checking your link…</p></div>`);
   const body = $("[data-body]", card);
 
   let info;

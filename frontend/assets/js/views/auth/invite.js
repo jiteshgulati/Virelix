@@ -1,23 +1,23 @@
 import { html, $, mount } from "../../core/dom.js";
 import { icon } from "../../core/icons.js";
-import { get, post } from "../../core/api.js";
+import { post } from "../../core/api.js";
 import { session } from "../../core/store.js";
 import { resetShell } from "../../core/router.js";
 import { datetime } from "../../core/format.js";
-import { authLayout } from "../../components/auth-layout.js";
+import { authLayout, authToken } from "../../components/auth-layout.js";
 import { setBusy, toast } from "../../components/feedback.js";
 
 export default async function invite(root, ctx) {
-  const token = ctx.query.get("token") || "";
-  const here = `/invite?token=${encodeURIComponent(token)}`;
-  const card = authLayout(root, html`<div data-body class="vx-state"><div class="seal">${icon("key", "lg")}</div><div><h1>Admin invitation</h1><p class="sub">Checking the invitation…</p></div></div>`);
+  const token = authToken(ctx);
+  const here = `/invite#token=${encodeURIComponent(token)}`;
+  const card = authLayout(root, ctx, html`<div data-body class="vx-state"><div class="seal">${icon("key", "lg")}</div><div><h1>Admin invitation</h1><p class="sub">Checking the invitation…</p></div></div>`);
   const body = $("[data-body]", card);
   const fail = (title, message, actions = html`<a class="vx-btn" href="/">Go to Virelix</a>`) => mount(body, html`
     <div class="seal danger">${icon("alert", "lg")}</div><div><h1>${title}</h1><p class="sub">${message}</p></div><div class="vx-row">${actions}</div>`);
 
   let info;
   try {
-    info = await get(`/api/invitations/peek?token=${encodeURIComponent(token)}`);
+    info = await post("/api/invitations/peek", { token });
   } catch (err) {
     return fail("Invitation not valid", err.message);
   }
@@ -29,8 +29,8 @@ export default async function invite(root, ctx) {
     mount(body, html`<div class="seal">${icon("key", "lg")}</div>
       <div><h1>You're invited to administer Virelix</h1>
       <p class="sub">This invitation is for <strong class="mono">${info.email}</strong> and expires ${datetime(info.expires_at)}. Sign in with that account — or create it — to accept.</p></div>
-      <div class="vx-row"><a class="vx-btn primary" href="/login?next=${encodeURIComponent(here)}">Sign in to accept</a>
-      <a class="vx-btn" href="/register?next=${encodeURIComponent(here)}">Create the account</a></div>
+      <div class="vx-row"><a class="vx-btn primary" href="/login#next=${encodeURIComponent(here)}">Sign in to accept</a>
+      <a class="vx-btn" href="/register#next=${encodeURIComponent(here)}">Create the account</a></div>
       <p class="meta">New accounts start as standard members and must verify their email first.</p>`);
     return;
   }

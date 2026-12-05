@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from backend import security as sec
 from tests.backend.helpers import PASSWORD, ServerTestCase
@@ -109,6 +110,59 @@ class VerificationAndLoginTests(ServerTestCase):
         status, data, _ = c.request("POST", "/api/collections", {"name": "x"}, origin="https://evil.example")
         self.assertEqual((status, data["error"]["code"]), (403, "bad_origin"))
         self.assertEqual(c.request("POST", "/api/collections", {"name": "x"})[0], 201)
+
+    def test_anonymous_session_is_the_only_csrf_bootstrap(self):
+        c = self.client()
+        self.assertIsNone(c.get("/api/health")[2].getheader("Set-Cookie"))
+        self.assertIsNone(c.get("/api/auth/session", headers={"Sec-Fetch-Site": "cross-site"})[2].getheader("Set-Cookie"))
+        status, error, response = c.request("POST", "/api/auth/register", {})
+        self.assertEqual((status, error["error"]["code"]), (403, "csrf_failed"))
+        self.assertIsNone(response.getheader("Set-Cookie"))
+        response = c.get("/api/auth/session")[2]
+        csrf = response.getheader("Set-Cookie").split("; ")
+        self.assertIn("Path=/", csrf)
+        self.assertIn("SameSite=Strict", csrf)
+        self.assertNotIn("HttpOnly", csrf)
+        self.assertNotIn("Secure", csrf)
+        self.assertIsNone(c.get("/api/auth/session")[2].getheader("Set-Cookie"))
+        self.assertEqual(c.request("POST", "/api/auth/register", {})[1]["error"]["code"], "validation_error")
+
+    def test_session_bootstrap_repairs_malformed_cookie_and_respects_secure_mode(self):
+        c = self.client()
+        c.cookies["vx_csrf"] = "malformed"
+        with patch.object(self.cfg, "secure_cookies", True):
+            response = c.get("/api/auth/session")[2]
+        attributes = response.getheader("Set-Cookie").split("; ")
+        self.assertIn("Secure", attributes)
+        self.assertIn("SameSite=Strict", attributes)
+        self.assertNotIn("HttpOnly", attributes)
+        self.assertNotEqual(c.cookies["vx_csrf"], "malformed")
+        self.assertEqual(c.request("POST", "/api/auth/register", {})[1]["error"]["code"], "validation_error")
+        email = "https-cookies@virelix.test"
+        self.signup(email)
+        with patch.object(self.cfg, "secure_cookies", True):
+            status, _, login = c.post("/api/auth/login", {"email": email, "password": PASSWORD})
+        self.assertEqual(status, 200)
+        flags = {value.split("=", 1)[0]: value.split("; ")[1:]
+                 for name, value in login.getheaders() if name.lower() == "set-cookie"}
+        for attributes in flags.values():
+            self.assertIn("Secure", attributes)
+            self.assertIn("SameSite=Strict", attributes)
+            self.assertIn("Path=/", attributes)
+        self.assertIn("HttpOnly", flags["vx_session"])
+        self.assertNotIn("HttpOnly", flags["vx_csrf"])
+
+    def test_google_state_does_not_mask_session_or_csrf_cookies(self):
+        c = self.signup("google-state@virelix.test")
+        parts = "; ".join(f"{name}={value}" for name, value in c.cookies.items())
+        headers = {"Cookie": 'g_state={"i_l":0,"fixture":"example"}; ' + parts}
+        status, session, response = c.get("/api/auth/session", headers=headers)
+        self.assertEqual(status, 200)
+        self.assertTrue(session["authenticated"])
+        self.assertIsNone(response.getheader("Set-Cookie"))
+        self.assertEqual(c.post("/api/collections", {"name": "Cookie isolation"}, headers=headers)[0], 201)
+        status, error, _ = c.post("/api/collections", {"name": "Invalid CSRF"}, headers=headers, csrf=False)
+        self.assertEqual((status, error["error"]["code"]), (403, "csrf_failed"))
 
     def test_protected_endpoints_require_auth(self):
         c = self.client()

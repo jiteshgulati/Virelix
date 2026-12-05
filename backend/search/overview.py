@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from backend.search.preprocess import split_sentences, tokenize
 
-OVERVIEW_METHOD = ("Extractive preview: sentences quoted verbatim from the highest-ranked matching documents, "
-                   "chosen by how many distinct query terms they contain. No generative model is used.")
+OVERVIEW_METHOD = ("Excerpts are quoted from the highest-ranked matching documents and ordered by "
+                   "how many distinct query terms they contain.")
 EXCERPT_CHARS = 280
 OVERVIEW_DOCUMENTS = 12
 

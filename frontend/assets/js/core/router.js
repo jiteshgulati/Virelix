@@ -1,18 +1,20 @@
 // History-API router with auth/role guards, lazy views and accessible transitions.
 import { session } from "./store.js";
-import { prefersReducedMotion } from "./prefs.js";
 import { announce, setTitle } from "./dom.js";
+import { applyQueryParams } from "./api.js";
 
 const ROUTES = [
   // public / auth layout
   { path: "/login", view: "auth/login", layout: "auth", guest: true, title: "Sign in" },
   { path: "/register", view: "auth/register", layout: "auth", guest: true, title: "Create account" },
+  { path: "/connect-google", view: "auth/connect-google", layout: "auth", auth: true, title: "Connect Google" },
   { path: "/verify-email", view: "auth/verify", layout: "auth", title: "Verify email" },
   { path: "/verify-pending", view: "auth/pending", layout: "auth", title: "Check your email" },
   { path: "/forgot-password", view: "auth/forgot", layout: "auth", title: "Forgot password" },
   { path: "/reset-password", view: "auth/reset", layout: "auth", title: "Choose a new password" },
   { path: "/invite", view: "auth/invite", layout: "auth", title: "Admin invitation" },
-  { path: "/terms", view: "auth/terms", layout: "auth", title: "Terms of use" },
+  { path: "/terms", view: "auth/terms", layout: "auth", title: "Terms of Service" },
+  { path: "/privacy", view: "auth/privacy", layout: "auth", title: "Privacy Policy" },
   { path: "/dev/mailbox", view: "dev/mailbox", layout: "auth", title: "Development mailbox" },
   // workspace
   { path: "/", view: "home", auth: true, nav: "home", title: "" },
@@ -47,6 +49,8 @@ let cleanup = null;
 let renderToken = 0;
 let renderShell = null;    // injected to avoid circular import
 let firstRender = true;    // leave focus alone on the initial page load (skip link stays first)
+const googlePage = (path) => /^\/(login|register|connect-google)\/?$/.exec(path)?.[1];
+const googleDocument = googlePage(location.pathname);
 
 export function configure({ shellFactory }) { renderShell = shellFactory; }
 
@@ -62,6 +66,11 @@ export function navigate(to, { replace = false } = {}) {
   const url = new URL(to, location.origin);
   if (url.origin !== location.origin) { location.href = to; return; }
   const target = url.pathname + url.search + url.hash;
+  // Each Google intent needs its own document and SDK configuration.
+  if (session.googleAuth && googlePage(url.pathname) !== googleDocument) {
+    location[replace ? "replace" : "assign"](target);
+    return;
+  }
   if (target === location.pathname + location.search + location.hash && !replace) return render();
   history[replace ? "replaceState" : "pushState"]({}, "", target);
   return render();
@@ -71,10 +80,7 @@ export function currentPath() { return location.pathname + location.search; }
 
 export function updateQuery(params, { replace = true } = {}) {
   const url = new URL(location.href);
-  Object.entries(params).forEach(([k, v]) => {
-    if (v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length)) url.searchParams.delete(k);
-    else url.searchParams.set(k, Array.isArray(v) ? v.join(",") : String(v));
-  });
+  applyQueryParams(url.searchParams, params);
   // Replacing keeps this entry's state (e.g. the search submission ID); a new entry starts empty.
   history[replace ? "replaceState" : "pushState"](replace ? (history.state || {}) : {}, "", url.pathname + url.search);
 }
@@ -92,15 +98,15 @@ export async function render() {
 
   if (found?.route.auth && !user) {
     const next = encodeURIComponent(location.pathname + location.search);
-    history.replaceState({}, "", `/login${location.pathname === "/" ? "" : `?next=${next}`}`);
-    return render();
+    return navigate(`/login${location.pathname === "/" ? "" : `?next=${next}`}`, { replace: true });
   }
   if (found?.route.guest && user) {
-    history.replaceState({}, "", "/");
-    return render();
+    return navigate("/", { replace: true });
   }
 
-  if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
+  cleanup?.();
+  cleanup = null;
+  const focusAtNavigation = document.activeElement;
 
   let route = found?.route;
   let viewName = route?.view || "notfound";
@@ -119,12 +125,17 @@ export async function render() {
     container.className = "vx-view";
   }
 
+  const disposers = [];
   const ctx = {
     params: found?.params || {},
     query: new URLSearchParams(location.search),
     route: route || {},
     navigate,
     isCurrent: () => token === renderToken,
+    onCleanup(dispose) {
+      if (token === renderToken) disposers.push(dispose);
+      else dispose();
+    },
   };
 
   let view;
@@ -137,22 +148,29 @@ export async function render() {
   if (token !== renderToken) return;
   container.replaceChildren();
   setTitle(route?.title ?? "Not found");
+  cleanup = () => {
+    for (const dispose of disposers.splice(0)) {
+      try { dispose(); } catch (err) { console.error(err); }
+    }
+  };
   try {
     const result = await view(container, ctx);
-    if (token !== renderToken) { if (typeof result === "function") result(); return; }
-    cleanup = typeof result === "function" ? result : null;
+    if (typeof result === "function") ctx.onCleanup(result);
+    if (!ctx.isCurrent()) return;
   } catch (err) {
     console.error(err);
-    if (token === renderToken) (await loadView("error"))(container, { ...ctx, error: err });
-  }
-  if (!prefersReducedMotion()) {
-    container.classList.remove("vx-view-enter");
-    void container.offsetWidth;
-    container.classList.add("vx-view-enter");
+    if (!ctx.isCurrent()) return;
+    cleanup?.();
+    const errorView = await loadView("error");
+    if (!ctx.isCurrent()) return;
+    errorView(container, { ...ctx, error: err });
   }
   window.scrollTo({ top: 0 });
   const heading = container.querySelector("h1");
-  if (heading && !firstRender && !container.contains(document.activeElement)) {
+  const focus = document.activeElement;
+  // An asynchronous view can finish after the user has moved into the
+  // persistent sidebar or top bar. Keep that newer interaction in focus.
+  if (heading && !firstRender && !container.contains(focus) && (focus === focusAtNavigation || focus === document.body)) {
     heading.setAttribute("tabindex", "-1");
     heading.focus({ preventScroll: true });
   }

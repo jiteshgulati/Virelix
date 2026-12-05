@@ -59,6 +59,10 @@ test.describe("Administration", () => {
     await expect(panel.locator(".vx-term")).toHaveText("postings");
     await expect(panel.getByText("Inverted Index Fundamentals")).toBeVisible();
     await expect(panel.getByText("tf").first()).toBeVisible();
+    await expect(panel.getByRole("meter", { name: "Term frequency in Inverted Index Fundamentals" })).toBeVisible();
+    await page.getByLabel("Inspect a term").fill("index");
+    await page.getByRole("button", { name: "Inspect", exact: true }).click();
+    await expect(panel.locator(".vx-term")).toHaveText("index");
     await page.getByRole("tab", { name: "Documents" }).click();
     await expect(page.locator("tbody tr")).toHaveCount(31);
   });

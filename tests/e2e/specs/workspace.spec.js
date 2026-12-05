@@ -119,18 +119,17 @@ test.describe("Personal workspace and settings", () => {
 
   test("unavailable entry points explain themselves", async ({ page }) => {
     await page.getByRole("link", { name: /AI Answers/ }).click();
-    await expect(page.getByRole("heading", { name: "Generated answers aren't available yet" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "AI Answers is unavailable" })).toBeVisible();
     await page.goto("/");
     await page.getByRole("link", { name: /Research Mode/ }).click();
-    await expect(page.getByRole("heading", { name: "Research Mode isn't available yet" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Research Mode is unavailable" })).toBeVisible();
     await page.goto("/");
-    // aria-disabled (not disabled) so it stays focusable and can explain itself. A forced click skips
-    // Playwright's stability check, so wait for web fonts to finish swapping in first.
+    // A focusable unavailable control explains why voice cannot start.
     await page.evaluate(() => document.fonts.ready);
     const voice = page.getByRole("button", { name: /Voice search/ });
     await voice.focus();
     await page.keyboard.press("Enter");
-    await expect(page.getByText("Voice search isn't available yet.")).toBeVisible();
+    await expect(page.getByText("Voice transcription is unavailable")).toBeVisible();
   });
 
   test("notifications show truthful in-app state", async ({ page }) => {

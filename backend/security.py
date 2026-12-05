@@ -37,6 +37,8 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(password: str, stored: str) -> bool:
+    if not isinstance(password, str) or not isinstance(stored, str) or len(password) > 128:
+        return False
     try:
         algo, n, r, p, salt, digest = stored.split("$")
         if algo != "scrypt":
@@ -193,3 +195,13 @@ class RateLimiter:
             hits.append(now)
             self._hits[key] = hits
             return True
+
+
+# Spreadsheet exports: a cell that starts with one of these characters can be evaluated as a formula.
+CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def csv_safe(value) -> str:
+    """Neutralise spreadsheet formula injection in user-controlled text."""
+    text = "" if value is None else str(value)
+    return "'" + text if text.startswith(CSV_FORMULA_PREFIXES) else text

@@ -89,6 +89,17 @@ class QueryLoggingTests(ServerTestCase):
         [ev] = self.events()
         self.assertEqual(ev["result_count"], 0)
 
+    def test_question_event_keeps_original_text_and_effective_terms(self):
+        c = self.member("log-question@virelix.test")
+        question = "What is an inverted index?"
+        status, result, _ = c.get(search_url(question, eid(), sources="corpus"))
+        self.assertEqual(status, 200)
+        [event] = self.events()
+        self.assertEqual(event["query"], question)
+        self.assertEqual(event["normalized_terms"], ["inverted", "index"])
+        self.assertEqual(event["token_count"], 5)
+        self.assertEqual(event["result_count"], result["total"])
+
     def test_repeated_intentional_submissions_are_separate_events(self):
         c = self.member("log-rep@virelix.test")
         for _ in range(3):
@@ -108,10 +119,10 @@ class QueryLoggingTests(ServerTestCase):
 
     def test_paging_sorting_filtering_and_overview_create_no_events(self):
         c = self.member("log-page@virelix.test")
-        c.get(search_url("the", record="", page="2", sources="corpus"))
-        c.get(search_url("the", record="", sort="title_asc", sources="corpus"))
-        c.get(search_url("the", record="1", sources="corpus"))            # history only: no event ID
-        c.get("/api/search/overview?q=the")
+        c.get(search_url('"the"', record="", page="2", sources="corpus"))
+        c.get(search_url('"the"', record="", sort="title_asc", sources="corpus"))
+        c.get(search_url('"the"', record="1", sources="corpus"))          # history only: no event ID
+        c.get('/api/search/overview?q=%22the%22')
         self.assertEqual(self.events(), [])
 
     def test_invalid_and_malformed_submissions_create_no_events(self):
@@ -311,7 +322,7 @@ class BenchmarkTests(ServerTestCase):
         self.assertEqual(by_query[("quokkaphile", "any")], 0)
         self.assertEqual(by_query[("blockchain", "any")], 0)
         self.assertEqual(by_query[("zzqxvv index", "all")], 0)
-        self.assertEqual(by_query[("the", "any")], 31)
+        self.assertEqual(by_query[('"the"', "any")], 31)
         self.assertEqual(by_query[("inverted index", "phrase")], 4)
         self.assertEqual(self.app.analytics.logs["usage"].read_lines(), [])   # never mixed with usage data
         for bad in (0, 11, "3", True):

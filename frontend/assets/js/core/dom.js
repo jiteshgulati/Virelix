@@ -40,7 +40,6 @@ export function on(root, type, selector, handler, opts) {
   return () => root.removeEventListener(type, fn, opts);
 }
 
-/** Highlight whole-token matches of `terms` in text, returning escaped HTML. */
 /** Highlight whole-word matches of `terms`. Matching runs on the *raw* text and every
  *  segment is escaped separately, so terms such as "amp" or "39" can never match inside
  *  an HTML entity and no markup from the text survives. */

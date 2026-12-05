@@ -1,8 +1,8 @@
 """The three analytical figures, rendered with matplotlib's Agg canvas to PNG bytes.
 
 Figures are built with the object-oriented API (``Figure`` + ``FigureCanvasAgg``), never through
-``pyplot``, so no global figure registry exists, nothing needs a display, and every figure is
-released when the function returns. A function returns ``None`` when there is nothing to plot; it
+``pyplot``. They never register a global figure manager, require no display, and can be
+collected after rendering. A function returns ``None`` when there is nothing to plot; it
 never draws a placeholder that could be mistaken for data.
 """
 

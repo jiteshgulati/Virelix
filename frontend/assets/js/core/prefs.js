@@ -16,7 +16,9 @@ function writeLocal(prefs) {
   } catch { /* private mode */ }
 }
 
-export function resolvedTheme(theme = current.theme || "light") {
+export const selectedTheme = () => current.theme || "light";
+
+export function resolvedTheme(theme = selectedTheme()) {
   return theme === "system" ? (media.matches ? "dark" : "light") : theme;
 }
 

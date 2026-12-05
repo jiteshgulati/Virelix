@@ -1,0 +1,534 @@
+FRONTEND DEVELOPMENT TOOLKIT
+Claude Code + Codex | MCPs, tools, and how to use them together
+Updated: 20 November 2026
+
+======================================================================
+1. FIRST: WHAT IS AN MCP?
+======================================================================
+
+MCP stands for Model Context Protocol. It lets an AI coding assistant
+such as Claude Code or Codex connect to an external tool or source of
+information in a standardized way.
+
+Think of it this way:
+- Claude Code / Codex = the coding assistant that plans and writes code.
+- An MCP server = an extra capability, such as controlling a browser,
+  reading documentation, finding UI components, or editing a 3D scene.
+- The project itself = your React / Next.js / HTML / CSS / JavaScript code.
+
+MCPs do NOT automatically make a website beautiful. They help the
+assistant access the right references, perform particular tasks, and
+check its work.
+
+IMPORTANT DISTINCTION:
+This list mixes official MCP servers, a coding/runtime tool, and names
+that can refer to Codex-specific app or UI capabilities. They are NOT
+all interchangeable, independently installable MCP packages. For the
+last four entries, check exactly what your own Codex version exposes.
+
+======================================================================
+2. THE 11 TOOLS, EXPLAINED ONE BY ONE
+======================================================================
+
+1) PLAYWRIGHT MCP
+-----------------
+What it does:
+Allows a coding agent to open a website and interact with it like a
+user: navigate pages, click buttons, fill forms, inspect elements,
+and exercise user flows.
+
+Use it for:
+- Checking that links, menus, forms, and navigation work.
+- Testing mobile and desktop layouts at selected viewport sizes.
+- Reproducing bugs, such as a modal refusing to close.
+- Following a complete signup or checkout journey in a safe test setup.
+- Confirming that a feature really works in the browser, not just in code.
+
+Example request:
+"Open my local site with Playwright. Test the navigation, mobile menu,
+contact form, and page transitions. Report each problem, fix it, and
+re-test the affected flow."
+
+Best paired with: Chrome DevTools MCP, Motion MCP.
+
+Official: https://playwright.dev/docs/getting-started-mcp
+
+
+2) CHROME DEVTOOLS MCP
+----------------------
+What it does:
+Lets a coding agent inspect a Chrome browser using developer tooling.
+It is especially helpful for diagnosing what goes wrong while a
+website runs.
+
+Use it for:
+- Looking at console errors and failed network requests.
+- Investigating slow pages or animation stutter.
+- Inspecting layout, rendering, and performance traces.
+- Understanding why images or fonts load slowly.
+- Spotting runtime bugs that source-code review might miss.
+
+Example request:
+"Run my website in Chrome. Use Chrome DevTools to check the console,
+network requests, layout problems, and performance during scrolling.
+Fix the three most important problems and verify the improvement."
+
+Best paired with: Playwright MCP, Motion MCP.
+
+Difference from Playwright:
+Playwright is mainly for USING and TESTING the site. Chrome DevTools
+is mainly for INSPECTING and DIAGNOSING how the site behaves. There is
+some overlap, but both can be useful.
+
+Official: https://github.com/ChromeDevTools/chrome-devtools-mcp
+
+
+3) MOTION MCP (MOTION AI KIT)
+-----------------------------
+What it does:
+Provides official Motion animation documentation and agent-friendly
+resources/examples. Motion is a React/JavaScript animation library,
+formerly known as Framer Motion.
+
+Use it for:
+- Page and section transitions.
+- Scroll-linked reveals and parallax where appropriate.
+- Hover, tap, drag, and spring-based interactions.
+- Coordinated entrance/exit animations.
+- Learning the correct Motion APIs and animation patterns.
+
+Example request:
+"Use the Motion AI Kit to design subtle spring-based card entrances,
+a carefully timed hero reveal, and accessible hover interactions.
+Respect reduced-motion preferences and avoid excessive animation."
+
+Best paired with: Context7 MCP, Playwright MCP, Chrome DevTools MCP.
+
+Important:
+Motion MCP helps the assistant use the Motion library correctly. You
+still need to install/use the library in the website as appropriate.
+Animation quality depends on the motion design and final testing.
+The official kit may include a skill and MCP; follow its current setup.
+
+Official: https://motion.dev/docs/ai-kit
+
+
+4) CONTEXT7 MCP
+----------------
+What it does:
+Fetches documentation for programming libraries and frameworks so
+the assistant can reference current APIs instead of guessing them.
+
+Use it for:
+- React, Next.js, Tailwind CSS, TypeScript, and similar libraries.
+- Checking syntax and version-specific migration details.
+- Reading patterns for packages before generating code.
+- Reducing errors caused by outdated tutorials.
+
+Example request:
+"Before implementing this feature, use Context7 to check the current
+Next.js and React documentation for the APIs we're using. Then make
+the smallest working change."
+
+Best paired with: shadcn MCP, Motion MCP, and almost anything else.
+
+Important:
+Documentation lookup is not the same as running tests. Verify that
+examples match your actual versions and run the code afterward.
+
+Official: https://context7.com/
+
+
+5) SHADCN MCP
+--------------
+What it does:
+Lets the agent browse/search shadcn/ui component registries and get
+component information and installation guidance. shadcn/ui is useful
+for assembling accessible, customizable UI building blocks.
+
+Use it for:
+- Dialogs, popovers, dropdowns, tabs, tooltips, and forms.
+- Finding components suitable for a React/Tailwind project.
+- Building clean app interfaces and developer dashboards.
+- Reducing the amount of low-level component code needed.
+
+Example request:
+"Use shadcn MCP to find an accessible dialog, dropdown menu, and
+form controls. Integrate them into our existing design system. Do not
+replace our custom typography, spacing, or color scheme."
+
+Best paired with: Context7 MCP, Playwright MCP.
+
+Important:
+shadcn/ui is a starting point, not a complete design identity. For a
+highly original portfolio, customize it heavily and use it sparingly.
+
+Official: https://ui.shadcn.com/docs/mcp
+
+
+6) SPLINE MCP
+--------------
+What it does:
+Connects an agent to Spline so it can help create and edit editable
+3D scenes and related visual designs. This can be useful for visual,
+interactive site elements.
+
+Use it for:
+- 3D hero visuals and floating objects.
+- Interactive product models and simple spatial scenes.
+- Prototyping 3D concepts without building everything in code.
+- Preparing a scene that can be embedded or integrated into a site.
+
+Example request:
+"Make a restrained interactive 3D hero scene in Spline: one floating
+abstract object, warm lighting, slow pointer response, and a clean
+background. Keep mobile performance in mind. Then show how the scene
+should be integrated into the website."
+
+Best paired with: Motion MCP, Playwright MCP, Chrome DevTools MCP.
+
+Important:
+Spline is not mandatory for all 3D sites. Code-driven experiences may
+be better built with Three.js / React Three Fiber. These are coding
+libraries, NOT the same thing as Spline MCP. Check export/embed options
+and performance before deciding.
+
+Official: https://docs.spline.design/generate/spline-mcp-server
+
+
+7) OPENAI DEVELOPER DOCS MCP
+----------------------------
+What it does:
+Gives the agent access to official OpenAI developer documentation.
+Useful when a project integrates OpenAI APIs, SDKs, agents, or related
+platform features.
+
+Use it for:
+- Implementing OpenAI API calls and SDK integrations.
+- Looking up authentication, streaming, and supported features.
+- Reviewing current instructions for an OpenAI-based feature.
+- Checking official examples instead of copying outdated snippets.
+
+Example request:
+"We're adding an AI chat feature with OpenAI. Read the official
+Developer Docs MCP guidance for the current API and streaming, then
+implement it securely with the API key on the server."
+
+Best paired with: Context7 MCP (for framework docs).
+
+Important:
+Not needed for a purely static portfolio unless it uses OpenAI
+features. Never put private API keys directly into browser code.
+
+Official: https://developers.openai.com/learn/docs-mcp
+MCP endpoint: https://developers.openai.com/mcp
+
+
+8) CODEX APPS
+--------------
+What the label usually refers to:
+Apps/integrations available within the Codex environment, potentially
+providing access to outside services or packaged workflows. "Codex
+Apps" is NOT one standard, universal frontend MCP server to install.
+Specific capabilities depend on which app or integration is enabled.
+
+Use it for:
+- Working with services made available through a particular app.
+- Fetching design, repository, or project context if that app supports it.
+- Performing supported app actions without manually copying everything.
+
+Example request:
+"List the apps or connected integrations available in this Codex
+session and explain which ones can help with this project. Use only
+the relevant app and do not make external changes without asking."
+
+Best paired with: whichever specific app is actually connected.
+
+Important:
+Before relying on it, open Codex's actual app list and confirm the
+provider, permitted actions, and login state. Do not assume the label
+means it can edit your design files or connect to every service.
+
+
+9) NODE REPL
+-------------
+What it does:
+REPL means Read-Eval-Print Loop. A Node.js REPL runs JavaScript
+interactively. When exposed to an agent, it can execute quick
+JavaScript checks, inspect values, and experiment with logic.
+
+Use it for:
+- Trying out small JavaScript snippets.
+- Checking array/object transformations or calculations.
+- Diagnosing JavaScript behavior without starting a full application.
+- Running small, temporary experiments while coding.
+
+Example request:
+"Use the available Node REPL to reproduce this JavaScript parsing bug
+with a minimal example. Explain the result, then apply and test the
+fix in the project files."
+
+Best paired with: Context7 MCP and normal project tests.
+
+Important:
+A REPL is a runtime capability, not a UI design engine. Its exact
+permissions, available packages, and persistence depend on how your
+agent exposes it. Use project tests for final verification.
+
+
+10) CODEX UI
+-------------
+What the label may refer to:
+UI-related capabilities in a particular Codex environment or an MCP
+Apps/user-interface integration. The phrase "Codex UI" does not by
+itself identify a single public, officially documented installable
+MCP server. Inspect the tool description in your own setup.
+
+Possible use cases, if supported in that setup:
+- Displaying or inspecting interface elements.
+- Interacting with a tool-provided visual workflow.
+- Reviewing a UI artifact or an app-generated visual result.
+
+Example request:
+"Tell me exactly which tools are exposed by the Codex UI integration
+in this session. Use its supported UI features to inspect the current
+website, if available, and tell me what you could and couldn't check."
+
+Important:
+Do not assume it automatically builds a frontend, compares screenshots,
+or controls a browser. Those abilities must be explicitly provided by
+the specific integration. For dependable web inspection, prefer
+Playwright MCP / Chrome DevTools MCP.
+
+
+11) CUA REPL (COMPUTER-USE REPL)
+--------------------------------
+What it does:
+In environments where it is provided, this allows an agent to use a
+computer or graphical application through computer-use controls,
+such as inspecting windows and clicking/typing in a UI. It is more
+general than a website-only testing tool.
+
+Use it for:
+- UI tasks in a desktop application, when permitted.
+- Working with a graphical tool that doesn't have a suitable API.
+- Observing and interacting with an application to reproduce a bug.
+- Automating a repetitive manual GUI task in an approved environment.
+
+Example request:
+"If computer-use controls are available, open the design application,
+inspect this mockup, and report differences from our local site. Do
+not publish, delete, purchase, or change account settings."
+
+Best paired with: Playwright / DevTools when website-specific tests
+are needed, rather than using desktop controls for everything.
+
+Important:
+CUA REPL is environment-dependent and may be built into or provided
+by a particular Codex setup. It is not a generic public MCP that every
+Claude Code installation can use. It may be able to see and control
+sensitive desktop content: restrict access and require approval for
+important actions.
+
+======================================================================
+3. HOW TO COMBINE THEM: THE BEST FRONTEND WORKFLOW
+======================================================================
+
+Do not turn on all 11 just because they exist. Select tools by the
+problem being solved.
+
+STEP 1 - DEFINE THE DESIGN BEFORE WRITING CODE
+- Give the assistant a reference, design brief, or Figma file.
+- Specify typography, spacing, palette, page hierarchy, and motion.
+- Ask for a component and interaction plan first.
+- If 3D is genuinely needed, use Spline to prototype the scene.
+
+STEP 2 - CHECK THE TECHNOLOGY
+- Context7: look up React/Next.js/Tailwind/other framework APIs.
+- OpenAI Developer Docs: ONLY if the project needs OpenAI features.
+- Motion AI Kit: confirm the right animation patterns.
+
+STEP 3 - BUILD THE INTERFACE
+- Claude Code or Codex: write/edit the actual project code.
+- shadcn MCP: locate solid UI primitives for forms, dialogs, etc.
+- Motion: add tasteful transitions and interactions.
+- Spline: add a 3D element if the design calls for it.
+- Node REPL: investigate tricky JavaScript behavior when useful.
+
+STEP 4 - VERIFY IN A REAL BROWSER
+- Start the local development server.
+- Playwright: visit pages, click controls, test key flows and sizes.
+- Chrome DevTools: inspect errors, loading, layout and performance.
+- Fix issues in code and run the relevant browser checks again.
+
+STEP 5 - FINISH AND SHIP
+- Check keyboard access, focus behavior, mobile layout, and contrast.
+- Check reduced-motion behavior for animation-heavy designs.
+- Optimize images, fonts, 3D assets and page performance.
+- Run the project's normal lint/build/test commands.
+- Review real screenshots against the approved design.
+- Deploy only when the site is working and the visuals are accepted.
+
+In one line:
+DESIGN -> DOCS -> BUILD -> ANIMATE -> BROWSER TEST -> DEBUG -> RE-TEST
+
+======================================================================
+4. RECOMMENDED COMBINATIONS BY PROJECT
+======================================================================
+
+A. PERSONAL PORTFOLIO / APPLE-STYLE LANDING PAGE
+   Core: Context7 + Motion + Playwright + Chrome DevTools
+   Optional: Spline for one strong 3D visual
+   Why: Original layout + deliberate motion + real browser polish.
+
+B. SAAS DASHBOARD / PRODUCT APP
+   Core: Context7 + shadcn + Playwright + Chrome DevTools
+   Optional: Motion for subtle micro-interactions
+   Why: Good app components, reliable workflows, easy testing.
+
+C. CINEMATIC / INTERACTIVE 3D WEBSITE
+   Core: Context7 + Motion + Playwright + Chrome DevTools
+   Optional: Spline for editable 3D scenes
+   Why: Motion and 3D need careful performance validation.
+
+D. AI-POWERED FRONTEND
+   Core: Context7 + Playwright + Chrome DevTools
+   Add: OpenAI Developer Docs if using OpenAI's API
+   Optional: shadcn + Motion
+   Why: Correct API implementation + a responsive usable interface.
+
+E. GUI / DESKTOP-AUTOMATION TASK
+   Core: CUA REPL if supported and authorized
+   Add: Playwright / Chrome DevTools for web parts of the work
+   Why: Desktop automation and web inspection are different jobs.
+
+======================================================================
+5. THREE COMPLETE EXAMPLE PROMPTS TO COPY
+======================================================================
+
+PROMPT A - BUILD A MODERN PORTFOLIO
+"Build a polished responsive portfolio in our existing React/Next.js
+project. Before coding, inspect the project and use Context7 for any
+version-specific API questions. Establish an intentional visual system
+rather than a generic component-template design. Use Motion for a
+restrained hero reveal, hover interactions, and smooth page transitions.
+Do not add 3D unless it improves the concept. Start the site, inspect
+it with Playwright at mobile/tablet/desktop widths, use Chrome DevTools
+to identify console and performance problems, fix issues, and re-test.
+Show me what changed and which checks passed."
+
+PROMPT B - BUILD A CLEAN DASHBOARD
+"Create a responsive product dashboard with a clear navigation
+hierarchy and accessible components. Use Context7 to check our versions
+of React and Tailwind. Use the shadcn MCP to find suitable dialogs,
+tabs, menus, and form controls, but style them consistently with our
+custom design tokens. Add only subtle Motion interactions. Test all
+main flows with Playwright; check browser errors and loading with
+Chrome DevTools; fix every reproducible critical issue."
+
+PROMPT C - BUILD AN IMMERSIVE 3D HERO
+"Create a visually striking but fast landing page with one hero-level
+3D visual. If Spline MCP is available, prototype an editable Spline
+scene with clean lighting and limited geometry. Integrate it into the
+existing site with a static/mobile fallback. Use Motion for supporting
+text entrance and subtle UI movement. Test controls and mobile layouts
+with Playwright, then inspect animation smoothness and loading with
+Chrome DevTools. Respect reduced-motion preferences."
+
+======================================================================
+6. HOW TO CHECK WHAT IS ACTUALLY INSTALLED
+======================================================================
+
+Run the commands in the environment where each agent is installed.
+
+Claude Code terminal:
+  claude mcp list
+
+Codex terminal:
+  codex mcp list
+
+Inside an agent session, /mcp may also show the active servers.
+
+Look for:
+- Connected / running servers versus failed or unauthenticated ones.
+- Whether the server's name matches its actual tool capabilities.
+- Whether the server is local or remotely hosted.
+- Which permissions and account access it requires.
+
+A name in an earlier screenshot or someone's setup list does not
+prove the same integration is installed in YOUR session.
+
+To install or update an integration, use that provider's current
+official documentation. Commands and authentication requirements can
+change. Do not paste secret API keys into screenshots, chat messages,
+or a public Git repository.
+
+======================================================================
+7. PRACTICAL ADVICE TO AVOID A MESSY SETUP
+======================================================================
+
+- Start with 4: Playwright, Chrome DevTools, Context7, and Motion.
+- Add shadcn for application UI; add Spline only for a 3D requirement.
+- Add OpenAI Developer Docs only when OpenAI APIs are part of the job.
+- Node REPL is for quick JavaScript investigation, not website review.
+- Codex Apps and Codex UI depend on the specific Codex environment.
+- CUA REPL is useful for approved desktop interactions, not a default
+  replacement for proper browser automation.
+- A tool being connected does not mean the agent used it correctly.
+  Ask for concrete checks, observed failures, and evidence of fixes.
+- Give the assistant references and precise success criteria. The
+  tools cannot replace design direction.
+- Never grant an unknown MCP unrestricted access to your browser,
+  accounts, files, or desktop. Review permissions and trust the source.
+- Browser tools may encounter logged-in sessions. Use test accounts,
+  dummy data, and explicit approval for consequential actions.
+
+THE TAKEAWAY:
+For most frontend projects, the best stack is:
+  Context7 (correct docs)
+      -> shadcn if needed (solid components)
+      -> Motion / Spline if needed (animation and 3D)
+      -> Playwright (browser interaction tests)
+      -> Chrome DevTools (debugging and performance)
+      -> fix issues and repeat.
+
+The goal is NOT to use the most MCPs. The goal is to build an original,
+usable, responsive, fast website and verify that it actually works.
+
+======================================================================
+8. OFFICIAL REFERENCES
+======================================================================
+
+Playwright MCP:
+https://playwright.dev/docs/getting-started-mcp
+
+Chrome DevTools MCP:
+https://github.com/ChromeDevTools/chrome-devtools-mcp
+
+Motion AI Kit:
+https://motion.dev/docs/ai-kit
+
+Context7:
+https://context7.com/
+
+shadcn/ui MCP:
+https://ui.shadcn.com/docs/mcp
+
+Spline MCP:
+https://docs.spline.design/generate/spline-mcp-server
+
+OpenAI Developer Docs MCP:
+https://developers.openai.com/learn/docs-mcp
+
+Claude Code MCP documentation:
+https://code.claude.com/docs/en/mcp
+
+Codex MCP documentation:
+https://learn.chatgpt.com/docs/extend/mcp?surface=cli
+
+Note on the names "Codex Apps", "Codex UI", "Node REPL", and "CUA
+REPL": available tools and descriptions depend on the Codex build,
+configuration, and connected integrations. Verify them locally rather
+than assuming these names are four independent official MCP products.
+
+END OF GUIDE

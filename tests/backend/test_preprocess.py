@@ -1,6 +1,6 @@
 import unittest
 
-from backend.search.preprocess import normalize_text, split_sentences, tokenize, unique_terms
+from backend.search.preprocess import normalize_text, split_sentences, tokenize, tokenize_with_offsets, unique_terms
 
 
 class NormalizeTests(unittest.TestCase):
@@ -26,6 +26,11 @@ class NormalizeTests(unittest.TestCase):
 
     def test_numbers_are_tokens(self):
         self.assertEqual(tokenize("Python 3.14 in 2026"), ["python", "3", "14", "in", "2026"])
+
+    def test_highlight_offsets_preserve_ascii_and_normalization_spans(self):
+        self.assertEqual(tokenize_with_offsets("  FULL-text\n42"), [("full", 2, 6), ("text", 7, 11), ("42", 12, 14)])
+        self.assertEqual(tokenize_with_offsets("Don't 'stop'"), [("dont", 0, 5), ("stop", 7, 11)])
+        self.assertEqual(tokenize_with_offsets("ﬁle ＡＢＣ"), [("file", 0, 3), ("abc", 4, 7)])
 
 
 class EdgeCaseTests(unittest.TestCase):

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from backend.config import ROOT
+from tests.fixtures import sample_corpus
 from backend.search.index import DocumentRecord, InvertedIndex, build_index
 from backend.search.loader import load_corpus
 
@@ -69,7 +69,8 @@ class InvertedIndexTests(unittest.TestCase):
             InvertedIndex.from_dict({"format_version": 99})
 
     def test_foundation_on_sample_corpus(self):
-        docs = load_corpus(ROOT / "corpus").documents
+        with sample_corpus() as folder:
+            docs = load_corpus(folder).documents
         idx = build_index(docs)
         self.assertEqual(idx.stats()["documents"], 31)
         self.assertGreater(idx.stats()["vocabulary_size"], 1500)

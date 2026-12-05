@@ -7,9 +7,8 @@ import threading
 from pathlib import Path
 
 from backend import security as sec
-from backend.search.loader import decode_bytes, derive_title, parse_document_text
 from backend.search.index import build_index
-from backend.search.loader import Document
+from backend.search.loader import Document, decode_bytes, derive_title, parse_document_text
 from backend.services.auth import DEFAULT_PREFS
 from backend.services.common import conflict, iso, not_found, now
 from backend.web import HttpError, bad_request
@@ -46,8 +45,9 @@ class WorkspaceService:
         self._private_cache: dict = {}   # user_id -> (signature, index, documents_by_id)
 
     def _ws(self, data: dict, user_id: str) -> dict:
-        ws = data.setdefault(user_id, _empty())
-        for k, v in _empty().items():
+        defaults = _empty()
+        ws = data.setdefault(user_id, defaults)
+        for k, v in defaults.items():
             ws.setdefault(k, v)
         return ws
 
@@ -153,7 +153,7 @@ class WorkspaceService:
             if len(saved) >= MAX_SAVED:
                 raise conflict("Saved Results is full. Remove some items first.", "limit_reached")
             item = {"id": sec.new_id("sav"), "kind": "overview", "saved_at": iso(now()), "query": query[:300],
-                    "mode": mode, "title": f"Extractive preview · “{query[:80]}”",
+                    "mode": mode, "title": f"Document excerpts · “{query[:80]}”",
                     "passages": result["passages"], "references": result["references"], "source": "corpus"}
             saved.insert(0, item)
         return item
@@ -190,11 +190,27 @@ class WorkspaceService:
     def list_collections(self, user_id: str) -> list[dict]:
         return [self._collection_view(c) for c in self.read(user_id)["collections"]]
 
-    def get_collection(self, user_id: str, col_id: str) -> dict:
-        for c in self.read(user_id)["collections"]:
-            if c["id"] == col_id:
-                return self._collection_view(c, with_items=True)
+    @staticmethod
+    def _require_collection(collections: list[dict], col_id: str) -> dict:
+        for collection in collections:
+            if collection["id"] == col_id:
+                return collection
         raise not_found("Collection not found.")
+
+    def get_collection(self, user_id: str, col_id: str) -> dict:
+        col = self._require_collection(self.read(user_id)["collections"], col_id)
+        return self._collection_view(col, with_items=True)
+
+    @staticmethod
+    def _add_collection_item(col: dict, snap: dict) -> None:
+        doc_id = snap["doc_id"]
+        if any(item["doc_id"] == doc_id for item in col["items"]):
+            raise conflict(f"Already in “{col['name']}”.", "duplicate_item")
+        if len(col["items"]) >= MAX_COLLECTION_ITEMS:
+            raise conflict("This collection is full.", "limit_reached")
+        col["items"].insert(0, {"doc_id": doc_id, "title": snap["title"], "category": snap["category"],
+                               "excerpt": snap["excerpt"], "added_at": iso(now())})
+        col["updated_at"] = iso(now())
 
     def create_collection(self, user_id: str, data: dict) -> dict:
         name = self._name(data.get("name"))
@@ -210,20 +226,17 @@ class WorkspaceService:
                 raise conflict("You've reached the collection limit.", "limit_reached")
             col = {"id": sec.new_id("col"), "name": name, "description": desc, "created_at": iso(now()),
                    "updated_at": iso(now()), "items": []}
+            initial = data.get("doc_id")
+            if initial:
+                self._add_collection_item(col, self._doc_snapshot(initial))
             cols.insert(0, col)
-        initial = data.get("doc_id")
-        if initial:
-            self.add_to_collection(user_id, col["id"], initial)
-            return self.get_collection(user_id, col["id"])
         return self._collection_view(col, with_items=True)
 
     def rename_collection(self, user_id: str, col_id: str, data: dict) -> dict:
         name = self._name(data.get("name"))
         with self.db.workspace.update() as db:
             cols = self._ws(db, user_id)["collections"]
-            col = next((c for c in cols if c["id"] == col_id), None)
-            if not col:
-                raise not_found("Collection not found.")
+            col = self._require_collection(cols, col_id)
             if any(c["id"] != col_id and c["name"].casefold() == name.casefold() for c in cols):
                 raise conflict("You already have a collection with that name.", "duplicate_name")
             col["name"] = name
@@ -246,23 +259,13 @@ class WorkspaceService:
     def add_to_collection(self, user_id: str, col_id: str, doc_id: str) -> dict:
         snap = self._doc_snapshot(doc_id)
         with self.db.workspace.update() as db:
-            col = next((c for c in self._ws(db, user_id)["collections"] if c["id"] == col_id), None)
-            if not col:
-                raise not_found("Collection not found.")
-            if any(i["doc_id"] == doc_id for i in col["items"]):
-                raise conflict(f"Already in “{col['name']}”.", "duplicate_item")
-            if len(col["items"]) >= MAX_COLLECTION_ITEMS:
-                raise conflict("This collection is full.", "limit_reached")
-            col["items"].insert(0, {"doc_id": doc_id, "title": snap["title"], "category": snap["category"],
-                                    "excerpt": snap["excerpt"], "added_at": iso(now())})
-            col["updated_at"] = iso(now())
+            col = self._require_collection(self._ws(db, user_id)["collections"], col_id)
+            self._add_collection_item(col, snap)
             return self._collection_view(col)
 
     def remove_from_collection(self, user_id: str, col_id: str, doc_id: str) -> None:
         with self.db.workspace.update() as db:
-            col = next((c for c in self._ws(db, user_id)["collections"] if c["id"] == col_id), None)
-            if not col:
-                raise not_found("Collection not found.")
+            col = self._require_collection(self._ws(db, user_id)["collections"], col_id)
             before = len(col["items"])
             col["items"] = [i for i in col["items"] if i["doc_id"] != doc_id]
             if len(col["items"]) == before:

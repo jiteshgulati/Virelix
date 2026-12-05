@@ -14,6 +14,7 @@ import platform
 import time
 from datetime import datetime, timezone
 
+from backend.search.preprocess import QUERY_POLICY
 from backend.telemetry.events import TIMING_SCOPE, make_event, new_event_id, utc_timestamp
 
 # (query, matching mode, class)
@@ -21,7 +22,7 @@ QUERY_SET: tuple = (
     ("index", "any", "common_term"),
     ("search", "any", "common_term"),
     ("data", "any", "common_term"),
-    ("the", "any", "common_term"),
+    ('"the"', "any", "common_term"),
     ("inverted index", "any", "multi_word"),
     ("hash table", "any", "multi_word"),
     ("term frequency", "any", "multi_word"),
@@ -96,6 +97,7 @@ def run(search_service, corpus, *, repetitions: int = 3) -> tuple[list[dict], di
         "index_generation": index.settings.get("generation"),
         "per_page": PER_PAGE,
         "timing_scope": TIMING_SCOPE,
+        "query_policy": QUERY_POLICY,
         "environment": environment(),
         "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }

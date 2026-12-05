@@ -10,13 +10,13 @@ import { confirmDialog, toastError } from "../../components/feedback.js";
 const KIND = { verify: "Email verification", reset: "Password reset", invite: "Admin invitation" };
 const STORE = "vx-dev-mailbox-key";
 
-export default async function mailbox(root) {
+export default async function mailbox(root, ctx) {
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("key");
   if (fromHash) {
     sessionStorage.setItem(STORE, fromHash);
     history.replaceState({}, "", "/dev/mailbox"); // keep the key out of the visible address
   }
-  const card = authLayout(root, html`<div><div class="eyebrow">Developer tool</div><h1 class="mt-2">Development mailbox</h1>
+  const card = authLayout(root, ctx, html`<div><div class="eyebrow">Developer tool</div><h1 class="mt-2">Development mailbox</h1>
     <p class="sub">No email provider is connected. Messages Virelix would send are kept here and printed to the server console; nothing reaches a real inbox. Opening a link proves access to this machine, not control of the email address.</p></div>
     <div data-body></div>`);
   card.classList.add("vx-mailbox");

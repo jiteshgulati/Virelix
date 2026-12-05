@@ -1,5 +1,5 @@
-# Search engine, web server and every page except Search analytics run on the Python 3.11+ standard
-# library alone. Search analytics (query-log analysis and charts) needs these two packages:
+# Local search and serving use the Python 3.11+ standard library.
+# Search Analytics and Search Quality chart generation use these two packages:
 #   python -m pip install -r requirements.txt        (Windows: py -m pip install -r requirements.txt)
 pandas>=2.2,<4
 matplotlib>=3.8,<4

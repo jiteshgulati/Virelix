@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 const { unique, signInAs, signInOwner, noHorizontalOverflow, csrfHeaders } = require("./helpers");
 
-const WIDTHS = [1920, 1440, 1024, 768, 390, 320];
+const WIDTHS = [1920, 1440, 1024, 820, 768, 390, 320];
 const PAGES = ["/", "/search?q=inverted%20index", "/search?q=index&tab=overview", "/documents/doc-9150e1b0da", "/history", "/saved", "/collections", "/files", "/settings/appearance", "/help", "/admin", "/admin/documents", "/admin/index", "/admin/users", "/admin/analytics", "/owner/admins", "/owner/platform"];
 
 test.describe("Responsive layouts", () => {
@@ -60,8 +60,9 @@ test.describe("Responsive layouts", () => {
 });
 
 test.describe("Accessibility", () => {
-  for (const theme of ["light", "dark"]) {
+  for (const theme of ["light", "dark", "oled"]) {
     test(`no serious axe violations on key pages (${theme})`, async ({ page }) => {
+      test.setTimeout(90_000);
       await signInOwner(page);
       await page.evaluate(async (t) => {
         const csrf = document.cookie.match(/vx_csrf=([^;]+)/)[1];

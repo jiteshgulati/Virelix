@@ -1,23 +1,23 @@
 // Toasts, confirmation dialogs and text prompts built on Bootstrap's accessible primitives.
-import { html, mount, esc } from "../core/dom.js";
+import { html, mount } from "../core/dom.js";
 import { icon } from "../core/icons.js";
 
 const Bootstrap = window.bootstrap;
 
-export function toast(message, { tone = "success", action = null, timeout = 4200 } = {}) {
+export function toast(message, { tone = "success", action = null, timeout = 2800 } = {}) {
   const host = document.getElementById("toasts");
   const el = document.createElement("div");
   el.className = `toast ${tone}`;
   el.setAttribute("role", tone === "danger" ? "alert" : "status");
   el.setAttribute("aria-live", tone === "danger" ? "assertive" : "polite");
-  mount(el, html`<div class="toast-body"><span class="tone" aria-hidden="true"></span>
+  mount(el, html`<div class="toast-body">
     <div class="flex-grow-1">${message}</div>
     ${action ? html`<button type="button" class="vx-btn sm quiet" data-act>${action.label}</button>` : ""}
     <button type="button" class="vx-btn icon sm quiet" data-bs-dismiss="toast" aria-label="Dismiss">${icon("x", "sm")}</button></div>`);
   host.appendChild(el);
   if (action) el.querySelector("[data-act]").addEventListener("click", () => { action.run(); t.hide(); });
   const t = new Bootstrap.Toast(el, { delay: timeout, autohide: timeout > 0 });
-  el.addEventListener("hidden.bs.toast", () => el.remove());
+  el.addEventListener("hidden.bs.toast", () => { t.dispose(); el.remove(); }, { once: true });
   t.show();
   return t;
 }
@@ -26,16 +26,16 @@ export function toastError(err, fallback = "Something went wrong.") {
   toast(err?.message || fallback, { tone: "danger", timeout: 6500 });
 }
 
-function modalShell({ title, body, footer, size = "" }) {
+function modalShell({ title, body, footer, size = "", eyebrow, animate = true }) {
   const wrap = document.createElement("div");
-  wrap.className = "modal fade";
+  wrap.className = animate ? "modal fade" : "modal";
   wrap.tabIndex = -1;
   const id = `m-${Math.random().toString(36).slice(2, 8)}`;
   wrap.setAttribute("aria-labelledby", id);
   wrap.setAttribute("aria-modal", "true");
   wrap.setAttribute("role", "dialog");
   mount(wrap, html`<div class="modal-dialog modal-dialog-centered ${size}"><div class="modal-content">
-    <div class="modal-header"><h2 class="modal-title" id="${id}">${title}</h2>
+    <div class="modal-header"><div>${eyebrow ? html`<div class="eyebrow mb-2">${eyebrow}</div>` : ""}<h2 class="modal-title" id="${id}">${title}</h2></div>
       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
     <div class="modal-body">${body}</div>
     ${footer ? html`<div class="modal-footer">${footer}</div>` : ""}
@@ -45,14 +45,24 @@ function modalShell({ title, body, footer, size = "" }) {
 }
 
 /** Open a modal and resolve with whatever `resolve` is called with (null on dismiss). */
-export function openModal({ title, body, footer, size, onMount }) {
+export function openModal({ title, body, footer, size, eyebrow, animate, onMount }) {
   const opener = document.activeElement;
   return new Promise((resolve) => {
-    const el = modalShell({ title, body, footer, size });
+    const el = modalShell({ title, body, footer, size, eyebrow, animate });
     const modal = new Bootstrap.Modal(el);
     let value = null;
-    const done = (v) => { value = v; modal.hide(); };
+    let shown = false;
+    let confirmed = false;
+    const done = (v) => {
+      if (confirmed) return;
+      value = v;
+      confirmed = true;
+      // Bootstrap ignores hide() while the opening transition is running.
+      if (shown) modal.hide();
+    };
     el.addEventListener("shown.bs.modal", () => {
+      shown = true;
+      if (confirmed) { modal.hide(); return; }
       const focusable = el.querySelector("[autofocus], .modal-body input, .modal-body select, .modal-body button, .modal-footer .primary, .modal-footer .danger-solid");
       focusable?.focus();
     });
@@ -69,7 +79,7 @@ export function openModal({ title, body, footer, size, onMount }) {
 
 export async function confirmDialog({ title, message, confirmLabel = "Confirm", tone = "danger", detail = "" }) {
   const result = await openModal({
-    title,
+    title, eyebrow: "Confirm",
     body: html`<p class="text-wrap-pretty">${message}</p>${detail ? html`<p class="meta mt-2">${detail}</p>` : ""}`,
     footer: html`<button type="button" class="vx-btn" data-bs-dismiss="modal">Cancel</button>
       <button type="button" class="vx-btn ${tone === "danger" ? "danger-solid" : "primary"}" data-ok>${confirmLabel}</button>`,
@@ -158,5 +168,3 @@ export function formError(form, message, tone = "danger") {
   slot.hidden = false;
   mount(slot, html`<div class="vx-notice ${tone}" role="alert">${icon(tone === "danger" ? "alert" : "info")}<div>${message}</div></div>`);
 }
-
-export const escapeText = esc;

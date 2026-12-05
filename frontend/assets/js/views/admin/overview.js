@@ -13,7 +13,7 @@ export const indexStateBadge = (state) => ({
 
 export default async function overview(root, ctx) {
   const owner = session.user.role === "owner";
-  mount(root, html`${pageHead({ eyebrow: "Administration", title: "Overview", lede: "Live state of the shared corpus, the document index and accounts. Every figure is read from the server when the page loads." })}
+  mount(root, html`${pageHead({ eyebrow: "Administration", title: "Overview", lede: "Live status of the shared corpus, search index and accounts." })}
     <div data-body>${loading(6)}</div>`);
   const body = $("[data-body]", root);
   const load = async () => {
@@ -24,11 +24,24 @@ export default async function overview(root, ctx) {
     const s = d.index.stats;
     mount(body, html`<div class="vx-stack-lg">
       ${d.corpus.error ? html`<div class="vx-notice danger">${icon("alert")}<div><strong>Corpus folder problem.</strong> ${d.corpus.error}</div></div>` : ""}
+      <div class="vx-admin-top">
+      <section class="vx-index-hero" aria-labelledby="overview-index-title">
+        <div class="vx-index-hero-head"><span class="eyebrow">Index status</span>${indexStateBadge(d.index.state)}</div>
+        <h2 id="overview-index-title" class="visually-hidden">Document index status</h2>
+        <dl class="vx-index-hero-stats">
+          <div><dt>Indexed documents</dt><dd class="figure">${num(s?.documents)}</dd></div>
+          <div><dt>Vocabulary terms</dt><dd class="figure">${num(s?.vocabulary_size)}</dd></div>
+          <div><dt>Postings</dt><dd class="figure">${num(s?.postings)}</dd></div>
+        </dl>
+        <div class="vx-index-hero-foot"><p class="meta">${s ? html`Last built ${datetime(s.built_at)}` : "No shared index build is available."}</p>
+          <a class="vx-btn sm" href="/admin/index">${icon("index", "sm")} Index management</a></div>
+      </section>
       <div class="vx-figures">
         <div><div class="eyebrow">Shared documents</div><div class="figure">${num(c.loaded)}</div><div class="note">loaded of ${num(c.discovered)} files found · ${bytes(c.total_bytes)}</div></div>
         <div><div class="eyebrow">Skipped files</div><div class="figure">${num(c.skipped)}</div><div class="note">${c.skipped ? Object.entries(c.skipped_by_reason).map(([k, v]) => `${v} ${k.replace("_", " ")}`).join(", ") : "Every file loaded cleanly"}</div></div>
         <div><div class="eyebrow">Vocabulary</div><div class="figure">${s ? num(s.vocabulary_size) : "—"}</div><div class="note">${s ? `distinct terms · ${num(s.total_tokens)} tokens` : "Index unavailable"}</div></div>
         <div><div class="eyebrow">Accounts</div><div class="figure">${num(d.users.total)}</div><div class="note">${num(d.users.by_role.admin)} admin · ${num(d.users.by_status.suspended)} suspended · ${num(d.users.by_status.unverified)} unverified</div></div>
+      </div>
       </div>
       <div class="vx-split">
         <section class="vx-panel"><div class="vx-panel-head"><h2 class="section-title">Document index</h2>${indexStateBadge(d.index.state)}</div>

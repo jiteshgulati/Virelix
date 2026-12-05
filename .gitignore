@@ -68,3 +68,4 @@ desktop.ini
 # Generated analysis output (benchmark traces, charts, CSV reports). Curated, safe examples live in docs/.
 /analysis/output/
 /ci-benchmark/
+/dist/

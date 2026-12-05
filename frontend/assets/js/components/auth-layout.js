@@ -1,46 +1,43 @@
-// Two-column auth layout. The aside sets a keyword-in-context concordance of "index",
-// quoted from the Virelix sample corpus — the product's own subject, as type.
 import { html, mount } from "../core/dom.js";
 import { icon } from "../core/icons.js";
 import { wordmark } from "./shell.js";
+import { mountArtwork } from "./artwork.js";
+import { mountSilk } from "./virelix-silk.js";
+import { authAppearance, bindAuthAppearance } from "./appearance.js";
 
-const KWIC = [
-  ["An inverted", "index", "maps every term in a collection"],
-  ["Building an", "index", "starts with preprocessing"],
-  ["Building the", "index", "with and without a stop list"],
-  ["A B-tree", "index", "on a column lets the database find"],
-  ["Most databases also offer full-text", "indexes", "which are inverted indexes"],
-  ["which are inverted", "indexes", "over text columns"],
-  ["back-of-book", "indexes", "and concordances listed where"],
-  ["the inverted", "index", "remains central, often as the first stage"],
-];
-
-export function authLayout(root, content) {
+export function authLayout(root, ctx, content) {
   mount(root, html`<div class="vx-auth">
-    <aside class="vx-auth-aside" aria-label="About Virelix">
-      ${wordmark("sm")}
-      <div class="colophon">
-        <p>Every term, <em>every place</em> it appears — set out plainly.</p>
-        <div class="vx-concordance" aria-hidden="true">${KWIC.map(([l, k, r]) => html`<div><span class="l">${l}</span><span class="k">${k}</span><span class="r">${r}</span></div>`)}</div>
+    <aside class="vx-auth-aside" aria-label="About Virelix" data-silk-host>
+      <canvas class="vx-artwork" aria-hidden="true"></canvas>
+      <div class="vx-auth-brand" data-silk-avoid>${wordmark("auth", "/login")}</div>
+      <div class="vx-auth-intro" data-silk-clear data-silk-avoid>
+        <span class="eyebrow">A document search workspace</span>
+        <p class="vx-auth-headline">Every word.<br><span>Every connection.</span></p>
+        <p class="vx-auth-description">Search the shared corpus and your private files. Understand exactly why each document matches.</p>
       </div>
-      <div class="foot"><span>Shared corpus · Private files · Every match shown</span></div>
+      <span class="vx-auth-note" data-silk-avoid>Private by default</span>
     </aside>
     <main class="vx-auth-main" id="main" tabindex="-1">
+      ${authAppearance()}
       <div class="vx-auth-card">
-        <div class="vx-auth-mobile-brand">${wordmark("sm", "/login")}</div>
         ${content}
       </div>
+      <footer class="vx-auth-footer"><span>Shared corpus · Private files</span><span><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></span></footer>
     </main>
   </div>`);
+  ctx.onCleanup(bindAuthAppearance(root));
+  ctx.onCleanup(mountArtwork(root.querySelector(".vx-auth-aside canvas"), mountSilk, {
+    colorVar: "--vx-inv-ink3", labelVar: "--vx-inv-ink",
+  }));
   return root.querySelector(".vx-auth-card");
 }
 
-export function passwordField({ id, name, label, autocomplete, hint = "", describedby = "" }) {
+export function passwordField({ id, name, label, autocomplete, hint = "", describedby = "", placeholder = "" }) {
   return html`<div class="vx-field">
     <label class="vx-label" for="${id}">${label}</label>
     <div class="vx-input-wrap">
       <input class="vx-input" type="password" id="${id}" name="${name}" autocomplete="${autocomplete}" required
-        aria-describedby="${id}-err ${hint ? `${id}-hint` : ""} ${describedby}" maxlength="128">
+        aria-describedby="${id}-err ${hint ? `${id}-hint` : ""} ${describedby}" maxlength="128" placeholder="${placeholder}">
       <button type="button" class="vx-btn icon sm quiet vx-reveal" data-reveal="${id}" aria-label="Show password" aria-pressed="false">${icon("eye", "sm")}</button>
     </div>
     ${hint ? html`<div class="vx-hint" id="${id}-hint">${hint}</div>` : ""}
@@ -61,10 +58,10 @@ export function bindReveal(root) {
   });
 }
 
-export function textField({ id, name, label, type = "text", autocomplete = "", value = "", hint = "", maxlength = 254 }) {
+export function textField({ id, name, label, type = "text", autocomplete = "", value = "", hint = "", maxlength = 254, placeholder = "" }) {
   return html`<div class="vx-field">
     <label class="vx-label" for="${id}">${label}</label>
-    <input class="vx-input" type="${type}" id="${id}" name="${name}" autocomplete="${autocomplete}" value="${value}" required maxlength="${maxlength}"
+    <input class="vx-input" type="${type}" id="${id}" name="${name}" autocomplete="${autocomplete}" value="${value}" required maxlength="${maxlength}" placeholder="${placeholder}"
       aria-describedby="${id}-err ${hint ? `${id}-hint` : ""}">
     ${hint ? html`<div class="vx-hint" id="${id}-hint">${hint}</div>` : ""}
     <div class="vx-error" id="${id}-err" data-error-for="${name}" role="alert"></div>
@@ -72,8 +69,14 @@ export function textField({ id, name, label, type = "text", autocomplete = "", v
 }
 
 export function safeNext(value) {
-  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/api/")) return "/";
-  return value;
+  if (!value || !value.startsWith("/") || /[\\\u0000-\u0020]/.test(value)) return "/";
+  const target = new URL(value, location.origin);
+  if (target.origin !== location.origin || target.pathname.startsWith("/api/")) return "/";
+  return target.pathname + target.search + target.hash;
+}
+
+export function authToken(ctx) {
+  return new URLSearchParams(location.hash.slice(1)).get("token") || ctx.query.get("token") || "";
 }
 
 export function strength(pw) {

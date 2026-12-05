@@ -1,0 +1,271 @@
+{
+  "version": "1.0",
+  "queries": [
+    {
+      "id": "q01",
+      "text": "inverted index",
+      "mode": "any",
+      "type": "multi-term",
+      "intent": "Explain the dictionary and postings structure of an inverted index."
+    },
+    {
+      "id": "q02",
+      "text": "postings list",
+      "mode": "all",
+      "type": "multi-term",
+      "intent": "Explain the entries and uses of postings lists."
+    },
+    {
+      "id": "q03",
+      "text": "term frequency",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Explain raw within-document frequency as a ranking weight."
+    },
+    {
+      "id": "q04",
+      "text": "tokenization",
+      "mode": "any",
+      "type": "single-term",
+      "intent": "Explain how text is split into searchable units."
+    },
+    {
+      "id": "q05",
+      "text": "unicode normalization",
+      "mode": "all",
+      "type": "multi-term",
+      "intent": "Explain folding equivalent Unicode text before retrieval."
+    },
+    {
+      "id": "q06",
+      "text": "stop words",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Explain common-word removal and why keeping words can preserve meaning."
+    },
+    {
+      "id": "q07",
+      "text": "stemming lemmatization",
+      "mode": "all",
+      "type": "multi-term",
+      "intent": "Contrast heuristic stemming and dictionary-form lemmatization."
+    },
+    {
+      "id": "q08",
+      "text": "hash",
+      "mode": "any",
+      "type": "ambiguous",
+      "intent": "Understand hash tables, collisions and dictionary lookup."
+    },
+    {
+      "id": "q09",
+      "text": "prefix search",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Find the data structure used for autocomplete by a shared prefix."
+    },
+    {
+      "id": "q10",
+      "text": "sorting algorithms",
+      "mode": "all",
+      "type": "multi-term",
+      "intent": "Compare sorting methods and their computational tradeoffs."
+    },
+    {
+      "id": "q11",
+      "text": "binary search",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Explain interval-halving lookup in a sorted array."
+    },
+    {
+      "id": "q12",
+      "text": "database",
+      "mode": "any",
+      "type": "frequent",
+      "intent": "Compare database models and transaction semantics."
+    },
+    {
+      "id": "q13",
+      "text": "ACID",
+      "mode": "any",
+      "type": "single-term",
+      "intent": "Describe the four ACID transaction properties."
+    },
+    {
+      "id": "q14",
+      "text": "document stores",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Explain document-oriented databases alongside other NoSQL families."
+    },
+    {
+      "id": "q15",
+      "text": "replication partitioning",
+      "mode": "all",
+      "type": "multi-term",
+      "intent": "Distinguish replication and sharding in distributed storage."
+    },
+    {
+      "id": "q16",
+      "text": "network partition",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Understand availability and consistency under network partitions."
+    },
+    {
+      "id": "q17",
+      "text": "HTTP",
+      "mode": "any",
+      "type": "frequent",
+      "intent": "Explain HTTP request and response semantics."
+    },
+    {
+      "id": "q18",
+      "text": "REST API",
+      "mode": "all",
+      "type": "multi-term",
+      "intent": "Explain resource-oriented API design, methods and status codes."
+    },
+    {
+      "id": "q19",
+      "text": "keyboard focus accessible form labels",
+      "mode": "any",
+      "type": "natural-language",
+      "intent": "Find guidance on form labels, keyboard access and visible focus."
+    },
+    {
+      "id": "q20",
+      "text": "salted password hashing",
+      "mode": "all",
+      "type": "rare",
+      "intent": "Learn why a slow salted password hash is used to store credentials."
+    },
+    {
+      "id": "q21",
+      "text": "CSRF",
+      "mode": "any",
+      "type": "rare",
+      "intent": "Explain cross-site request forgery and anti-CSRF tokens."
+    },
+    {
+      "id": "q22",
+      "text": "least privilege",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Explain assigning only the permissions required for each role."
+    },
+    {
+      "id": "q23",
+      "text": "supervised learning",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Explain learning from labeled examples."
+    },
+    {
+      "id": "q24",
+      "text": "precision recall ranking quality",
+      "mode": "any",
+      "type": "multi-term",
+      "intent": "Define relevance-based search quality measures and ranking evaluation."
+    },
+    {
+      "id": "q25",
+      "text": "mean reciprocal rank",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Find a definition of reciprocal rank and its aggregate."
+    },
+    {
+      "id": "q26",
+      "text": "Zipf",
+      "mode": "any",
+      "type": "rare",
+      "intent": "Explain the observed rank-frequency relationship in collections."
+    },
+    {
+      "id": "q27",
+      "text": "git",
+      "mode": "any",
+      "type": "single-term",
+      "intent": "Learn about commits, branches and collaboration using Git."
+    },
+    {
+      "id": "q28",
+      "text": "integration tests",
+      "mode": "phrase",
+      "type": "phrase",
+      "intent": "Learn what integration and end-to-end tests cover."
+    },
+    {
+      "id": "q29",
+      "text": "Scrum sprint review",
+      "mode": "all",
+      "type": "multi-term",
+      "intent": "Explain the purpose of a sprint review."
+    },
+    {
+      "id": "q30",
+      "text": "cache invalidation",
+      "mode": "any",
+      "type": "multi-term",
+      "intent": "Understand invalidation and stale reads in caches."
+    },
+    {
+      "id": "q31",
+      "text": "threads",
+      "mode": "any",
+      "type": "single-term",
+      "intent": "Distinguish processes, threads, scheduling and concurrent execution."
+    },
+    {
+      "id": "q32",
+      "text": "history of information retrieval",
+      "mode": "any",
+      "type": "natural-language",
+      "intent": "Find a historical account of information retrieval approaches."
+    },
+    {
+      "id": "q33",
+      "text": "pandas matplotlib",
+      "mode": "all",
+      "type": "multi-term",
+      "intent": "Find guidance on using pandas and matplotlib for data analysis."
+    },
+    {
+      "id": "q34",
+      "text": "index",
+      "mode": "any",
+      "type": "ambiguous",
+      "intent": "Find how inverted indexes represent terms and support ranked retrieval."
+    },
+    {
+      "id": "q35",
+      "text": "quaternion interpolation",
+      "mode": "any",
+      "type": "no-relevance",
+      "intent": "Find an explanation of spherical quaternion interpolation."
+    },
+    {
+      "id": "q36",
+      "text": "how to prune a bonsai tree",
+      "mode": "any",
+      "type": "no-relevance",
+      "intent": "Find guidance on pruning a living bonsai."
+    },
+    {
+      "id": "q37",
+      "text": "frontend MCP tools",
+      "mode": "all",
+      "type": "rare",
+      "intent": "Find a guide to MCP tools in a frontend workflow."
+    },
+    {
+      "id": "q38",
+      "text": "why does the rarest posting list go first",
+      "mode": "any",
+      "type": "natural-language",
+      "intent": "Find why intersecting the rarest term first speeds conjunctive retrieval."
+    }
+  ]
+}

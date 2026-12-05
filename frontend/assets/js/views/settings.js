@@ -7,6 +7,7 @@ import { datetime, relative, roleLabel, plural } from "../core/format.js";
 import { navigate } from "../core/router.js";
 import { passwordField, bindReveal, strength } from "../components/auth-layout.js";
 import { confirmDialog, toast, toastError, setBusy, showFieldErrors, clearFieldErrors, formError } from "../components/feedback.js";
+import { aiIntegration } from "../components/ai-integration.js";
 import { errorBlock } from "../components/states.js";
 
 const SECTIONS = [
@@ -20,16 +21,18 @@ const SECTIONS = [
 const ACCENTS = [["viridian", "Viridian"], ["lapis", "Lapis"], ["oxblood", "Oxblood"], ["ochre", "Ochre"], ["plum", "Plum"], ["graphite", "Graphite"]];
 
 export default function settings(root, ctx) {
-  const section = SECTIONS.some((s) => s.id === ctx.params.section) ? ctx.params.section : "account";
+  const sections = session.hasRole("owner") ? [...SECTIONS, { id: "ai", label: "AI settings", icon: "sparkle" }] : SECTIONS;
+  const section = sections.some((s) => s.id === ctx.params.section) ? ctx.params.section : "account";
   if (ctx.params.section && ctx.params.section !== section) { navigate("/settings", { replace: true }); return; }
+  if (section === "account" || section === "notifications") root.classList.add("vx-refined-settings");
   mount(root, html`<header class="vx-page-head"><div class="titles"><div class="eyebrow">Settings</div>
-      <h1 class="page-title">${SECTIONS.find((s) => s.id === section).label}</h1></div></header>
+      <h1 class="page-title">${sections.find((s) => s.id === section).label}</h1></div></header>
     <div class="vx-settings">
-      <nav class="vx-subnav" aria-label="Settings sections">${SECTIONS.map((s) => html`<a href="/settings/${s.id}" ${s.id === section ? html`aria-current="page"` : ""}>${icon(s.icon, "sm")} ${s.label}</a>`)}</nav>
+      <nav class="vx-subnav" aria-label="Settings sections">${sections.map((s) => html`<a href="/settings/${s.id}" ${s.id === section ? html`aria-current="page"` : ""}>${icon(s.icon, "sm")} ${s.label}</a>`)}</nav>
       <div data-section></div>
     </div>`);
   const slot = $("[data-section]", root);
-  const renderers = { account, appearance, privacy, search: searchPrefs, notifications, display };
+  const renderers = { account, appearance, privacy, search: searchPrefs, notifications, display, ai: aiIntegration };
   return renderers[section](slot, ctx);
 }
 
@@ -59,8 +62,9 @@ function segment(name, value, options, label) {
     <input type="radio" name="${name}" value="${v}" ${String(value) === String(v) ? "checked" : ""}><span>${l}</span></label>`)}</div>`;
 }
 
-function toggle(name, checked, label) {
-  return html`<label class="vx-switch"><span class="visually-hidden">${label}</span><input type="checkbox" role="switch" name="${name}" ${checked ? "checked" : ""}></label>`;
+function toggle(name, checked, label, description) {
+  return html`<label class="vx-switch"><span class="visually-hidden">${label}</span><input type="checkbox" role="switch" name="${name}" ${checked ? "checked" : ""}
+    ${description ? html`aria-describedby="${description}"` : ""}></label>`;
 }
 
 /** Bind radio/checkbox changes inside slot to preference updates. */
@@ -86,7 +90,7 @@ function account(slot) {
     <section class="vx-panel"><div class="vx-panel-head"><h2 class="section-title">Profile</h2></div>
       <form class="vx-panel-body vx-stack" novalidate data-profile data-own>
         <div data-form-error hidden></div>
-        <div class="vx-grid-2">
+        <div class="vx-grid-2 vx-form-pair">
           <div class="vx-field"><label class="vx-label" for="pf-name">Full name</label>
             <input class="vx-input" id="pf-name" name="name" value="${u.name}" maxlength="80" autocomplete="name" required aria-describedby="pf-name-err">
             <div class="vx-error" id="pf-name-err" data-error-for="name" role="alert"></div></div>
@@ -99,18 +103,34 @@ function account(slot) {
           <div><dt>Last sign-in</dt><dd>${datetime(u.last_login_at)}</dd></div></dl>
         <div><button type="submit" class="vx-btn primary">Save profile</button></div>
       </form></section>
+    ${session.googleAuth || u.google_connected ? html`<section class="vx-panel">
+      <div class="vx-panel-head"><h2 class="section-title">Sign-in methods</h2></div>
+      <div class="vx-panel-body vx-stack">
+        <dl class="vx-ledger"><div><dt>Google</dt><dd>${u.google_connected ? "Connected" : "Not connected"}</dd></div>
+          <div><dt>Password</dt><dd>${u.has_password ? "Set" : "Not set"}</dd></div></dl>
+        ${u.google_connected && u.has_password ? html`<form class="vx-stack" data-google-disconnect>
+          <div data-form-error hidden></div>
+          ${passwordField({ id: "disconnect-password", name: "password", label: "Confirm your password to disconnect Google", autocomplete: "current-password" })}
+          <div><button type="submit" class="vx-btn">Disconnect Google</button></div></form>` :
+          u.google_connected ? html`<p class="meta">Set a password before disconnecting Google.</p>` :
+          session.googleAuth && u.has_password ? html`<div><a class="vx-btn" href="/connect-google">Connect Google</a></div>` : ""}
+      </div></section>` : ""}
+    ${u.has_password === false ? html`<section class="vx-panel vx-panel-pad"><h2 class="section-title">Set a password</h2>
+      <p class="meta">Confirm your email to add a password as a second sign-in method.</p>
+      <a class="vx-btn" href="/forgot-password">Email me a password setup link</a></section>` : html`
     <section class="vx-panel"><div class="vx-panel-head"><h2 class="section-title">Change password</h2><span class="meta">Last changed ${relative(u.password_changed_at)}</span></div>
       <form class="vx-panel-body vx-stack" novalidate data-password data-own>
         <div data-form-error hidden></div>
         ${passwordField({ id: "pw-current", name: "current_password", label: "Current password", autocomplete: "current-password" })}
-        <div class="vx-grid-2">
-          <div>${passwordField({ id: "pw-new", name: "new_password", label: "New password", autocomplete: "new-password", hint: "At least 10 characters, with a letter and a number." })}
-            <div class="vx-strength mt-2" data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+        <div class="vx-grid-2 vx-form-pair">
+          <div>${passwordField({ id: "pw-new", name: "new_password", label: "New password", autocomplete: "new-password", hint: "At least 10 characters, with a letter and a number.", describedby: "account-pw-strength" })}
+            <div class="vx-strength mt-2" data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span id="account-pw-strength" class="visually-hidden" aria-live="polite"></span></div>
           ${passwordField({ id: "pw-confirm", name: "confirm_password", label: "Confirm new password", autocomplete: "new-password" })}
         </div>
         <p class="meta">Other signed-in sessions are signed out when your password changes. This one stays signed in.</p>
         <div><button type="submit" class="vx-btn primary">Update password</button></div>
-      </form></section>
+      </form></section>`}
   </div>`);
 
   const pf = $("[data-profile]", slot);
@@ -129,9 +149,34 @@ function account(slot) {
     finally { setBusy(btn, false); }
   });
 
+  const unlink = $("[data-google-disconnect]", slot);
+  if (unlink) {
+    bindReveal(unlink);
+    unlink.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      formError(unlink, null);
+      const btn = unlink.querySelector("[type=submit]");
+      setBusy(btn, true);
+      try {
+        const { user } = await post("/api/me/google/disconnect", { password: unlink.elements.password.value });
+        session.set({ user });
+        account(slot);
+        toast("Google account disconnected.");
+      } catch (err) { formError(unlink, err.message); }
+      finally { setBusy(btn, false); }
+    });
+  }
   const pw = $("[data-password]", slot);
+  if (!pw) return;
   bindReveal(pw);
-  pw.new_password.addEventListener("input", () => { $(".vx-strength", pw).dataset.score = String(strength(pw.new_password.value)); });
+  const meter = $(".vx-strength", pw);
+  const strengthText = $("#account-pw-strength", pw);
+  const updateStrength = () => {
+    const score = strength(pw.new_password.value);
+    meter.dataset.score = String(score);
+    strengthText.textContent = ["", "Password strength: weak", "Password strength: fair", "Password strength: good", "Password strength: strong"][score];
+  };
+  pw.new_password.addEventListener("input", updateStrength);
   pw.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearFieldErrors(pw); formError(pw, null);
@@ -145,7 +190,7 @@ function account(slot) {
     try {
       await post("/api/me/password", data);
       pw.reset();
-      $(".vx-strength", pw).dataset.score = "0";
+      updateStrength();
       toast("Password updated. Other sessions were signed out.");
     } catch (err) { if (!showFieldErrors(pw, err)) formError(pw, err.message); }
     finally { setBusy(btn, false); }
@@ -159,7 +204,7 @@ function appearance(slot) {
     ${setting({ title: "Theme", desc: "System follows your device's light or dark setting.", stacked: true, control: html`<div class="vx-theme-cards" role="radiogroup" aria-label="Theme">
       ${[["light", "Light"], ["dark", "Dark"], ["oled", "OLED black"], ["system", "System"]].map(([v, l]) => html`<label class="vx-theme-card">
         <input type="radio" name="theme" value="${v}" ${p.theme === v ? "checked" : ""}><span class="swatch sw-${v}" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">${l}</span></label>`)}</div>` })}
-    ${setting({ title: "Accent", desc: "Used for links, focus rings and the active item. One accent at a time.", control: html`<div class="vx-accents" role="radiogroup" aria-label="Accent colour">
+    ${setting({ title: "Accent", desc: "Used for unread notifications and the highlighted activity series.", control: html`<div class="vx-accents" role="radiogroup" aria-label="Accent colour">
       ${ACCENTS.map(([v, l]) => html`<label class="vx-accent" title="${l}"><input type="radio" name="accent" value="${v}" ${p.accent === v ? "checked" : ""} aria-label="${l}"><span class="ac-${v}"></span></label>`)}</div>` })}
     ${setting({ title: "Text size", desc: "Scales interface and reading text together.", control: segment("text_size", p.text_size, [["sm", "Small"], ["md", "Default"], ["lg", "Large"]], "Text size") })}
     ${setting({ title: "Density", desc: "Compact reduces padding in lists and tables.", control: segment("density", p.density, [["comfortable", "Comfortable"], ["compact", "Compact"]], "Interface density") })}
@@ -260,13 +305,29 @@ function searchPrefs(slot) {
 // ---------------------------------------------------------- notifications
 function notifications(slot) {
   const p = prefs();
-  const admin = session.hasRole("admin");
-  mount(slot, html`<div class="vx-stack-lg"><div class="vx-notice">${icon("info")}<div><strong>In-app only.</strong> Virelix shows notifications under the bell icon. It doesn't send email, SMS or push notifications.</div></div>
-    <div class="vx-panel vx-panel-pad">
-      ${setting({ title: "Security", desc: "Password changes and resets.", control: toggle("notify_security", p.notify_security, "Security notifications") })}
-      ${setting({ title: "Role changes", desc: "When you gain or lose Admin access, or an invitation you sent is accepted.", control: toggle("notify_roles", p.notify_roles, "Role notifications") })}
-      ${admin ? setting({ title: "Corpus changes", desc: "When another administrator adds or removes shared documents.", control: toggle("notify_corpus", p.notify_corpus, "Corpus notifications") }) : ""}
-    </div></div>`);
+  const rows = [
+    ["notify_security", "Security", "Security notifications", "shield", "Password changes and resets for your account."],
+    ["notify_roles", "Role changes", "Role notifications", "key", session.hasRole("owner")
+      ? "Changes to your access and updates when an Admin invitation you sent is accepted."
+      : "Updates when you gain or lose Admin access."],
+  ];
+  if (session.hasRole("admin")) {
+    rows.push(["notify_corpus", "Shared corpus changes", "Corpus notifications", "file", "When another administrator adds or removes shared documents. Private file activity stays in your workspace."]);
+  }
+  mount(slot, html`<section class="vx-panel vx-panel-pad vx-notification-settings" aria-labelledby="notification-channel">
+    <header>
+      <span class="vx-notification-setting-icon">${icon("bell")}</span>
+      <div><h2 class="section-title" id="notification-channel">In-app notifications</h2>
+        <p>Choose which updates appear under the notification bell.</p></div>
+    </header>
+    ${rows.map(([key, title, label, glyph, description]) => html`<div class="vx-setting">
+      <div class="vx-notification-setting-copy">
+        <span class="vx-notification-setting-icon">${icon(glyph, "sm")}</span>
+        <div><h3>${title}</h3><p id="${key}-description">${description}</p></div>
+      </div>
+      ${toggle(key, p[key], label, `${key}-description`)}
+    </div>`)}
+  </section>`);
   bindPrefInputs(slot);
 }
 

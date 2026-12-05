@@ -5,6 +5,10 @@ const subs = new Set();
 export const session = {
   get user() { return state.user; },
   get devMailbox() { return state.devMailbox; },
+  get googleAuth() { return state.googleAuth; },
+  get googleAuthRequested() { return state.googleAuthRequested; },
+  get verificationHours() { return state.verificationHours ?? 24; },
+  get resetMinutes() { return state.resetMinutes ?? 30; },
   get unread() { return state.unread; },
   set(patch) {
     Object.assign(state, patch);

@@ -71,6 +71,7 @@ def main() -> int:
     port = free_port()
     env = {**os.environ, "VIRELIX_DATA_DIR": str(tmp / "data"), "VIRELIX_PORT": str(port),
            "VIRELIX_ENV": "development", "OWNER_EMAIL": "owner@example.test",
+           "MAIL_MODE": "development", "GOOGLE_AUTH_ENABLED": "false", "VIRELIX_PUBLIC_URL": "",
            "VIRELIX_DEV_MAILBOX_KEY": KEY, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"}
     print(f"Virelix smoke test (Python {sys.version.split()[0]}, {sys.platform}, port {port})")
     server = subprocess.Popen([sys.executable, str(ROOT / "run.py")], cwd=ROOT, env=env,

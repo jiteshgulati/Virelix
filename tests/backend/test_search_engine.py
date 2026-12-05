@@ -71,8 +71,67 @@ class QueryParsingTests(unittest.TestCase):
         self.assertEqual(engine.parse_query("Café ＰＹＴＨＯＮ", "any").terms, ("café", "python"))
         self.assertEqual(engine.normalise_sort("coverage"), "relevance")
 
+    def test_question_framing_leaves_subject_terms_in_both_modes(self):
+        for text, expected in {
+            "What is API?": ("api",),
+            "What is machine learning?": ("machine", "learning"),
+            "How DOES binary search work?": ("binary", "search"),
+            "Explain the concept of recursion.": ("recursion",),
+            "Tell me about Python programming.": ("python", "programming"),
+            "What is an inverted index?": ("inverted", "index"),
+            "What is the difference between TCP and UDP?": ("tcp", "udp"),
+            "What do you mean by caching?": ("caching",),
+            "Give me information about HTTP.": ("http",),
+            "Explain the work of a scheduler": ("work", "scheduler"),
+            "how do I work": ("work",),
+            "概念 Café — ＡＰＩ API": ("café", "api"),
+        }.items():
+            for mode in ("any", "all"):
+                with self.subTest(text=text, mode=mode):
+                    self.assertEqual(engine.parse_query(text, mode).terms, expected)
+
+    def test_technical_terms_and_negation(self):
+        for text, expected in {
+            "Go programming language": ("go", "programming", "language"),
+            "Python for loop": ("python", "for", "loop"),
+            "SQL IS NULL": ("sql", "is", "null"),
+            "SQL is NOT NULL": ("sql", "is", "not", "null"),
+            "Python is operator": ("python", "is", "operator"),
+            'How does Python "not in" work?': ("python", "not", "in"),
+            "SELECT id FROM docs WHERE id IS NULL": ("select", "id", "from", "docs", "where", "is", "null"),
+            "AND OR NOT": ("and", "or", "not"),
+            "the value is not empty": ("value", "not", "empty"),
+            "EXPLAIN QUERY PLAN": ("explain", "query", "plan"),
+            "#define macro": ("define", "macro"),
+            "R C C++ C# .NET": ("r", "c", "net"),
+        }.items():
+            with self.subTest(text=text):
+                self.assertEqual(engine.parse_query(text).terms, expected)
+
+    def test_empty_meaningful_search_can_still_be_explicitly_literal(self):
+        for text in ("what is", "the", "a", "how are", "to be"):
+            with self.subTest(text=text):
+                with self.assertRaisesRegex(engine.QueryError, "more specific"):
+                    engine.parse_query(text)
+                self.assertEqual(engine.parse_query(f'"{text}"').terms, tuple(text.split()))
+                self.assertEqual(engine.parse_query(text, "phrase").tokens, tuple(text.split()))
+
 
 class RankingTests(unittest.TestCase):
+    def test_question_words_read_no_postings_and_add_no_score(self):
+        corpus = [
+            doc("A", "Alpha", "API " * 8),
+            doc("B", "Beta", "what is " * 20 + "API"),
+            doc("C", "Gamma", "API authentication over HTTP. API keys."),
+            doc("D", "Delta", "what is " * 12),
+        ]
+        index = build_index(corpus)
+        index.postings = RecordingPostings(index.postings)
+        for mode in ("any", "all"):
+            self.assertEqual(order(run("What is API?", mode, index=index)), [("A", 8), ("C", 2), ("B", 1)])
+            self.assertEqual(order(run("What is API?", mode, index=index)), order(run("api", mode, index=index)))
+        self.assertEqual(index.postings.seen, {"api"})
+
     def test_prd_example_any_terms(self):
         # A: 3 + 2 = 5; B: 1 + 1 = 2; C: 1 + 0 = 1
         self.assertEqual(order(run("python programming")), [("A", 5), ("B", 2), ("C", 1)])
@@ -120,6 +179,20 @@ class RankingTests(unittest.TestCase):
 
 
 class PhraseTests(unittest.TestCase):
+    def test_quoted_phrases_are_required_and_keep_stop_word_positions(self):
+        index = build_index([
+            doc("A", "Alpha", "To be or not to be. Theatre."),
+            doc("B", "Beta", "To be and not to be. Theatre."),
+            doc("C", "Gamma", "To be or not to be."),
+            doc("D", "Delta", "How to use API. This is an API."),
+        ])
+        self.assertEqual(order(run('“to be or not to be”', index=index)), [("A", 6), ("C", 6)])
+        self.assertEqual(order(run('theatre "to be or not to be"', index=index)), [("A", 7), ("C", 6)])
+        self.assertEqual(order(run('theatre "to be or not to be"', "all", index=index)), [("A", 7)])
+        self.assertEqual(order(run('"to be or not to be" and "this is an api"', index=index)), [])
+        self.assertEqual(order(run('`is an API`', index=index)), [("D", 4)])
+        self.assertEqual(order(run('to be or not to be', "phrase", index=index)), [("A", 6), ("C", 6)])
+
     def test_phrase_requires_adjacency_and_order(self):
         self.assertEqual(order(run("zircon quartz", "phrase")), [("D", 2)])
         self.assertEqual(order(run("quartz zircon", "phrase")), [("E", 2)])
@@ -155,8 +228,7 @@ class PostingRetrievalEvidenceTests(unittest.TestCase):
         index.postings = RecordingPostings(index.postings)
         parsed = engine.parse_query("zircon quartz", "phrase")
         no_text = AssertionError("document text was tokenised during retrieval")
-        with mock.patch("backend.search.preprocess.tokenize", side_effect=no_text), \
-                mock.patch("backend.search.engine.tokenize", side_effect=no_text):
+        with mock.patch("backend.search.preprocess.tokenize", side_effect=no_text):
             hits = engine.search([("corpus", index)], parsed)["hits"]
         self.assertEqual([h.doc_id for h in hits], ["D"])
         self.assertEqual(index.postings.seen, {"zircon", "quartz"})

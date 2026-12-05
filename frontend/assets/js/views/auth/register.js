@@ -1,10 +1,11 @@
 import { html, $ } from "../../core/dom.js";
 import { post } from "../../core/api.js";
-import { authLayout, passwordField, textField, bindReveal, strength } from "../../components/auth-layout.js";
+import { authLayout, passwordField, textField, bindReveal, safeNext, strength } from "../../components/auth-layout.js";
+import { acceptSession, bindGoogle, googleButton, verificationPending } from "../../components/google-signin.js";
 import { setBusy, showFieldErrors, clearFieldErrors, formError } from "../../components/feedback.js";
 
 export default function register(root, ctx) {
-  const card = authLayout(root, html`
+  const card = authLayout(root, ctx, html`
     <div><h1>Create your account</h1><p class="sub">A private workspace for searching, saving and organising documents.</p></div>
     <form novalidate data-register>
       <div data-form-error hidden></div>
@@ -16,14 +17,21 @@ export default function register(root, ctx) {
       ${passwordField({ id: "confirm", name: "confirm_password", label: "Confirm password", autocomplete: "new-password" })}
       <div class="vx-field">
         <label class="vx-check"><input type="checkbox" name="accept_terms" aria-describedby="terms-err">
-          <span>I agree to the <a href="/terms" target="_blank" rel="noopener">terms of use</a>.</span></label>
+          <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>.</span></label>
         <div class="vx-error" id="terms-err" data-error-for="accept_terms" role="alert"></div>
       </div>
       <button type="submit" class="vx-btn primary block">Create account</button>
     </form>
+    ${googleButton()}
     <p class="alt">Already have an account? <a href="/login">Sign in</a></p>`);
 
   const form = $("[data-register]", card);
+  const next = safeNext(new URLSearchParams(location.hash.slice(1)).get("next") || ctx.query.get("next"));
+  bindGoogle(card, ctx, { intent: "register",
+    onSuccess: (res) => {
+      if (res.verification) verificationPending(ctx, res, { google: true, next });
+      else { acceptSession(res.user); ctx.navigate(next, { replace: true }); }
+    } });
   bindReveal(form);
   $("#name", form).focus();
   const meter = $(".vx-strength", form);
@@ -55,9 +63,8 @@ export default function register(root, ctx) {
     const btn = form.querySelector("[type=submit]");
     setBusy(btn, true);
     try {
-      await post("/api/auth/register", data);
-      const next = ctx.query.get("next");
-      ctx.navigate(`/verify-pending?email=${encodeURIComponent(data.email)}${next ? `&next=${encodeURIComponent(next)}` : ""}`, { replace: true });
+      const response = await post("/api/auth/register", data);
+      verificationPending(ctx, response, { next });
     } catch (err) {
       setBusy(btn, false);
       if (err.code === "email_taken") {

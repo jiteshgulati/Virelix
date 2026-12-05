@@ -4,13 +4,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from backend.config import ROOT
+from tests.fixtures import sample_corpus
 from backend.search.loader import LoaderError, load_corpus, stable_doc_id
 
 
 class SampleCorpusTests(unittest.TestCase):
     def test_sample_corpus_loads_completely(self):
-        report = load_corpus(ROOT / "corpus")
+        with sample_corpus() as folder:
+            report = load_corpus(folder)
         self.assertEqual(report.counts["loaded"], 31)
         self.assertEqual(report.counts["skipped"], 0)
         ids = [d.doc_id for d in report.documents]
@@ -21,8 +22,9 @@ class SampleCorpusTests(unittest.TestCase):
             self.assertGreater(len(doc.text.split()), 150, doc.filename)
 
     def test_ids_are_stable(self):
-        a = load_corpus(ROOT / "corpus")
-        b = load_corpus(ROOT / "corpus")
+        with sample_corpus() as folder:
+            a = load_corpus(folder)
+            b = load_corpus(folder)
         self.assertEqual([d.doc_id for d in a.documents], [d.doc_id for d in b.documents])
         self.assertEqual(stable_doc_id("A.txt"), stable_doc_id("a.txt"))
 

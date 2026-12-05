@@ -5,7 +5,7 @@ from __future__ import annotations
 from backend import security as sec
 from backend.services.common import (Auditor, Notifier, conflict, forbidden, has_role, iso, not_found, now,
                                      public_user)
-from backend.web import HttpError, bad_request
+from backend.web import bad_request
 
 
 def invitation_status(inv: dict) -> str:
@@ -45,15 +45,17 @@ class Governance:
         items.sort(key=lambda i: i["created_at"], reverse=True)
         return items
 
-    def _send_invite(self, inv: dict, token: str) -> None:
-        link = f"{self.cfg.base_url}/invite?token={token}"
+    def _send_invite(self, inv: dict, token: str) -> str:
+        separator = "?" if self.mailer.local else "#"
+        link = f"{self.cfg.base_url}/invite{separator}token={token}"
         hours = self.cfg.invite_hours
-        self.mailer.send(inv["email"], "You're invited to administer Virelix",
+        return self.mailer.send(inv["email"], "You're invited to administer Virelix",
                          f"You have been invited to become a Virelix Admin.\n\nSign in (or create an account) with "
                          f"{inv['email']}, then open:\n{link}\n\nThe invitation expires in {hours} hours, works once "
-                         "and only for this email address.", link=link, kind="invite")
+                         "and only for this email address. If you weren't expecting it, you can ignore it.",
+                         link=link, kind="invite")["status"]
 
-    def invite(self, actor: dict, email: str) -> dict:
+    def invite(self, actor: dict, email: str) -> tuple[dict, str]:
         self._require_owner(actor)
         email = sec.normalize_email(email or "")
         if not sec.valid_email(email):
@@ -75,11 +77,11 @@ class Governance:
                 if other["email"] == email and invitation_status(other) == "pending":
                     raise conflict("A pending invitation already exists for this email. Resend it instead.", "invite_pending")
             invs[inv["id"]] = inv
-        self._send_invite(inv, token)
+        status = self._send_invite(inv, token)
         self.audit.log(actor, "admin_invited", email, invitation=inv["id"])
-        return invitation_view(inv)
+        return invitation_view(inv), status
 
-    def resend(self, actor: dict, inv_id: str) -> dict:
+    def resend(self, actor: dict, inv_id: str) -> tuple[dict, str]:
         self._require_owner(actor)
         token = sec.new_token()
         with self.db.invitations.update() as invs:
@@ -94,9 +96,9 @@ class Governance:
             inv["last_sent_at"] = now()
             inv["sent_count"] = inv.get("sent_count", 1) + 1
             result = dict(inv)
-        self._send_invite(result, token)
+        status = self._send_invite(result, token)
         self.audit.log(actor, "admin_invite_resent", result["email"], invitation=inv_id)
-        return invitation_view(result)
+        return invitation_view(result), status
 
     def revoke(self, actor: dict, inv_id: str) -> dict:
         self._require_owner(actor)

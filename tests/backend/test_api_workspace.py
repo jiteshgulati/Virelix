@@ -85,6 +85,28 @@ class SearchAndWorkspaceTests(ServerTestCase):
         self.assertEqual(self.c.delete(f"/api/collections/{cid}")[0], 200)
         self.assertEqual(self.c.get(f"/api/collections/{cid}")[0], 404)
 
+    def test_collection_creation_with_initial_document_is_atomic(self):
+        self.assertEqual(self.c.post("/api/collections", {"name": "Existing"})[0], 201)
+        status, attachment, _ = self.c.upload("/api/attachments", "private.txt", b"This is a private fixture.")
+        self.assertEqual(status, 201)
+        before = self.c.get("/api/collections")[1]
+        workspace_file = self.app.db.workspace.path
+        saved_bytes = workspace_file.read_bytes()
+        for invalid_id in ("doc-missing", attachment["id"]):
+            with self.subTest(doc_id=invalid_id):
+                status, body, _ = self.c.post("/api/collections", {"name": "Reading list", "doc_id": invalid_id})
+                self.assertEqual((status, body["error"]["code"]), (404, "not_found"))
+                self.assertEqual(self.c.get("/api/collections")[1], before)
+                self.assertEqual(workspace_file.read_bytes(), saved_bytes)
+        duplicate = self.c.post("/api/collections", {"name": "Existing", "doc_id": "doc-missing"})[1]
+        self.assertEqual(duplicate["error"]["code"], "duplicate_name")
+
+        doc_id = self.doc_id()
+        status, item, _ = self.c.post("/api/collections", {"name": "Reading list", "doc_id": doc_id})
+        self.assertEqual((status, item["item_count"]), (201, 1))
+        self.assertEqual([entry["doc_id"] for entry in item["items"]], [doc_id])
+        self.assertEqual(self.c.get(f"/api/collections/{item['id']}")[1], item)
+
     def test_attachments_private_and_validated(self):
         status, att, _ = self.c.upload("/api/attachments", "my notes.txt", b"Private notes about zanzibarite crystals.")
         self.assertEqual(status, 201)
@@ -107,8 +129,13 @@ class SearchAndWorkspaceTests(ServerTestCase):
     def test_workspace_isolation(self):
         col = self.c.post("/api/collections", {"name": "Mine"})[1]
         other = self.signup("other-iso@virelix.test")
-        self.assertEqual(other.get(f"/api/collections/{col['id']}")[0], 404)
-        self.assertEqual(other.delete(f"/api/collections/{col['id']}")[0], 404)
+        path = f"/api/collections/{col['id']}"
+        for status, body, _ in (
+            other.get(path), other.delete(path), other.patch(path, {"name": "Renamed"}),
+            other.post(f"{path}/items", {"doc_id": self.doc_id()}),
+            other.delete(f"{path}/items/{self.doc_id()}"),
+        ):
+            self.assertEqual((status, body["error"]["message"]), (404, "Collection not found."))
         self.assertEqual(other.get("/api/collections")[1]["items"], [])
 
     def test_preferences_validation(self):

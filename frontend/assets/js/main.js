@@ -1,4 +1,4 @@
-import { get, onUnauthenticated, onForbidden } from "./core/api.js";
+import { getSession, onUnauthenticated, onForbidden } from "./core/api.js";
 import { syncSession } from "./core/sync.js";
 import { session } from "./core/store.js";
 import { applyPrefs } from "./core/prefs.js";
@@ -34,8 +34,10 @@ document.addEventListener("keydown", (e) => {
 
 async function boot() {
   try {
-    const s = await get("/api/auth/session");
-    session.set({ user: s.authenticated ? s.user : null, devMailbox: !!s.dev_mailbox, unread: s.user?.unread_notifications || 0 });
+    const s = await getSession();
+    session.set({ user: s.authenticated ? s.user : null, devMailbox: !!s.dev_mailbox, unread: s.user?.unread_notifications || 0,
+      googleAuth: s.google_auth, googleAuthRequested: s.google_auth_requested,
+      verificationHours: s.verification_hours, resetMinutes: s.reset_minutes });
     if (s.authenticated) applyPrefs(s.user.prefs);
   } catch (err) {
     session.set({ user: null });

@@ -139,6 +139,23 @@ class AnalyticsApiTests(ServerTestCase):
         self.assertEqual(status, 200)
         self.assertEqual(body.decode("utf-8-sig").splitlines()[1:], ["1,hash,1,1,0.5", "2,table,1,1,0.5"])
 
+    def test_csv_downloads_keep_encoding_cache_headers_and_owner_boundary(self):
+        submit(self.member, "hash table")
+        aggregate = "/api/admin/analytics/export/top_terms.csv?range=all"
+        raw = "/api/owner/analytics/export/raw.csv?dataset=usage"
+        for client, path, disposition in (
+            (self.admin, aggregate, r'^attachment; filename="virelix-top-terms-usage-all\.csv"$'),
+            (self.owner(), raw, r'^attachment; filename="virelix-usage-events-\d{8}\.csv"$'),
+        ):
+            with self.subTest(path=path):
+                status, body, response = client.get(path)
+                self.assertEqual(status, 200)
+                self.assertTrue(body.startswith(b"\xef\xbb\xbf"))
+                self.assertEqual(response.getheader("Content-Type"), "text/csv; charset=utf-8")
+                self.assertEqual(response.getheader("Cache-Control"), "no-store")
+                self.assertRegex(response.getheader("Content-Disposition"), disposition)
+        self.assertEqual(self.admin.get(raw)[0], 403)
+
     def test_benchmark_dataset_is_separate(self):
         self.admin.post("/api/admin/analytics/benchmark", {"repetitions": 1})
         submit(self.member, "hash")

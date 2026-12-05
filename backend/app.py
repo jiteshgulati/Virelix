@@ -3,24 +3,30 @@
 from __future__ import annotations
 
 import hmac
+import json
 import os
 import platform
+import re
 import sys
 import time
+import traceback
 from dataclasses import dataclass, field
 from urllib.parse import unquote, urlsplit
 
 from backend import __version__
 from backend import security as sec
-from backend.search.engine import QueryError
+from backend.search.engine import QueryError, RefinementError
 from backend.services.analytics import AnalyticsService
 from backend.services.analytics_reports import AnalyticsReports
 from backend.services.auth import DEFAULT_PREFS, AuthService
 from backend.services.common import Auditor, Notifier, forbidden, has_role, iso, now, public_user
 from backend.services.corpus import CorpusService
 from backend.services.governance import Governance
+from backend.services.google_identity import GoogleIdentity
+from backend.services.intelligence import Intelligence
 from backend.services.search import SearchService
-from backend.services.mailer import DevMailbox
+from backend.services.quality import SearchQuality, benchmark_csv, evaluation_csv
+from backend.services.mailer import make_mailer
 from backend.services.workspace import WorkspaceService
 from backend.storage import Database
 from backend.web import HttpError, Request, Response, Router, bad_request, error_response, json_response
@@ -28,8 +34,15 @@ from backend.web import HttpError, Request, Response, Router, bad_request, error
 SESSION_COOKIE = "vx_session"
 CSRF_COOKIE = "vx_csrf"
 CSRF_HEADER = "x-csrf-token"
+CSRF_TOKEN = re.compile(r"[A-Za-z0-9_-]{32}")
 MAX_RAW_UPLOAD = 2 * 1024 * 1024
+MAX_REFINE_PARAM = 12000                     # characters in the encoded ``refine`` search parameter
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+
+
+def _analytics_csv_download(text: str, filename: str) -> Response:
+    return Response(body=text.encode("utf-8-sig"), content_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "no-store"})
 
 
 @dataclass
@@ -52,16 +65,20 @@ class App:
         self.db = Database(cfg.data_dir)
         self.notifier = Notifier(self.db)
         self.audit = Auditor(self.db)
-        self.mailer = DevMailbox(self.db, enabled=cfg.dev_mailbox, quiet=cfg.quiet)
+        self.mailer = make_mailer(cfg, self.db)
         if not cfg.dev_mailbox_key:
             cfg.dev_mailbox_key = sec.new_token(18)  # printed only to the local server console
         self.auth = AuthService(cfg, self.db, self.mailer, self.notifier, self.audit)
+        self.google = GoogleIdentity(cfg, self.auth)
         self.gov = Governance(cfg, self.db, self.auth, self.mailer, self.notifier, self.audit)
         self.corpus = CorpusService(cfg, self.db, self.audit)
         self.ws = WorkspaceService(cfg, self.db, self.corpus)
         self.search = SearchService(self.corpus, self.ws)
+        self.intelligence = Intelligence(cfg.ai, cfg.data_dir, self.search, self.ws, self.corpus,
+                                         self.audit, self._ai_session_active)
         self.analytics = AnalyticsService(cfg, self.db, self.corpus, self.ws, self.search, self.audit)
         self.reports = AnalyticsReports(self.analytics, self.corpus)
+        self.quality = SearchQuality(self.corpus, cfg.data_dir, self.audit)
         self.owner_state = self.auth.reconcile_owner()
         self.router = Router()
         self._routes()
@@ -90,13 +107,10 @@ class App:
                 resp.clear_cookie(SESSION_COOKIE, secure=self.cfg.secure_cookies)
         except Exception as exc:  # never leak internals
             print(f"[virelix] unhandled error on {req.method} {req.path}: {exc!r}", file=sys.stderr)
-            import traceback
             traceback.print_exc()
             resp = error_response(HttpError(500, "server_error", "Something went wrong on our side. Please try again."))
         for name, value, kwargs in ctx.cookies:
             resp.set_cookie(name, value, secure=self.cfg.secure_cookies, **kwargs)
-        if CSRF_COOKIE not in req.cookies and not any(c[0] == CSRF_COOKIE for c in ctx.cookies):
-            resp.set_cookie(CSRF_COOKIE, sec.new_token(24), http_only=False, secure=self.cfg.secure_cookies)
         return resp
 
     def _check_csrf(self, req: Request) -> None:
@@ -107,8 +121,8 @@ class App:
                 raise HttpError(403, "bad_origin", "Cross-origin request rejected.")
         cookie = req.cookies.get(CSRF_COOKIE, "")
         header = req.headers.get(CSRF_HEADER, "")
-        if not cookie or not header or not hmac.compare_digest(cookie, header):
-            raise HttpError(403, "csrf_failed", "Your session security token is missing or stale. Reload the page and try again.")
+        if not CSRF_TOKEN.fullmatch(cookie) or not CSRF_TOKEN.fullmatch(header) or not hmac.compare_digest(cookie, header):
+            raise HttpError(403, "csrf_failed", "Your session could not be verified. Try again.")
 
     # ---------------------------------------------------------------- routes
     def _routes(self) -> None:
@@ -118,12 +132,17 @@ class App:
         r("GET", "/api/auth/session", self.h_session, auth=None)
         r("POST", "/api/auth/register", self.h_register, auth=None)
         r("POST", "/api/auth/login", self.h_login, auth=None)
+        r("POST", "/api/auth/google/challenge", self.h_google_challenge, auth=None)
+        r("POST", "/api/auth/google", self.h_google, auth=None)
+        r("POST", "/api/auth/google/continue", self.h_google_continue, auth=None)
+        r("POST", "/api/auth/google/verify-email", self.h_google_verify, auth=None)
         r("POST", "/api/auth/verify-email", self.h_verify, auth=None)
         r("POST", "/api/auth/resend-verification", self.h_resend, auth=None)
         r("POST", "/api/auth/forgot-password", self.h_forgot, auth=None)
         r("POST", "/api/auth/reset-password", self.h_reset, auth=None)
         r("POST", "/api/auth/reset-password/check", self.h_reset_check, auth=None)
         r("GET", "/api/invitations/peek", self.h_invite_peek, auth=None)
+        r("POST", "/api/invitations/peek", self.h_invite_peek, auth=None)
         r("GET", "/api/dev/mailbox", self.h_mailbox, auth=None)
         r("DELETE", "/api/dev/mailbox", self.h_mailbox_clear, auth=None)
         # account
@@ -131,6 +150,7 @@ class App:
         r("GET", "/api/me", self.h_me)
         r("PATCH", "/api/me", self.h_me_update)
         r("POST", "/api/me/password", self.h_me_password)
+        r("POST", "/api/me/google/disconnect", self.h_google_disconnect)
         r("PATCH", "/api/me/prefs", self.h_me_prefs)
         r("GET", "/api/me/sessions", self.h_sessions)
         r("DELETE", "/api/me/sessions/{sid}", self.h_session_revoke)
@@ -144,6 +164,14 @@ class App:
         r("GET", "/api/search/facets", self.h_facets)
         r("GET", "/api/analytics/notice", self.h_analytics_notice)
         r("GET", "/api/documents/{doc_id}", self.h_document)
+        r("GET", "/api/ai/capabilities", self.h_ai_capabilities)
+        r("POST", "/api/ai/answers", self.h_ai_answer)
+        r("POST", "/api/ai/overview", self.h_ai_overview)
+        r("POST", "/api/ai/external/{kind}", self.h_ai_external)
+        r("POST", "/api/ai/transcription", self.h_ai_transcription)
+        r("POST", "/api/ai/research", self.h_ai_research_start)
+        r("GET", "/api/ai/research/{job}", self.h_ai_research_status)
+        r("DELETE", "/api/ai/research/{job}", self.h_ai_research_cancel)
         # workspace
         r("GET", "/api/attachments", self.h_att_list)
         r("POST", "/api/attachments", self.h_att_add)
@@ -183,6 +211,10 @@ class App:
         r("POST", "/api/admin/users/{uid}/suspend", self.h_user_suspend, auth="admin")
         r("POST", "/api/admin/users/{uid}/reactivate", self.h_user_reactivate, auth="admin")
         r("GET", "/api/admin/system", self.h_system, auth="admin")
+        r("GET", "/api/admin/quality", self.h_quality, auth="admin")
+        r("POST", "/api/admin/quality/{kind}", self.h_quality_run, auth="admin")
+        r("GET", "/api/admin/quality/results/{kind}", self.h_quality_results, auth="admin")
+        r("GET", "/api/admin/quality/download/{name}", self.h_quality_download, auth="admin")
         r("GET", "/api/admin/analytics/policy", self.h_analytics_policy, auth="admin")
         r("POST", "/api/admin/analytics/benchmark", self.h_analytics_benchmark, auth="admin")
         r("GET", "/api/admin/analytics/benchmark/runs", self.h_analytics_runs, auth="admin")
@@ -199,6 +231,9 @@ class App:
         r("POST", "/api/owner/admins/{uid}/remove", self.h_admin_demote, auth="owner")
         r("GET", "/api/owner/platform", self.h_platform, auth="owner")
         r("GET", "/api/owner/audit", self.h_audit, auth="owner")
+        r("GET", "/api/owner/ai", self.h_owner_ai, auth="owner")
+        r("PATCH", "/api/owner/ai", self.h_owner_ai_update, auth="owner")
+        r("POST", "/api/owner/ai/test", self.h_owner_ai_test, auth="owner")
         r("POST", "/api/owner/analytics/collection", self.h_analytics_collection, auth="owner")
         r("POST", "/api/owner/analytics/reset", self.h_analytics_reset, auth="owner")
         r("GET", "/api/owner/analytics/export/raw.csv", self.h_analytics_raw_export, auth="owner")
@@ -229,7 +264,7 @@ class App:
         """Development-only. Requires all three: development mode, a loopback *socket* address
         (forwarded headers and Host are deliberately ignored) and the developer key printed to the
         local server console. Knowing the URL is not enough."""
-        if not (self.cfg.is_development and self.cfg.dev_mailbox):
+        if self.mailer.status != "development":
             raise HttpError(404, "not_found", "No such API endpoint.")
         if ctx.req.client_addr not in LOOPBACK:
             raise forbidden("The development mailbox is only available from this machine.")
@@ -242,26 +277,103 @@ class App:
         return {"status": "ok", "version": __version__, "time": iso(now())}
 
     def h_session(self, ctx):
-        if not ctx.user:
-            return {"authenticated": False, "dev_mailbox": self.cfg.is_development and self.cfg.dev_mailbox}
-        return {"authenticated": True, "user": self._me(ctx), "dev_mailbox": self.cfg.is_development and self.cfg.dev_mailbox}
+        # Session bootstrap is the only anonymous request that can initialize CSRF.
+        # A delayed health or error response must never overwrite a newer cookie.
+        if ctx.req.headers.get("sec-fetch-site") != "cross-site" and not CSRF_TOKEN.fullmatch(ctx.req.cookies.get(CSRF_COOKIE, "")):
+            ctx.cookies.append((CSRF_COOKIE, sec.new_token(24), {"http_only": False}))
+        state = {"authenticated": bool(ctx.user), "dev_mailbox": self.mailer.status == "development",
+                 "google_auth": self.google.available,
+                 "google_auth_requested": self.cfg.google_auth_enabled,
+                 "verification_hours": self.cfg.verify_token_hours, "reset_minutes": self.cfg.reset_token_minutes}
+        if ctx.user:
+            state["user"] = self._me(ctx)
+        return state
 
     def h_register(self, ctx):
-        user = self.auth.register(ctx.req.json(), ctx.req.client_addr)
-        return json_response({"ok": True, "email": user["email"], "verification": self._delivery_note()}, 201)
+        user, state = self.auth.register(ctx.req.json(), ctx.req.client_addr)
+        return json_response({"ok": True, "email": user["email"], "verification": self._delivery_note(state)}, 201)
 
-    def _delivery_note(self) -> dict:
-        if self.cfg.dev_mailbox:
-            return {"provider": "development-mailbox", "delivered": False,
-                    "message": "Email isn't delivered by this installation. The link is printed in the server console "
-                               "for the server operator; nothing was sent to a real inbox."}
-        return {"provider": None, "delivered": False,
-                "message": "No email provider is configured, so the link could not be sent."}
+    def _delivery_note(self, state=None) -> dict:
+        state = state or self.mailer.status
+        messages = {
+            "development": "This installation stores test links in its local development mailbox.",
+            "accepted": "The email was submitted for delivery.",
+            "ready": "If the account is eligible, look for the email in your inbox or spam folder.",
+            "unavailable": "We couldn't send an email right now. Please try again later.",
+        }
+        return {"provider": None if state == "unavailable" else self.mailer.provider, "delivered": False,
+                "status": state, "verification_hours": self.cfg.verify_token_hours, "message": messages[state]}
 
     def h_login(self, ctx):
         token, user, remember = self.auth.login(ctx.req.json(), ctx.req.client_addr, ctx.req.headers.get("user-agent", ""))
+        return self._signed_in(ctx, token, user, remember)
+
+    def _signed_in(self, ctx, token, user, remember):
+        if ctx.session:
+            self.auth.logout(ctx.session["token_hash"])
         self._set_session_cookie(ctx, token, remember)
         ctx.user = user
+        return {"ok": True, "user": self._me(ctx)}
+
+    def _google_browser(self, ctx):
+        # These endpoints are called by the JavaScript callback, never by a Google form POST.
+        if ctx.req.headers.get("origin") != self.cfg.base_url:
+            raise HttpError(403, "bad_origin", "Start Google sign-in from the Virelix website.")
+        return ctx.req.cookies[CSRF_COOKIE]
+
+    def h_google_challenge(self, ctx):
+        browser = self._google_browser(ctx)
+        return self.google.challenge(ctx.req.json().get("intent"), browser, ctx.req.client_addr, ctx.user)
+
+    def h_google(self, ctx):
+        browser = self._google_browser(ctx)
+        data = ctx.req.json()
+        try:
+            status, result = self.google.exchange(data, browser, ctx.req.client_addr, ctx.user)
+        except HttpError as error:
+            if error.status != 401 and error.status != 503:
+                self.google.diagnostic(error.status, error.code)
+            raise
+        if status == "onboarding":
+            self.google.diagnostic(202, "onboarding_" + result["google_step"])
+            return json_response(result, 202)
+        return self._google_result(ctx, status, result, data.get("remember") is True)
+
+    def h_google_continue(self, ctx):
+        browser = self._google_browser(ctx)
+        if ctx.user:
+            raise HttpError(403, "google_context", "Sign out before continuing this Google sign-in.")
+        status, result, remember = self.google.continue_onboarding(ctx.req.json(), browser, ctx.req.client_addr)
+        return self._google_result(ctx, status, result, remember)
+
+    def _google_result(self, ctx, status, result, remember):
+        if status == "pending":
+            return json_response({"email": result["email"], "verification": self._delivery_note(result["status"])}, 202)
+        if status == "linked":
+            ctx.user = self.auth.effective_user(result)
+            return {"ok": True, "user": self._me(ctx)}
+        return self._google_login(ctx, result, remember)
+
+    def h_google_verify(self, ctx):
+        browser = self._google_browser(ctx)
+        if ctx.user:
+            raise forbidden("Sign out before completing a new registration.")
+        user, remember = self.google.complete(ctx.req.json().get("token"), browser, ctx.req.client_addr)
+        return self._google_login(ctx, user, remember)
+
+    def _google_login(self, ctx, user, remember):
+        try:
+            args = self.auth.finish_login(user, remember, ctx.req.client_addr, ctx.req.headers.get("user-agent", ""), google=True)
+            response = self._signed_in(ctx, *args)
+        except HttpError as error:
+            self.google.diagnostic(error.status, error.code)
+            raise
+        self.google.diagnostic(200, "session_established")
+        return response
+
+    def h_google_disconnect(self, ctx):
+        self._google_browser(ctx)
+        ctx.user = self.auth.effective_user(self.google.unlink(ctx.user, ctx.req.json().get("password")))
         return {"ok": True, "user": self._me(ctx)}
 
     def h_verify(self, ctx):
@@ -270,12 +382,12 @@ class App:
 
     def h_resend(self, ctx):
         self.auth.resend_verification(ctx.req.json().get("email"), ctx.req.client_addr)
-        return {"ok": True, "message": "If that account is waiting for verification, a new link has been issued.",
+        return {"ok": True, "message": "If that account is waiting for verification, look for a new email.",
                 "verification": self._delivery_note()}
 
     def h_forgot(self, ctx):
         self.auth.forgot_password(ctx.req.json().get("email"), ctx.req.client_addr)
-        return {"ok": True, "message": "If an active account uses that email, a reset link has been issued.",
+        return {"ok": True, "message": "If an active account uses that email, look for a reset link in your inbox or spam folder.",
                 "delivery": self._delivery_note()}
 
     def h_reset_check(self, ctx):
@@ -289,7 +401,8 @@ class App:
         return resp
 
     def h_invite_peek(self, ctx):
-        info = self.gov.peek(ctx.req.query.get("token", ""))
+        token = ctx.req.query.get("token", "") if ctx.req.method == "GET" else ctx.req.json().get("token", "")
+        info = self.gov.peek(token)
         if not ctx.user or ctx.user["email"] != info["email"]:
             info["email"] = sec.mask_email(info["email"])
         return info
@@ -358,6 +471,22 @@ class App:
             raise bad_request("Unknown filter value.")
         return items
 
+    @staticmethod
+    def _refinements(value: str) -> list:
+        """Decode the ``refine`` parameter: a JSON list of narrowing expressions.
+
+        Only the envelope is checked here; ``engine.parse_refinements`` validates each expression.
+        """
+        if len(value) > MAX_REFINE_PARAM:
+            raise RefinementError("The refinements are too long.")
+        try:
+            refine = json.loads(value)
+        except (ValueError, RecursionError):
+            raise RefinementError("Supply a valid list of refinements.") from None
+        if not isinstance(refine, list):
+            raise RefinementError("Supply refinements as a list of search expressions.")
+        return refine
+
     def h_search(self, ctx):
         q = ctx.req.query
         prefs = {**DEFAULT_PREFS, **(ctx.user.get("prefs") or {})}
@@ -368,8 +497,11 @@ class App:
         per_page = ctx.req.int_query("per_page", prefs["per_page"], 5, 50)
         page = ctx.req.int_query("page", 1, 1, 10000)
         try:
+            refine = self._refinements(q.get("refine", "[]"))
             result = self.search.search(ctx.uid, q.get("q", ""), mode=mode, sources=sources, categories=categories,
-                                        sort=sort, page=page, per_page=per_page)
+                                        sort=sort, page=page, per_page=per_page, refine=refine)
+        except RefinementError as exc:
+            raise bad_request(str(exc), "invalid_refinement") from None
         except QueryError as exc:
             raise bad_request(str(exc), "invalid_query")
         saved = self.ws.saved_doc_ids(ctx.uid)
@@ -377,17 +509,84 @@ class App:
             item["saved"] = item["source"] == "corpus" and item["doc_id"] in saved
         result["sources"] = sources
         result["categories"] = categories
-        if q.get("record") == "1":
+        record = q.get("record") == "1" and not result["refinements"]
+        if record:
             # Search telemetry: only a submission (record=1) that carries its event ID can be logged;
             # eligibility, consent and privacy rules live in AnalyticsService.record_search.
             self.analytics.record_search(ctx.user, result, sources=sources, categories=categories, event_id=q.get("event"))
         result.pop("elapsed_ms", None)
         result.pop("token_count", None)
-        if q.get("record") == "1":
+        if record:
             self.ws.record_search(ctx.user, {"query": result["query"], "mode": result["mode"], "sort": result["sort"], "sources": sources,
                                              "categories": categories, "category_tab": (q.get("tab") or "all")[:20],
                                              "result_count": result["total"]})
         return result
+
+    # --------------------------------------------------------- intelligence
+    def _ai_session_active(self, session_hash, uid):
+        session = self.db.sessions.read().get(session_hash)
+        user = self.auth.get(uid)
+        return bool(session and session["user_id"] == uid and session["expires_at"] >= now()
+                    and user and user["status"] == "active" and user["email_verified"])
+
+    def h_quality(self, ctx):
+        return self.quality.status()
+
+    def h_quality_run(self, ctx):
+        return json_response(self.quality.start(ctx.params["kind"], ctx.req.json(), ctx.user), 202)
+
+    def h_quality_results(self, ctx):
+        return self.quality.report(ctx.params["kind"])
+
+    def h_quality_download(self, ctx):
+        name = ctx.params["name"]
+        allowed = {"evaluation.json": ("evaluation", None), "benchmark.json": ("benchmark", None),
+                   "per-query.csv": ("evaluation", evaluation_csv), "benchmark-samples.csv": ("benchmark", benchmark_csv)}
+        if name not in allowed:
+            raise HttpError(404, "not_found", "Download not found.")
+        kind, csv_writer = allowed[name]
+        report = self.quality.report(kind)
+        if csv_writer:
+            response = Response(body=csv_writer(report).encode("utf-8-sig"), content_type="text/csv; charset=utf-8")
+        else:
+            response = json_response(report)
+        response.headers["Content-Disposition"] = f'attachment; filename="virelix-{name}"'
+        return response
+
+    def h_ai_capabilities(self, ctx):
+        return self.intelligence.capabilities(refresh=True)
+
+    def h_ai_answer(self, ctx):
+        return self.intelligence.answer(ctx.uid, ctx.req.json())
+
+    def h_ai_overview(self, ctx):
+        return self.intelligence.answer(ctx.uid, ctx.req.json(), overview=True)
+
+    def h_ai_external(self, ctx):
+        return self.intelligence.external(ctx.uid, ctx.params["kind"], ctx.req.json())
+
+    def h_ai_transcription(self, ctx):
+        return self.intelligence.transcribe(ctx.uid, ctx.req.body, ctx.req.headers.get("content-type"),
+                                             ctx.req.headers.get("x-virelix-audio-consent"))
+
+    def h_ai_research_start(self, ctx):
+        job = self.intelligence.start_research(ctx.uid, ctx.req.json(), ctx.session["token_hash"])
+        return json_response(job, 202)
+
+    def h_ai_research_status(self, ctx):
+        return self.intelligence.research_job(ctx.uid, ctx.params["job"])
+
+    def h_ai_research_cancel(self, ctx):
+        return self.intelligence.research_job(ctx.uid, ctx.params["job"], cancel=True)
+
+    def h_owner_ai(self, ctx):
+        return self.intelligence.owner_status()
+
+    def h_owner_ai_update(self, ctx):
+        return self.intelligence.update_policy(ctx.user, ctx.req.json())
+
+    def h_owner_ai_test(self, ctx):
+        return self.intelligence.test_connection(ctx.uid)
 
     # ------------------------------------------------------------ analytics
     def h_analytics_notice(self, ctx):
@@ -397,8 +596,8 @@ class App:
         return self.analytics.policy()
 
     def h_analytics_benchmark(self, ctx):
-        body = ctx.req.json() if ctx.req.body else {}
-        return json_response(self.analytics.run_benchmark(ctx.user, body.get("repetitions", 3)), 201)
+        repetitions = ctx.req.json().get("repetitions", 3)
+        return json_response(self.analytics.run_benchmark(ctx.user, repetitions), 201)
 
     def h_analytics_runs(self, ctx):
         return {"runs": list(reversed(self.analytics.benchmark_runs()))}
@@ -419,8 +618,7 @@ class App:
     def h_analytics_export(self, ctx):
         name = ctx.params["name"].removesuffix(".csv")
         text, filename = self.reports.export(name, ctx.req.query)
-        return Response(body=text.encode("utf-8-sig"), content_type="text/csv; charset=utf-8",
-                        headers={"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "no-store"})
+        return _analytics_csv_download(text, filename)
 
     def h_analytics_collection(self, ctx):
         return self.analytics.set_collection(ctx.user, ctx.req.json().get("enabled"))
@@ -431,8 +629,7 @@ class App:
     def h_analytics_raw_export(self, ctx):
         text, filename = self.analytics.export_raw_csv(ctx.req.query.get("dataset", "usage"))
         self.audit.log(ctx.user, "analytics.raw_export", ctx.req.query.get("dataset", "usage"))
-        return Response(body=text.encode("utf-8-sig"), content_type="text/csv; charset=utf-8",
-                        headers={"Content-Disposition": f'attachment; filename="{filename}"', "Cache-Control": "no-store"})
+        return _analytics_csv_download(text, filename)
 
     def h_overview(self, ctx):
         q = ctx.req.query
@@ -652,7 +849,8 @@ class App:
             "corpus": self.corpus.overview()["counts"],
             "index": {"state": self.corpus.index_status()["state"]},
             "sessions_active": sum(1 for s in sessions if s["expires_at"] > now()),
-            "email": {"provider": "development-mailbox" if self.cfg.dev_mailbox else None, "delivers": False},
+            "email": {"provider": self.mailer.provider if self.mailer.status != "unavailable" else None,
+                      "delivers": self.mailer.status == "ready"},
             "governance": {"owner_configured": bool(self.auth.configured_owner),
                            "owner_conflict": bool(self.auth.owner_state()["conflict"])},
         }
@@ -662,11 +860,12 @@ class App:
         return {"items": self.gov.list_invitations(ctx.user), "ttl_hours": self.cfg.invite_hours}
 
     def h_invite(self, ctx):
-        inv = self.gov.invite(ctx.user, ctx.req.json().get("email"))
-        return json_response({"invitation": inv, "delivery": self._delivery_note()}, 201)
+        inv, status = self.gov.invite(ctx.user, ctx.req.json().get("email"))
+        return json_response({"invitation": inv, "delivery": self._delivery_note(status)}, 201)
 
     def h_invite_resend(self, ctx):
-        return {"invitation": self.gov.resend(ctx.user, ctx.params["iid"]), "delivery": self._delivery_note()}
+        inv, status = self.gov.resend(ctx.user, ctx.params["iid"])
+        return {"invitation": inv, "delivery": self._delivery_note(status)}
 
     def h_invite_revoke(self, ctx):
         return {"invitation": self.gov.revoke(ctx.user, ctx.params["iid"])}
@@ -679,6 +878,15 @@ class App:
 
     def h_platform(self, ctx):
         users = list(self.db.users.read().values())
+        quality = self.quality.status()
+        evaluation = quality["evaluation"]
+        if evaluation:
+            evaluation_detail = ("A previous evaluation is available for a different corpus or dataset."
+                                 if evaluation["stale"] else "A completed evaluation is available in Search Quality.")
+        else:
+            evaluation_detail = "Run an evaluation in Search Quality." if quality["can_run"] else quality["reason"]
+        ai = self.intelligence.capabilities()
+        ai_verified = ai["answers"] or ai["research"]
         return {
             "product": "Virelix", "version": __version__,
             "environment": self.cfg.env,
@@ -694,7 +902,7 @@ class App:
                 "csrf": "Double-submit token + Origin check on every state-changing request",
                 "secret_key": "Not used yet: session, CSRF, verification, reset and invitation tokens are random and stored only as SHA-256 hashes",
                 "login_throttle": "5 failures / 15 min per email + address",
-                "email_delivery": "development mailbox (not delivered)" if self.cfg.dev_mailbox else "not configured",
+                "email_delivery": self._delivery_note()["message"],
             },
             "capabilities": [
                 {"name": "Ranked search", "available": True,
@@ -707,10 +915,12 @@ class App:
                 {"name": "Search telemetry", "available": True,
                  "detail": ("Collecting opted-in shared-corpus searches." if self.analytics.collection_enabled()
                             else "Usage collection is off; controlled benchmark traces only.")},
-                {"name": "Search evaluation", "available": False, "detail": "No relevance judgments exist."},
-                {"name": "Email delivery", "available": False,
-                 "detail": "Development mailbox only (local server console)." if self.cfg.dev_mailbox else "No provider configured."},
-                {"name": "AI Answers and Research Mode", "available": False, "detail": "No generative model is connected."},
+                {"name": "Search evaluation", "available": quality["can_run"] or evaluation is not None, "detail": evaluation_detail},
+                {"name": "Email delivery", "available": self.mailer.status == "ready",
+                 "detail": self._delivery_note()["message"]},
+                {"name": "AI Answers and Research Mode", "available": ai_verified,
+                 "detail": ("AI responses have been verified. See AI settings for each feature."
+                            if ai_verified else "See AI settings for the current connection and feature status.")},
             ],
         }
 

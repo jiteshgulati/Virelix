@@ -26,11 +26,10 @@ CACHE_SIZE = 32
 
 def _analysis():
     try:
-        from analysis import charts, docfreq, report, records, terms   # noqa: F401
+        from analysis import charts, docfreq, report, records
     except ImportError:
         return None
-    import analysis
-    return analysis
+    return charts, docfreq, records, report
 
 
 def unavailable() -> HttpError:
@@ -52,10 +51,10 @@ class AnalyticsReports:
 
     # -- inputs ------------------------------------------------------------------
     def _modules(self):
-        if _analysis() is None:
+        modules = _analysis()
+        if modules is None:
             raise unavailable()
-        from analysis import charts, docfreq, records, report
-        return charts, docfreq, records, report
+        return modules
 
     def _window(self, query: dict) -> dict:
         _, _, _, report = self._modules()

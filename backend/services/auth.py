@@ -37,6 +37,7 @@ class AuthService:
         self.audit = auditor
         self.throttle = sec.LoginThrottle()
         self.mail_limiter = sec.RateLimiter(limit=5, window=15 * 60)
+        self.resend_cooldown = sec.RateLimiter(limit=1, window=60)
         self.password_throttle = sec.LoginThrottle(max_failures=5, window=15 * 60, lockout=15 * 60)
         configured = sec.normalize_email(cfg.owner_email or "")
         self.owner_config_error: str | None = None
@@ -93,6 +94,8 @@ class AuthService:
             return False
         if not user.get("email_verified") or user["status"] != "active" or user["role"] == "owner":
             return False
+        if user.get("registration_method") == "google":
+            return False
         if any(u["role"] == "owner" for u in users.values()):
             return False  # never a second Owner
         user["role"] = "owner"
@@ -122,7 +125,7 @@ class AuthService:
         return user
 
     # -- registration & verification ---------------------------------------
-    def register(self, data: dict, client: str) -> dict:
+    def register(self, data: dict, client: str) -> tuple[dict, str]:
         fields = {}
         try:
             name = sec.clean_text(data.get("name"), max_len=80, field="Full name")
@@ -161,14 +164,14 @@ class AuthService:
             "updated_at": now(),
             "last_login_at": None,
             "password_changed_at": now(),
+            "terms_accepted_at": now(),
             "prefs": dict(DEFAULT_PREFS),
         }
         with self.db.users.update() as users:
             if any(u["email"] == email for u in users.values()):
                 raise conflict("An account with this email already exists. Sign in instead.", "email_taken")
             users[user["id"]] = user
-        self._send_verification(user)
-        return user
+        return user, self._send_verification(user)
 
     def _issue_token(self, kind: str, user: dict, ttl_seconds: float) -> str:
         token = sec.new_token()
@@ -207,13 +210,15 @@ class AuthService:
             rec["used_at"] = now()
             return dict(rec)
 
-    def _send_verification(self, user: dict) -> None:
+    def _send_verification(self, user: dict) -> str:
         token = self._issue_token("verify", user, self.cfg.verify_token_hours * 3600)
-        link = f"{self.cfg.base_url}/verify-email?token={token}"
-        self.mailer.send(user["email"], "Verify your Virelix email",
+        separator = "?" if self.mailer.local else "#"
+        link = f"{self.cfg.base_url}/verify-email{separator}token={token}"
+        return self.mailer.send(user["email"], "Verify your Virelix account",
                          f"Hello {user['name']},\n\nConfirm your email address to activate Virelix:\n{link}\n\n"
-                         f"This link expires in {self.cfg.verify_token_hours} hours and can be used once.",
-                         link=link, kind="verify")
+                         f"This link expires in {self.cfg.verify_token_hours} hours and can be used once. "
+                         "If you did not create this account, you can ignore this email.",
+                         link=link, kind="verify")["status"]
 
     def verify_email(self, token: str) -> dict:
         rec = self._consume_token("verify", token)
@@ -234,14 +239,16 @@ class AuthService:
         return result
 
     def resend_verification(self, email: str, client: str) -> None:
-        email = sec.normalize_email(email or "")
-        if not sec.valid_email(email):
-            raise bad_request("Enter a valid email address.", "validation_error", fields={"email": "Enter a valid email address."})
-        if not self.mail_limiter.allow(f"verify|{email}") or not self.mail_limiter.allow(f"verify-ip|{client}"):
-            raise HttpError(429, "rate_limited", "Too many requests. Try again later.", retry_after=900)
-        user = self.find_by_email(email)
-        if user and not user.get("email_verified") and user["status"] == "active":
-            self._send_verification(user)
+        email = self._limit_mail("verify", email, client)
+        if not self.mailer.local and not self.resend_cooldown.allow(email):
+            raise HttpError(429, "rate_limited", "Please wait a minute before requesting another link.", retry_after=60)
+
+        def dispatch():
+            user = self.find_by_email(email)
+            if user and not user.get("email_verified") and user["status"] == "active":
+                self._send_verification(user)
+
+        self._submit_mail(dispatch)
 
     # -- login / sessions ---------------------------------------------------
     def login(self, data: dict, client: str, user_agent: str) -> tuple[str, dict, bool]:
@@ -260,8 +267,9 @@ class AuthService:
             raise HttpError(429, "too_many_attempts",
                             f"Too many failed attempts. Try again in {max(1, wait // 60)} minute(s).", retry_after=wait)
         user = self.find_by_email(email)
-        ok = sec.verify_password(password, user["password_hash"] if user else sec.DUMMY_HASH)
-        if not user or not ok:
+        password_hash = user.get("password_hash") if user else None
+        ok = sec.verify_password(password, password_hash or sec.DUMMY_HASH)
+        if not password_hash or not ok:
             self.throttle.fail(email, client)
             raise HttpError(401, "invalid_credentials", GENERIC_LOGIN_ERROR)
         self.throttle.succeed(email, client)
@@ -269,10 +277,20 @@ class AuthService:
             raise HttpError(403, "account_suspended", "This account is suspended. Contact a Virelix administrator.")
         if not user.get("email_verified"):
             raise HttpError(403, "email_unverified", "Verify your email before signing in.", email=user["email"])
-        token = self.create_session(user, remember, client, user_agent)
+        return self.finish_login(user, remember, client, user_agent)
+
+    def finish_login(self, user, remember, client, user_agent, *, google=False):
         with self.db.users.update() as users:
-            users[user["id"]]["last_login_at"] = now()
-            fresh = dict(users[user["id"]])
+            current = users[user["id"]]
+            if google and current.get("google_subject") != user.get("google_subject"):
+                raise HttpError(401, "google_invalid", "This Google account is no longer connected.")
+            if current["status"] != "active":
+                raise HttpError(403, "account_suspended", "This account is suspended. Contact a Virelix administrator.")
+            if not current.get("email_verified"):
+                raise HttpError(403, "email_unverified", "Verify your email before signing in.", email=current["email"])
+            current["last_login_at"] = now()
+            fresh = dict(current)
+        token = self.create_session(fresh, remember, client, user_agent)
         return token, self.effective_user(fresh), remember
 
     def create_session(self, user: dict, remember: bool, client: str, user_agent: str) -> str:
@@ -342,16 +360,28 @@ class AuthService:
 
     # -- password recovery --------------------------------------------------
     def forgot_password(self, email: str, client: str) -> None:
-        email = sec.normalize_email(email or "")
+        email = self._limit_mail("reset", email, client)
+        self._submit_mail(lambda: self._send_reset(email))
+
+    def _limit_mail(self, kind, email, client):
+        email = sec.normalize_email(email) if isinstance(email, str) else ""
         if not sec.valid_email(email):
             raise bad_request("Enter a valid email address.", "validation_error", fields={"email": "Enter a valid email address."})
-        if not self.mail_limiter.allow(f"reset|{email}") or not self.mail_limiter.allow(f"reset-ip|{client}"):
+        if not self.mail_limiter.allow(f"{kind}-ip|{client}") or not self.mail_limiter.allow(f"{kind}|{email}"):
             raise HttpError(429, "rate_limited", "Too many requests. Try again later.", retry_after=900)
+        return email
+
+    def _submit_mail(self, operation):
+        if not self.mailer.submit(operation):
+            raise HttpError(503, "mail_unavailable", "Email delivery is temporarily unavailable. Try again later.")
+
+    def _send_reset(self, email):
         user = self.find_by_email(email)
         if not user or user["status"] != "active":
             return  # identical response: don't reveal which emails exist
         token = self._issue_token("reset", user, self.cfg.reset_token_minutes * 60)
-        link = f"{self.cfg.base_url}/reset-password?token={token}"
+        separator = "?" if self.mailer.local else "#"
+        link = f"{self.cfg.base_url}/reset-password{separator}token={token}"
         self.mailer.send(user["email"], "Reset your Virelix password",
                          f"Hello {user['name']},\n\nUse this link to choose a new password:\n{link}\n\n"
                          f"It expires in {self.cfg.reset_token_minutes} minutes and can be used once. "
@@ -386,6 +416,7 @@ class AuthService:
                     t["used_at"] = now()
         self.notifier.push(result["id"], "security", "Password reset",
                            "Your password was reset and all sessions were signed out.")
+        self._send_security_notice(result, "Your Virelix password was reset")
         return result
 
     def change_password(self, user: dict, data: dict, keep_hash: str) -> None:
@@ -393,7 +424,7 @@ class AuthService:
         if wait:
             raise HttpError(429, "too_many_attempts",
                             f"Too many incorrect attempts. Try again in {max(1, wait // 60)} minute(s).", retry_after=wait)
-        if not sec.verify_password(data.get("current_password") or "", user["password_hash"]):
+        if not sec.verify_password(data.get("current_password") or "", user.get("password_hash") or ""):
             self.password_throttle.fail(user["id"], "password-change")
             raise bad_request("Your current password is incorrect.", "validation_error",
                               fields={"current_password": "Current password is incorrect."})
@@ -417,6 +448,15 @@ class AuthService:
         revoked = self.revoke_sessions(user["id"], keep=keep_hash)
         self.notifier.push(user["id"], "security", "Password changed",
                            f"Signed out {revoked} other session(s)." if revoked else "Your password was changed.")
+        self._send_security_notice(user, "Your Virelix password was changed")
+
+    def _send_security_notice(self, user, subject):
+        if self.mailer.local or not user.get("email_verified") or not user.get("prefs", {}).get("notify_security", True):
+            return
+        self.mailer.submit(lambda: self.mailer.send(
+            user["email"], subject,
+            "This message confirms a recent password update. If you did not make this change, reset your password and contact support.",
+            link=f"{self.cfg.base_url}/forgot-password", kind="security"))
 
     def update_profile(self, user: dict, data: dict) -> dict:
         try:

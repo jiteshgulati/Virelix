@@ -23,6 +23,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
+from backend.security import csv_safe
 from backend.services.common import iso, now
 from backend.storage import JsonStore
 from backend.telemetry import benchmark
@@ -31,15 +32,8 @@ from backend.telemetry.store import EventLog, EventLogError
 from backend.web import bad_request
 
 PRUNE_INTERVAL_S = 6 * 3600
-CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 RAW_EXPORT_COLUMNS = ("timestamp", "dataset", "event_id", "query", "normalized_terms", "token_count", "matching_mode",
                       "categories", "result_count", "response_time_ms", "source", "benchmark_run", "query_class")
-
-
-def csv_safe(value) -> str:
-    """Neutralise spreadsheet formula injection in user-controlled text."""
-    text = "" if value is None else str(value)
-    return "'" + text if text.startswith(CSV_FORMULA_PREFIXES) else text
 
 
 class AnalyticsService:

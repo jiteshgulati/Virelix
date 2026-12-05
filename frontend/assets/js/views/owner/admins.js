@@ -90,7 +90,7 @@ export default async function admins(root, ctx) {
       const r = await post("/api/owner/invitations", { email });
       form.reset();
       tab = "pending";
-      toast(html`Invitation created for <strong>${r.invitation.email}</strong>. ${r.delivery.provider === "development-mailbox" ? "No email is sent: the link is printed in the server console." : "Not delivered: no email provider is configured."}`, { timeout: 7000 });
+      toast(html`Invitation created for <strong>${r.invitation.email}</strong>. ${r.delivery.message}`, { timeout: 7000 });
       load();
     } catch (err) { if (!showFieldErrors(form, err)) formError(form, err.message); }
     finally { setBusy(btn, false); }
@@ -100,7 +100,12 @@ export default async function admins(root, ctx) {
     on(tabs, "click", "[data-tab]", (e, b) => { tab = b.dataset.tab; renderInvites(); }),
     on(invBox, "click", "[data-resend]", async (e, b) => {
       setBusy(b, true);
-      try { const r = await post(`/api/owner/invitations/${b.dataset.resend}/resend`); toast(`New link issued to ${r.invitation.email}. The previous link no longer works.`); tab = "pending"; load(); }
+      try {
+        const r = await post(`/api/owner/invitations/${b.dataset.resend}/resend`);
+        toast(`${r.delivery.message} The previous link no longer works.`);
+        tab = "pending";
+        load();
+      }
       catch (err) { setBusy(b, false); toastError(err); }
     }),
     on(invBox, "click", "[data-revoke]", async (e, b) => {

@@ -57,7 +57,8 @@ test.describe("Authentication", () => {
     await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByText("Good to see you, Ada.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Find what matters. Go deeper." })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Ada account menu" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Global documents" })).toHaveCount(0);
 
     await signOut(page);
@@ -101,6 +102,9 @@ test.describe("Authentication", () => {
     await page.getByRole("button", { name: "Update password" }).click();
     await expect(page.getByText("Password updated. Sign in with your new password.")).toBeVisible();
     await uiLogin(page, email, "Fresh-password-77");
+    await page.getByRole("button", { name: /Notifications/ }).click();
+    await expect(page.locator("[data-notifs]").getByText("Password reset", { exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
     // The reset link is single-use.
     await signOut(page);
     await page.goto(link);

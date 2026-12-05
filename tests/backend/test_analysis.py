@@ -2,20 +2,25 @@
 
 from __future__ import annotations
 
+import gc
 import importlib.util
 import json
 import math
-import sys
 import tempfile
 import unittest
+import weakref
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
+
+from tests.fixtures import sample_corpus
 
 HAS_ANALYSIS = all(importlib.util.find_spec(m) for m in ("pandas", "matplotlib"))
 SKIP = "pandas and matplotlib aren't installed (python -m pip install -r requirements.txt)"
 
 if HAS_ANALYSIS:
     import pandas as pd
+    from matplotlib._pylab_helpers import Gcf
 
     from analysis import charts, docfreq, performance, report, terms, zipf
     from analysis.records import filter_range, load_events
@@ -189,7 +194,8 @@ class DocumentFrequencyTests(unittest.TestCase):
         self.assertEqual((df(before, "zebra"), df(after, "zebra")), (1, 2))
 
     def test_sample_corpus_figures(self):
-        index = ix.build_index(loader.load_corpus(Path(__file__).resolve().parents[2] / "corpus").documents)
+        with sample_corpus() as folder:
+            index = ix.build_index(loader.load_corpus(folder).documents)
         ranked = docfreq.document_frequency(index)
         self.assertEqual(len(ranked), 2073)
         self.assertEqual(int(ranked["df"].max()), 31)
@@ -249,12 +255,26 @@ class ReportAndChartTests(unittest.TestCase):
         loaded = load_events(lines(ev("python search", ms=1.5), ev("python", ms=0.5, n=0), ev("database", ms=2.5)))
         rep = report.build(loaded, self.index, dataset="usage", window=report.resolve_range("all"))
         ranked = docfreq.document_frequency(self.index)
-        pngs = [charts.top_terms_chart(terms.top_terms(loaded.frame)),
-                charts.rank_frequency_chart(ranked, rep["document_frequency"]["fit_df"]),
-                charts.latency_chart(loaded.frame, rep["summary"], rep["latency_histogram"])]
+        managers = Gcf.get_all_fig_managers()
+        create_figure = charts._figure
+        figures = []
+
+        def track_figure(size):
+            figure = create_figure(size)
+            figures.append(weakref.ref(figure))
+            return figure
+
+        with patch.object(charts, "_figure", track_figure), patch.object(Gcf, "set_active", wraps=Gcf.set_active) as register:
+            pngs = [charts.top_terms_chart(terms.top_terms(loaded.frame)),
+                    charts.rank_frequency_chart(ranked, rep["document_frequency"]["fit_df"]),
+                    charts.latency_chart(loaded.frame, rep["summary"], rep["latency_histogram"])]
+        register.assert_not_called()
         for png in pngs:
             self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
-        self.assertNotIn("matplotlib.pyplot", sys.modules)    # no global figure registry is ever created
+        self.assertEqual(Gcf.get_all_fig_managers(), managers)
+        self.assertEqual(len(figures), len(pngs))
+        gc.collect()
+        self.assertTrue(all(reference() is None for reference in figures))
         empty = load_events([]).frame
         self.assertIsNone(charts.top_terms_chart(terms.top_terms(empty)))
         self.assertIsNone(charts.latency_chart(empty, performance.summary(empty), None))

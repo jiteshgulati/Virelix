@@ -35,10 +35,17 @@ test.describe("Search telemetry", () => {
 
     const box = page.getByRole("searchbox", { name: "Search Virelix" });
     await page.goto("/");
-    await box.fill("the");
+    await box.fill('"the"');
     await box.press("Enter");
     await expect(page.locator(".vx-result").first()).toBeVisible();
     await expect.poll(() => rawEvents(owner)).toHaveLength(1);
+
+    await page.getByRole("textbox", { name: "Narrow these results" }).fill("unmatchedrefinement");
+    await page.getByRole("button", { name: "Refine" }).click();
+    await expect(page.getByRole("heading", { name: "No documents match" })).toBeVisible();
+    await page.getByRole("button", { name: "Remove refinement unmatchedrefinement" }).click();
+    await expect(page.locator(".vx-result").first()).toBeVisible();
+    expect(await rawEvents(owner)).toHaveLength(1);
 
     await page.getByRole("button", { name: "Page 2" }).click();                 // paging
     await expect(page).toHaveURL(/page=2/);
@@ -63,7 +70,7 @@ test.describe("Search telemetry", () => {
     expect(await rawEvents(owner)).toHaveLength(afterNav);
 
     const bar = page.getByRole("searchbox", { name: "Search documents" });     // the same query, submitted again
-    await bar.fill("the");
+    await bar.fill('"the"');
     await bar.press("Enter");
     await expect.poll(async () => (await rawEvents(owner)).length).toBe(afterNav + 1);
 

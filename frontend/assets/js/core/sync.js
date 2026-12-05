@@ -1,7 +1,7 @@
 // Keeps the client's view of the signed-in account in step with the server, which is the only
 // authority on identity, status and role. Called on 403 responses, periodically on navigation,
 // and when a page is restored from the browser's back/forward cache.
-import { get } from "./api.js";
+import { getSession } from "./api.js";
 import { session } from "./store.js";
 import { navigate, render, resetShell } from "./router.js";
 
@@ -11,7 +11,7 @@ export function syncSession({ quiet = false } = {}) {
   if (inflight) return inflight;
   inflight = (async () => {
     try {
-      const s = await get("/api/auth/session", { quiet401: true });
+      const s = await getSession();
       const before = session.user;
       if (!s.authenticated) {
         if (before) {

@@ -1,0 +1,2 @@
+# Optional server-side Google ID token verification. SMTP uses the standard library.
+google-auth[cryptography]>=2.48,<3

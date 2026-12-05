@@ -1,0 +1,10 @@
+[
+  {"query": "", "mode": "any", "accepted": false},
+  {"query": "   ", "mode": "any", "accepted": false},
+  {"query": "🔎🙂", "mode": "any", "accepted": false},
+  {"query": "inverted-index?", "mode": "all", "accepted": true, "tokens": ["inverted", "index"]},
+  {"query": "INDEX index", "mode": "any", "accepted": true, "terms": ["index"]},
+  {"query": "ＴｅＲｍ Frequency", "mode": "phrase", "accepted": true, "tokens": ["term", "frequency"]},
+  {"query": "index", "repeat": 100, "mode": "any", "accepted": false},
+  {"query": "index", "mode": "unsupported", "accepted": false}
+]

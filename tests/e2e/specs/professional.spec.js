@@ -4,7 +4,7 @@ const { test, expect } = require("@playwright/test");
 const { DEV_KEY, unique, apiAccount, uiLogin, signInAs, signInOwner, linkFor, csrfHeaders } = require("./helpers");
 
 const ACADEMIC = /\bweek\s?\d|after week|PST_AD|G393|\bOJT\b|academic (project|milestone|scope)|four-week|coursework/i;
-const MEMBER_ROUTES = ["/", "/search", "/search?q=inverted%20index", "/search?q=index&tab=overview", "/search?q=index&tab=academic",
+const MEMBER_ROUTES = ["/", "/search", "/search?q=inverted%20index", "/search?q=index&tab=overview", "/search?q=index&tab=code",
   "/search?q=index&tab=images", "/documents/doc-9150e1b0da", "/history", "/saved", "/collections", "/files", "/answers", "/research",
   "/settings/account", "/settings/appearance", "/settings/privacy", "/settings/search", "/settings/notifications", "/settings/display", "/help"];
 const ADMIN_ROUTES = ["/admin", "/admin/documents", "/admin/index", "/admin/users", "/admin/analytics", "/admin/quality", "/admin/system"];

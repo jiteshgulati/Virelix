@@ -1,7 +1,7 @@
 // Shared workspace actions: save toggles, collection picker, copy link.
 import { html, mount, $ } from "../core/dom.js";
 import { icon } from "../core/icons.js";
-import { get, post, del } from "../core/api.js";
+import { get, post, del, upload } from "../core/api.js";
 import { openModal, toast, toastError, setBusy } from "./feedback.js";
 
 export async function toggleSave(btn, docId, query = "") {
@@ -111,10 +111,6 @@ export async function copyLink(path) {
   }
 }
 
-/** Read a File as ArrayBuffer and upload it as a private attachment. */
-export async function uploadAttachment(file) {
-  const { upload } = await import("../core/api.js");
+export function uploadAttachment(file) {
   return upload("/api/attachments", file);
 }
-
-export const LIMIT_NOTE = "Plain-text .txt files only. PDF, Word and images aren't supported yet.";

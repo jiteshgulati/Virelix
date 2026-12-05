@@ -3,12 +3,12 @@ const path = require("path");
 const { test, expect } = require("@playwright/test");
 const { DEV_KEY, OWNER, unique, apiAccount, uiLogin, linkFor, csrfHeaders } = require("./helpers");
 
-const OUT = path.resolve(__dirname, "../../../docs/screenshots");
-async function shot(page, name) {
+const OUT = path.resolve(process.env.VIRELIX_SCREENSHOTS || path.resolve(__dirname, "../../../docs/screenshots"));
+async function shot(page, name, options = {}) {
   await page.waitForLoadState("networkidle");
   await page.locator("h1").first().waitFor({ state: "attached" });   // the view has rendered
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: path.join(OUT, `${name}.png`) });
+  await page.screenshot({ path: path.join(OUT, `${name}.png`), ...options });
 }
 
 async function setPrefs(page, prefs) {
@@ -41,14 +41,16 @@ test("documentation screenshots", async ({ page, browser }) => {
   await page.locator(".vx-result").first().getByRole("button", { name: "Save result" }).click();
   await page.waitForTimeout(4500);
   await shot(page, "04-search-results");
+  await page.locator(".vx-rank").screenshot({ path: path.join(OUT, "04b-retrieval-panel.png") });
   await page.getByRole("button", { name: /^Filter/ }).click();
   await page.waitForTimeout(250);
   await shot(page, "05-filter-panel");
   await page.keyboard.press("Escape");
   await page.getByRole("tab", { name: /AI Overview/ }).click();
-  await expect(page.getByRole("heading", { name: "Extractive preview" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Document excerpts" })).toBeVisible();
   await shot(page, "06-extractive-overview");
-  await page.getByRole("tab", { name: /^Academic/ }).click();
+  await page.getByRole("tab", { name: "Web", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Web search" })).toBeVisible();
   await shot(page, "07-unavailable-category");
 
   await page.goto("/search?q=inverted%20index");
@@ -113,7 +115,16 @@ test("documentation screenshots", async ({ page, browser }) => {
   await setPrefs(page, { theme: "dark" });
   await page.goto("/search?q=inverted%20index");
   await shot(page, "23-dark-search");
-  await setPrefs(page, { theme: "oled", accent: "ochre" });
+  await page.goto("/");
+  await shot(page, "23b-dark-home");
+  await setPrefs(page, { motion: "full" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const silk = await page.locator("[data-silk-host]").boundingBox();
+  await page.mouse.move(silk.x + silk.width * .76, silk.y + silk.height * .21, { steps: 12 });
+  await page.waitForTimeout(700);
+  await shot(page, "23c-active-living-silk");
+  await setPrefs(page, { theme: "oled", accent: "ochre", motion: "reduce" });
   await page.goto("/documents/doc-9150e1b0da");
   await shot(page, "24-oled-document");
   await setPrefs(page, { theme: "light", accent: "viridian" });
@@ -163,6 +174,6 @@ test("documentation screenshots", async ({ page, browser }) => {
 
   // Development mailbox (shows the honest delivery notice)
   await page.goto(`/dev/mailbox#key=${DEV_KEY}`);
-  await shot(page, "29-dev-mailbox");
+  await shot(page, "29-dev-mailbox", { mask: [page.locator(".vx-mailbox [data-body]")] });
   await setPrefs(page, { motion: "system" });
 });

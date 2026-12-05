@@ -24,7 +24,7 @@ export function errorBlock(err, retry = true) {
 export function unavailable({ iconName = "info", title, body, points = [], stamp = "Not available", actions = "" }) {
   return html`<section class="vx-unavailable" aria-label="${title}">
     <div class="glyph">${icon(iconName, "lg")}</div>
-    <div><div class="mb-2"><span class="vx-stamp">${stamp}</span></div><h3>${title}</h3><p>${body}</p>
+    <div>${stamp ? html`<div class="mb-2"><span class="vx-stamp">${stamp}</span></div>` : ""}<h3>${title}</h3><p>${body}</p>
       ${points.length ? html`<ul>${points.map((p) => html`<li>${p}</li>`)}</ul>` : ""}
       ${actions ? html`<div class="vx-row mt-4">${actions}</div>` : ""}</div></section>`;
 }

@@ -55,8 +55,27 @@ test.describe("Ranked search results", () => {
     phraseMarks.forEach((m) => expect(m.toLowerCase().replace(/\s+/g, " ")).toBe("search engine"));
   });
 
+  test("natural questions retain their wording and score the same terms as a keyword search", async ({ page }) => {
+    await page.goto("/search?q=inverted+index");
+    const keywordScores = await scores(page);
+    const keywordDocs = await page.locator(".vx-result h3").allInnerTexts();
+    const question = "What is an inverted index?";
+    const bar = page.getByRole("searchbox", { name: "Search documents" });
+    await bar.fill(question);
+    await bar.press("Enter");
+    await expect(page).toHaveURL(/q=What\+is\+an\+inverted\+index%3F/);
+    expect(await scores(page)).toEqual(keywordScores);
+    expect(await page.locator(".vx-result h3").allInnerTexts()).toEqual(keywordDocs);
+    await expect(bar).toHaveValue(question);
+    await expect(page.locator(".vx-results-meta .vx-term")).toHaveText(["inverted", "index"]);
+    await page.getByRole("button", { name: "How results are ranked" }).click();
+    await expect(page.locator(".vx-popover")).toContainText("Common wording was skipped");
+    await page.goto("/history");
+    await expect(page.getByText(question, { exact: true })).toBeVisible();
+  });
+
   test("full ranked set is paginated and re-sorted, not just the visible page", async ({ page }) => {
-    await page.goto("/search?q=the");
+    await page.goto("/search?q=%22the%22");
     const page1 = await scores(page);
     await page.getByRole("button", { name: "Page 2" }).click();
     await expect(page).toHaveURL(/page=2/);
@@ -66,7 +85,7 @@ test.describe("Ranked search results", () => {
     expect(page2.length).toBeGreaterThan(0);
     expect(Math.max(...page2)).toBeLessThanOrEqual(Math.min(...page1));
 
-    await page.goto("/search?q=the&sort=title_asc");
+    await page.goto("/search?q=%22the%22&sort=title_asc");
     await scores(page);
     const titles1 = await page.locator(".vx-result h3").allInnerTexts();
     await page.getByRole("button", { name: "Page 2" }).click();
@@ -78,7 +97,7 @@ test.describe("Ranked search results", () => {
     const all = [...titles1, ...titles2].map((t) => t.toLowerCase());
     expect([...all].sort()).toEqual(all);
 
-    await page.goto("/search?q=the&sort=coverage");                       // links saved before ranking
+    await page.goto("/search?q=%22the%22&sort=coverage");               // links saved before ranking
     await expect(page.getByRole("button", { name: /Relevance/ })).toBeVisible();
   });
 

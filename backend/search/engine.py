@@ -2,12 +2,12 @@
 
 Pipeline for one index
 ----------------------
-1. ``parse_query`` normalises and tokenises the query with the same pipeline used
-   to index documents (``preprocess.tokenize``). Distinct terms keep first-seen
-   order; the full token sequence is kept for phrase matching.
+1. ``parse_query`` uses the index's tokenizer, then removes query framing and
+   selected stop words from ordinary searches. Exact and quoted phrases keep
+   their full token sequences. Effective terms keep first-seen order.
 2. ``retrieve`` reads the posting lists of the query terms only, so no document
    text is scanned:
-     * ``any``    union of the posting lists;
+     * ``any``    union of the posting lists unless a quoted phrase is required;
      * ``all``    intersection, starting from the rarest term (lowest df);
      * ``phrase`` intersection, then a positional check that the tokens occur
                   consecutively and in order.
@@ -29,28 +29,42 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from backend.search.preprocess import tokenize, unique_terms
+from backend.search.preprocess import query_tokens, unique_terms
 
 MODES = ("any", "all", "phrase")
 SORTS = ("relevance", "title_asc", "title_desc", "date_desc", "date_asc")
 SORT_ALIASES = {"coverage": "relevance"}   # name used by earlier clients
 MAX_QUERY_CHARS = 300
 MAX_TERMS = 24
+MAX_REFINEMENTS = 5
+MAX_REFINEMENT_CHARS = 200
 
 RANKING_METHOD = ("Ranked by term frequency: each document's score is the total number of times "
-                  "the query's distinct words occur in it. Ties are ordered by title.")
+                  "its distinct search terms occur in it. Ties are ordered by title.")
 
 
 class QueryError(ValueError):
     """The query can't be searched; the message is safe to show to users."""
 
 
+class RefinementError(QueryError):
+    """A separate narrowing constraint could not be parsed."""
+
+
 @dataclass(frozen=True)
 class ParsedQuery:
     raw: str
     mode: str
-    tokens: tuple      # normalised tokens in order, duplicates kept (phrase matching)
-    terms: tuple       # distinct normalised terms, first-seen order (scoring)
+    tokens: tuple[str, ...]  # original normalised sequence, including duplicates
+    terms: tuple[str, ...]   # distinct effective terms, in scoring order
+    phrases: tuple[tuple[str, ...], ...] = ()
+    ignored_terms: tuple[str, ...] = ()
+
+    @property
+    def required_terms(self) -> tuple[str, ...]:
+        if self.mode != "any":
+            return self.terms
+        return tuple(unique_terms(term for phrase in self.phrases for term in phrase))
 
 
 @dataclass
@@ -89,16 +103,39 @@ def parse_query(raw, mode: str = "any") -> ParsedQuery:
     if len(raw) > MAX_QUERY_CHARS:
         raise QueryError(f"Queries are limited to {MAX_QUERY_CHARS} characters.")
     mode = normalise_mode(mode)
-    tokens = tuple(tokenize(raw))
+    tokens, effective, phrases = query_tokens(raw, literal=mode == "phrase")
     if not tokens:
         raise QueryError("That query has no searchable words or numbers.")
-    terms = tuple(unique_terms(tokens))
-    if len(terms) > MAX_TERMS:
+    original_terms = unique_terms(tokens)
+    if len(original_terms) > MAX_TERMS:
         raise QueryError(f"Use {MAX_TERMS} distinct terms or fewer.")
-    return ParsedQuery(raw=raw.strip(), mode=mode, tokens=tokens, terms=terms)
+    terms = tuple(unique_terms(effective))
+    if not terms:
+        raise QueryError("Enter a more specific search, or put literal words in quotes.")
+    ignored = tuple(term for term in original_terms if term not in terms)
+    return ParsedQuery(raw.strip(), mode, tokens, terms, phrases, ignored)
 
 
-def _contains_phrase(index, doc_id: str, tokens: tuple) -> bool:
+def parse_refinements(values) -> tuple[ParsedQuery, ...]:
+    if not isinstance(values, (list, tuple)) or len(values) > MAX_REFINEMENTS:
+        raise RefinementError(f"Use up to {MAX_REFINEMENTS} refinements.")
+    parsed = {}
+    for value in values:
+        if not isinstance(value, str) or len(value) > MAX_REFINEMENT_CHARS:
+            raise RefinementError(f"A refinement must have at most {MAX_REFINEMENT_CHARS} characters.")
+        try:
+            value.encode("utf-8")
+            query = parse_query(value, "all")
+        except UnicodeEncodeError:
+            raise RefinementError("Enter a refinement with valid text.") from None
+        except QueryError as exc:
+            raise RefinementError(str(exc)) from exc
+        key = (frozenset(query.terms), frozenset(query.phrases))
+        parsed.setdefault(key, query)
+    return tuple(parsed.values())
+
+
+def contains_phrase(index, doc_id: str, tokens: tuple[str, ...]) -> bool:
     """True if ``tokens`` occur consecutively in ``doc_id`` (positions from the index)."""
     if len(tokens) == 1:
         return True
@@ -107,24 +144,39 @@ def _contains_phrase(index, doc_id: str, tokens: tuple) -> bool:
     return any(all(p + i in position_sets[i] for i in range(1, len(tokens))) for p in first)
 
 
-def retrieve(index, query: ParsedQuery, source: str, categories: set | None = None) -> list[Hit]:
-    """Candidate documents and their term-frequency scores, from posting lists only."""
-    lists = {t: index.postings.get(t, {}) for t in query.terms}
-    if query.mode == "any":
+def candidate_ids(lists: dict, required: tuple[str, ...]) -> set[str]:
+    """Collect candidates before positional and category checks."""
+    if not required:
         candidates = set()
         for per in lists.values():
             candidates.update(per)
-    else:
-        if any(not per for per in lists.values()):
-            return []                         # a required term is absent from this index
-        ordered = sorted(lists.values(), key=len)
-        candidates = set(ordered[0])
-        for per in ordered[1:]:
+        return candidates
+    ordered = sorted((lists[term] for term in required), key=len)
+    candidates = set(ordered[0])
+    for per in ordered[1:]:
+        if not candidates:
+            break
+        candidates.intersection_update(per)
+    return candidates
+
+
+def retrieve(index, query: ParsedQuery, source: str, categories: set | None = None,
+             *, refinements: tuple[ParsedQuery, ...] = ()) -> list[Hit]:
+    """Candidate documents and their term-frequency scores, from posting lists only."""
+    lists = {t: index.postings.get(t, {}) for t in query.terms}
+    candidates = candidate_ids(lists, query.required_terms)
+    phrases = query.phrases
+    if refinements:
+        required = tuple(unique_terms(t for constraint in refinements for t in constraint.terms))
+        added = {t: index.postings.get(t, {}) for t in required if t not in lists}
+        for per in sorted((lists[t] if t in lists else added[t] for t in required), key=len):
             candidates.intersection_update(per)
             if not candidates:
                 return []
-        if query.mode == "phrase":
-            candidates = {d for d in candidates if _contains_phrase(index, d, query.tokens)}
+        phrases += tuple(phrase for constraint in refinements for phrase in constraint.phrases)
+    if phrases:
+        candidates = {d for d in candidates
+                      if all(contains_phrase(index, d, phrase) for phrase in phrases)}
 
     hits = []
     for doc_id in candidates:
@@ -153,7 +205,8 @@ def rank(hits: list[Hit], sort: str = "relevance") -> list[Hit]:
     return out
 
 
-def search(indexes: list, query: ParsedQuery, *, sort: str = "relevance", categories=None) -> dict:
+def search(indexes: list, query: ParsedQuery, *, sort: str = "relevance", categories=None,
+           refinements: tuple[ParsedQuery, ...] = ()) -> dict:
     """Search several indexes (``[(source, index), …]``) and rank the merged hits.
 
     Scores from different indexes are comparable because each is a plain count
@@ -168,7 +221,7 @@ def search(indexes: list, query: ParsedQuery, *, sort: str = "relevance", catego
             continue
         searched += len(index.documents)
         seen_terms.update(t for t in query.terms if index.postings.get(t))
-        hits.extend(retrieve(index, query, source, wanted))
+        hits.extend(retrieve(index, query, source, wanted, refinements=refinements))
     return {
         "hits": rank(hits, sort),
         "searched": searched,

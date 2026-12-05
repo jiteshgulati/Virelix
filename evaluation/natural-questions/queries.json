@@ -1,0 +1,201 @@
+{
+  "version": "natural-questions-1.0",
+  "queries": [
+    {
+      "id": "k01",
+      "text": "inverted index",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Explain the dictionary and postings structure of an inverted index."
+    },
+    {
+      "id": "n01",
+      "text": "What is an inverted index?",
+      "mode": "any",
+      "type": "question",
+      "intent": "Explain the dictionary and postings structure of an inverted index."
+    },
+    {
+      "id": "k03",
+      "text": "term frequency",
+      "mode": "all",
+      "type": "keyword",
+      "intent": "Explain raw within-document frequency as a ranking weight."
+    },
+    {
+      "id": "n03",
+      "text": "What is term frequency?",
+      "mode": "all",
+      "type": "question",
+      "intent": "Explain raw within-document frequency as a ranking weight."
+    },
+    {
+      "id": "k05",
+      "text": "unicode normalization",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Explain folding equivalent Unicode text before retrieval."
+    },
+    {
+      "id": "n05",
+      "text": "Explain the concept of Unicode normalization.",
+      "mode": "any",
+      "type": "question",
+      "intent": "Explain folding equivalent Unicode text before retrieval."
+    },
+    {
+      "id": "k06",
+      "text": "stop words",
+      "mode": "all",
+      "type": "keyword",
+      "intent": "Explain common-word removal and why keeping words can preserve meaning."
+    },
+    {
+      "id": "n06",
+      "text": "What are stop words?",
+      "mode": "all",
+      "type": "question",
+      "intent": "Explain common-word removal and why keeping words can preserve meaning."
+    },
+    {
+      "id": "k09",
+      "text": "prefix search",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Find the data structure used for autocomplete by a shared prefix."
+    },
+    {
+      "id": "n09",
+      "text": "Tell me about prefix search.",
+      "mode": "any",
+      "type": "question",
+      "intent": "Find the data structure used for autocomplete by a shared prefix."
+    },
+    {
+      "id": "k11",
+      "text": "binary search",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Explain interval-halving lookup in a sorted array."
+    },
+    {
+      "id": "n11",
+      "text": "How does binary search work?",
+      "mode": "any",
+      "type": "question",
+      "intent": "Explain interval-halving lookup in a sorted array."
+    },
+    {
+      "id": "k13",
+      "text": "ACID",
+      "mode": "all",
+      "type": "keyword",
+      "intent": "Describe the four ACID transaction properties."
+    },
+    {
+      "id": "n13",
+      "text": "What do you mean by ACID?",
+      "mode": "all",
+      "type": "question",
+      "intent": "Describe the four ACID transaction properties."
+    },
+    {
+      "id": "k17",
+      "text": "HTTP",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Explain HTTP request and response semantics."
+    },
+    {
+      "id": "n17",
+      "text": "Give me information about HTTP.",
+      "mode": "any",
+      "type": "question",
+      "intent": "Explain HTTP request and response semantics."
+    },
+    {
+      "id": "k18",
+      "text": "REST API",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Explain resource-oriented API design, methods and status codes."
+    },
+    {
+      "id": "n18",
+      "text": "What is a REST API?",
+      "mode": "any",
+      "type": "question",
+      "intent": "Explain resource-oriented API design, methods and status codes."
+    },
+    {
+      "id": "k21",
+      "text": "CSRF",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Explain cross-site request forgery and anti-CSRF tokens."
+    },
+    {
+      "id": "n21",
+      "text": "Define CSRF.",
+      "mode": "any",
+      "type": "question",
+      "intent": "Explain cross-site request forgery and anti-CSRF tokens."
+    },
+    {
+      "id": "k23",
+      "text": "supervised learning",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Explain learning from labeled examples."
+    },
+    {
+      "id": "n23",
+      "text": "Explain supervised learning.",
+      "mode": "any",
+      "type": "question",
+      "intent": "Explain learning from labeled examples."
+    },
+    {
+      "id": "k27",
+      "text": "git",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Learn about commits, branches and collaboration using Git."
+    },
+    {
+      "id": "n27",
+      "text": "Please tell me about Git.",
+      "mode": "any",
+      "type": "question",
+      "intent": "Learn about commits, branches and collaboration using Git."
+    },
+    {
+      "id": "k30",
+      "text": "cache invalidation",
+      "mode": "all",
+      "type": "keyword",
+      "intent": "Understand invalidation and stale reads in caches."
+    },
+    {
+      "id": "n30",
+      "text": "What is cache invalidation?",
+      "mode": "all",
+      "type": "question",
+      "intent": "Understand invalidation and stale reads in caches."
+    },
+    {
+      "id": "k36",
+      "text": "prune bonsai tree",
+      "mode": "any",
+      "type": "keyword",
+      "intent": "Find guidance on pruning a living bonsai."
+    },
+    {
+      "id": "n36",
+      "text": "How do I prune a bonsai tree?",
+      "mode": "any",
+      "type": "question",
+      "intent": "Find guidance on pruning a living bonsai."
+    }
+  ]
+}

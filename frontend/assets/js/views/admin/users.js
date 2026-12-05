@@ -3,7 +3,7 @@ import { icon } from "../../core/icons.js";
 import { get, post, qs } from "../../core/api.js";
 import { session } from "../../core/store.js";
 import { datetime, relative, roleLabel, plural } from "../../core/format.js";
-import { openModal, toast, toastError, setBusy, confirmDialog } from "../../components/feedback.js";
+import { openModal, toast, toastError, confirmDialog } from "../../components/feedback.js";
 import { empty, errorBlock, loadingList, pageHead } from "../../components/states.js";
 
 const statusBadge = (u) => u.status === "suspended" ? html`<span class="vx-badge danger"><span class="pip"></span>Suspended</span>`

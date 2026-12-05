@@ -1,12 +1,13 @@
 import { html, $, mount } from "../../core/dom.js";
 import { icon } from "../../core/icons.js";
+import { session } from "../../core/store.js";
 import { post } from "../../core/api.js";
 import { authLayout, textField } from "../../components/auth-layout.js";
 import { setBusy, showFieldErrors, clearFieldErrors, formError } from "../../components/feedback.js";
 
-export default function forgot(root) {
-  const card = authLayout(root, html`
-    <div><h1>Reset your password</h1><p class="sub">Enter the email you use for Virelix. If an active account matches, we'll issue a reset link that works once for 30 minutes.</p></div>
+export default function forgot(root, ctx) {
+  const card = authLayout(root, ctx, html`
+    <div><h1>Reset your password</h1><p class="sub">Enter the email you use for Virelix. If an active account matches, we'll issue a reset link that works once for ${session.resetMinutes} minutes.</p></div>
     <form novalidate data-forgot>
       <div data-form-error hidden></div>
       ${textField({ id: "email", name: "email", label: "Email", type: "email", autocomplete: "email" })}
@@ -27,7 +28,7 @@ export default function forgot(root) {
       const r = await post("/api/auth/forgot-password", { email });
       mount(card, html`<div class="vx-state"><div class="seal">${icon("key", "lg")}</div>
         <div><h1>Check for the reset link</h1><p class="sub">${r.message}</p></div></div>
-        <div class="vx-notice warn">${icon("info")}<div>${r.delivery?.message}</div></div>
+        ${session.devMailbox ? html`<div class="vx-notice warn">${icon("info")}<div>${r.delivery?.message}</div></div>` : ""}
         <div class="vx-row">
         <a class="vx-btn" href="/login">Back to sign in</a></div>`);
     } catch (err) {

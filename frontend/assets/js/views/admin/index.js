@@ -8,12 +8,13 @@ import { indexStateBadge } from "./overview.js";
 
 export default async function indexView(root, ctx) {
   root.classList.add("wide");
-  const st = { tab: "vocabulary", q: "", sort: "term", page: 1, term: null };
+  const st = { tab: "vocabulary", q: "", sort: "df", page: 1, term: null };
   mount(root, html`${pageHead({ eyebrow: "Administration", title: "Index management",
     lede: "The inverted index behind search: vocabulary, document frequencies, and postings with term frequencies and positions.",
     actions: html`<button type="button" class="vx-btn primary" data-build>${icon("refresh", "sm")} Rebuild index</button>` })}
-    <div class="vx-notice mb-5">${icon("info")}<div><strong>In use by search.</strong> Searches read candidate documents from these postings and rank them by term frequency. The index is rebuilt automatically whenever documents are added or removed. Members' private attachments are indexed separately and never appear here.</div></div>
     <div data-status>${loading(4)}</div>
+    <details class="meta mt-3"><summary>How search uses the index</summary>
+      <p class="mt-2">Search reads candidate documents from these postings and ranks them by term frequency. The index rebuilds when documents are added or removed. Members’ private attachments have their own indexes.</p></details>
     <div class="vx-tabs mt-5 mb-4" role="tablist" aria-label="Index views" data-tabs>
       <button type="button" class="vx-tab" role="tab" aria-selected="true" data-tab="vocabulary">${icon("index", "sm")} Vocabulary</button>
       <button type="button" class="vx-tab" role="tab" aria-selected="false" data-tab="documents">${icon("file", "sm")} Documents</button>
@@ -43,29 +44,46 @@ export default async function indexView(root, ctx) {
       return;
     }
     if (st.tab === "documents") return renderDocs();
-    mount(pane, html`<div class="vx-split">
+    mount(pane, html`<div class="vx-index-workspace">
+      <section class="vx-panel">
+        <div class="vx-panel-head"><h2 class="section-title">Posting list</h2></div>
+        <div class="vx-panel-body">
+          <form class="vx-row vx-postings-form mb-3" data-postings-form>
+            <label class="visually-hidden" for="posting-term">Inspect a term</label>
+            <input class="vx-input" id="posting-term" name="term" value="${st.term ?? ""}" placeholder="Enter a term" required spellcheck="false">
+            <button class="vx-btn primary" type="submit">Inspect</button>
+          </form>
+          <div aria-live="polite" data-postings><p class="meta">Enter a term or select one from the vocabulary to see its documents, term frequencies and token positions.</p></div>
+        </div>
+      </section>
       <section class="vx-panel"><div class="vx-panel-head">
+        <h2 class="section-title w-100">Vocabulary</h2>
         <form class="vx-row flex-grow-1" data-vf novalidate role="search"><label class="visually-hidden" for="vq">Filter terms</label>
           <input class="vx-input" id="vq" name="q" value="${st.q}" placeholder="Filter terms, e.g. index" autocomplete="off" spellcheck="false">
           <label class="visually-hidden" for="vs">Sort terms</label>
-          <select class="vx-select w-auto" id="vs" name="sort">${[["term", "A–Z"], ["df", "Document frequency"], ["cf", "Collection frequency"]].map(([v, l]) => html`<option value="${v}" ${st.sort === v ? "selected" : ""}>${l}</option>`)}</select></form></div>
+              <select class="vx-select w-auto" id="vs" name="sort">${[["term", "A–Z"], ["df", "Document frequency"], ["cf", "Collection frequency"]].map(([v, l]) => html`<option value="${v}" ${st.sort === v ? "selected" : ""}>${l}</option>`)}</select></form></div>
         <div data-vocab>${loading(6)}</div></section>
-      <section class="vx-panel" aria-live="polite"><div class="vx-panel-head"><h2 class="section-title">Postings</h2></div><div class="vx-panel-body" data-postings>
-        <p class="meta">Choose a term to see the documents it appears in, with term frequency and token positions.</p></div></section>
     </div>`);
     const vf = $("[data-vf]", pane);
     let t;
     vf.addEventListener("input", (e) => { if (e.target.name === "q") { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value; st.page = 1; loadVocab(); }, 200); } });
     vf.addEventListener("change", (e) => { if (e.target.name === "sort") { st.sort = e.target.value; st.page = 1; loadVocab(); } });
     vf.addEventListener("submit", (e) => e.preventDefault());
+    $("[data-postings-form]", pane).addEventListener("submit", (e) => {
+      e.preventDefault();
+      const term = e.target.elements.term.value.trim();
+      if (term) loadPostings(term);
+    });
     await loadVocab();
-    if (st.term) loadPostings(st.term);
+    if (ctx.isCurrent() && vf.isConnected && st.term) loadPostings(st.term);
   };
 
   const loadVocab = async () => {
     const slot = $("[data-vocab]", pane);
+    if (!slot || !ctx.isCurrent()) return;
     try {
       const v = await get(`/api/admin/index/vocabulary${qs({ q: st.q, sort: st.sort, page: st.page, per_page: 40 })}`);
+      if (!ctx.isCurrent() || !slot.isConnected) return;
       mount(slot, v.terms.length ? html`<div class="vx-table-wrap"><table class="vx-table">
           <caption class="visually-hidden">Vocabulary terms</caption>
           <thead><tr><th>Term</th><th class="num">DF</th><th>Spread</th><th class="num">CF</th></tr></thead>
@@ -78,24 +96,30 @@ export default async function indexView(root, ctx) {
           <p class="meta px-3 pb-3">DF = documents containing the term. CF = total occurrences across the corpus.</p>`
         : html`<div class="p-4">${empty({ glyph: "∅", title: "No terms match", body: `Nothing in the vocabulary contains “${st.q}”.` })}</div>`);
       slot.querySelectorAll(".vx-bar i").forEach((i) => { i.style.width = `${Math.max(2, Number(i.dataset.w))}%`; });
-    } catch (err) { mount(slot, html`<div class="p-3">${errorBlock(err, false)}</div>`); }
+    } catch (err) { if (ctx.isCurrent() && slot.isConnected) mount(slot, html`<div class="p-3">${errorBlock(err, false)}</div>`); }
   };
 
   const loadPostings = async (term) => {
-    st.term = term;
-    pane.querySelectorAll("[data-term]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.term === term)));
+    const input = $("#posting-term", pane);
     const slot = $("[data-postings]", pane);
+    if (!input || !slot || !ctx.isCurrent()) return;
+    st.term = term;
+    input.value = term;
+    pane.querySelectorAll("[data-term]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.term === term)));
     mount(slot, loading(4));
     try {
       const p = await get(`/api/admin/index/postings${qs({ term })}`);
+      if (!ctx.isCurrent() || st.term !== term || !slot.isConnected) return;
+      const maxFrequency = p.postings.reduce((max, item) => Math.max(max, item.tf), 1);
       mount(slot, html`<div class="d-flex align-items-baseline gap-2 mb-3"><span class="vx-term">${p.term}</span><span class="meta tabular">df ${p.df} · cf ${p.cf}</span></div>
         ${p.postings.length ? html`<ul class="vx-list">${p.postings.map((x) => html`<li class="px-0 align-items-start"><div class="grow">
             <a class="title" href="/documents/${encodeURIComponent(x.doc_id)}${qs({ terms: p.term, from: "/admin/index" })}">${x.title}</a>
             <div class="sub mono">${x.doc_id}</div>
             <div class="sub mono mt-1">positions ${x.positions.join(", ")}${x.positions_total > x.positions.length ? ` … +${x.positions_total - x.positions.length}` : ""}</div></div>
-            <div class="text-end"><div class="figure fs-5">${x.tf}</div><div class="meta">tf</div></div></li>`)}</ul>`
+            <div class="vx-posting-frequency"><div class="figure fs-5">${num(x.tf)}</div><div class="meta">tf</div>
+              <meter min="0" max="${maxFrequency}" value="${x.tf}" aria-label="Term frequency in ${x.title}"></meter></div></li>`)}</ul>`
           : html`<p class="meta">No postings — the term isn't in the vocabulary.</p>`}`);
-    } catch (err) { mount(slot, errorBlock(err, false)); }
+    } catch (err) { if (ctx.isCurrent() && st.term === term && slot.isConnected) mount(slot, errorBlock(err, false)); }
   };
 
   const renderDocs = async () => {

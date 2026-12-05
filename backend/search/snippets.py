@@ -31,22 +31,52 @@ MAX_CANDIDATE_MATCHES = 400  # bound the window search on very repetitive docume
 _SENTENCE_END = re.compile(r"[.!?][\"')\]’”]*\s+")
 
 
-def _matches(text: str, terms: list, phrase: list | None) -> list[tuple[int, int, frozenset]]:
+def _phrase_spans(tokens, phrase):
+    width = len(phrase)
+    covered = frozenset(phrase)
+    i = 0
+    while i <= len(tokens) - width:
+        if tokens[i][0] == phrase[0] and all(tokens[i + j][0] == phrase[j] for j in range(1, width)):
+            yield tokens[i][1], tokens[i + width - 1][2], covered
+            i += width
+        else:
+            i += 1
+
+
+def document_tokens(doc) -> tuple:
+    """``tokenize_with_offsets(doc.text)`` for a loaded document, computed once per text.
+
+    Searches build a snippet for every result on every request, and tokenizing a whole
+    document dominated that cost. The tokens are kept on the document object itself (never
+    in a shared cache), so they live and die with the index that holds the document, and
+    they are recomputed if the document's text is ever replaced.
+    """
+    memo = doc.__dict__.get("_offset_tokens")
+    if memo is None or memo[0] is not doc.text:
+        memo = (doc.text, tuple(tokenize_with_offsets(doc.text)))
+        doc.__dict__["_offset_tokens"] = memo
+    return memo[1]
+
+
+def _matches(text: str, terms, phrases, tokens=None) -> list[tuple[int, int, frozenset]]:
     """``[(start, end, terms_covered)]`` in text order."""
-    tokens = tokenize_with_offsets(text)
-    if phrase and len(phrase) > 1:
-        k = len(phrase)
-        out = []
-        i = 0
-        while i <= len(tokens) - k:
-            if all(tokens[i + j][0] == phrase[j] for j in range(k)):
-                out.append((tokens[i][1], tokens[i + k - 1][2], frozenset(phrase)))
-                i += k
-            else:
-                i += 1
-        return out
+    if tokens is None:
+        tokens = tokenize_with_offsets(text)
     wanted = set(terms)
-    return [(s, e, frozenset((t,))) for t, s, e in tokens if t in wanted]
+    if not phrases:
+        return [(s, e, frozenset((t,))) for t, s, e in tokens if t in wanted]
+    wanted.difference_update(term for phrase in phrases for term in phrase)
+    matches = [(s, e, frozenset((t,))) for t, s, e in tokens if t in wanted]
+    for phrase in phrases:
+        matches.extend(_phrase_spans(tokens, phrase))
+    merged = []
+    for start, end, covered in sorted(matches, key=lambda span: span[:2]):
+        if merged and start < merged[-1][1]:
+            first, last, previous = merged[-1]
+            merged[-1] = (first, max(last, end), previous | covered)
+        else:
+            merged.append((start, end, covered))
+    return merged
 
 
 def _best_window(matches: list, max_chars: int) -> list:
@@ -127,16 +157,19 @@ def _opening(text: str, max_chars: int) -> dict:
             "trailing_ellipsis": end < len(text.rstrip()), "kind": "opening"}
 
 
-def make_snippet(text: str, terms, *, phrase=None, max_chars: int = DEFAULT_CHARS) -> dict:
+def make_snippet(text: str, terms, *, phrase=None, phrases=(), max_chars: int = DEFAULT_CHARS,
+                 tokens=None) -> dict:
     """Return ``{text, highlights, leading_ellipsis, trailing_ellipsis, kind}``.
 
     ``terms``: distinct normalised query terms. ``phrase``: the normalised token
-    sequence for exact-phrase searches (``None`` otherwise).
+    sequence for exact-phrase searches. ``phrases`` can carry several quoted
+    sequences, alongside ordinary query terms. ``tokens``: optionally,
+    ``tokenize_with_offsets(text)`` already computed (see ``document_tokens``).
     """
     text = text or ""
     if not text.strip():
         return {"text": "", "highlights": [], "leading_ellipsis": False, "trailing_ellipsis": False, "kind": "empty"}
-    matches = _matches(text, list(terms), list(phrase) if phrase else None)
+    matches = _matches(text, terms, (phrase,) if phrase else phrases, tokens)
     if not matches:
         return _opening(text, max_chars)
 

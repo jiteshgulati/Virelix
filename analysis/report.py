@@ -15,10 +15,10 @@ import pandas as pd
 
 from analysis import ANALYSIS_VERSION, docfreq, performance, terms, zipf
 from analysis.records import LoadResult, filter_range
+from backend.security import csv_safe
 
 RANGES = ("7d", "30d", "all", "custom")
 MAX_CUSTOM_DAYS = 3660
-CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 EXPORTS = ("top_terms", "query_terms", "document_frequency", "activity", "performance")
 
 
@@ -104,11 +104,6 @@ def build(loaded: LoadResult, index, *, dataset: str, window: dict, ranked: pd.D
                     .agg(searches="size", median="median", p95=lambda s: s.quantile(0.95), max="max").reset_index())
         report["by_query_class"] = by_class.sort_values("query_class").to_dict(orient="records")
     return report
-
-
-def csv_safe(value) -> str:
-    text = "" if value is None else str(value)
-    return "'" + text if text.startswith(CSV_FORMULA_PREFIXES) else text
 
 
 def _csv(frame: pd.DataFrame) -> str:

@@ -19,7 +19,7 @@ from backend.app import App
 from backend.config import ROOT, Config, from_env, load_dotenv
 from backend.server import create_server
 from backend.web import Request
-from tests.backend.helpers import DEV_KEY, OWNER_EMAIL, PASSWORD, Client, ServerTestCase
+from tests.backend.helpers import DEV_KEY, PASSWORD, Client, ServerTestCase
 
 
 def _cfg(tmp: Path, owner: str, **kw) -> Config:
@@ -332,7 +332,8 @@ class StartupTests(unittest.TestCase):
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
         env = {**os.environ, "VIRELIX_DATA_DIR": str(tmp / "data"), "VIRELIX_PORT": str(port),
-               "OWNER_EMAIL": "owner@example.test", "PYTHONUNBUFFERED": "1"}
+               "OWNER_EMAIL": "owner@example.test", "PYTHONUNBUFFERED": "1", "VIRELIX_ENV": "development",
+               "MAIL_MODE": "development", "GOOGLE_AUTH_ENABLED": "false"}
         proc = subprocess.Popen([sys.executable, str(ROOT / "run.py")], cwd=ROOT, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         try:

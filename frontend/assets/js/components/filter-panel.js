@@ -3,8 +3,6 @@ import { html, mount, $, $$ } from "../core/dom.js";
 import { icon } from "../core/icons.js";
 import { num } from "../core/format.js";
 
-export const DEFAULT_FILTERS = { sources: ["corpus", "attachments"], mode: "all", categories: [] };
-
 export function countActive(f, defaults) {
   let n = 0;
   if ([...f.sources].sort().join() !== [...defaults.sources].sort().join()) n++;
@@ -36,7 +34,6 @@ export function createFilterPanel(anchor, { facets, value, defaults, onApply }) 
           ${["corpus", "attachments"].map((id) => html`<label class="opt vx-check"><span class="d-flex gap-2 align-items-center">
             <input type="checkbox" name="sources" value="${id}" ${draft.sources.includes(id) ? "checked" : ""}>${src[id]?.label}</span>
             <span class="count">${num(src[id]?.count ?? 0)}</span></label>`)}
-          <div class="vx-hint">Web, academic and media sources aren't connected.</div>
           <div class="vx-error" data-src-err role="alert"></div>
         </fieldset>
         <fieldset><legend>Matching</legend>

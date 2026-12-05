@@ -3,6 +3,7 @@ from __future__ import annotations
 import time
 from datetime import datetime, timezone
 
+from backend.security import new_id
 from backend.web import HttpError
 
 ROLES = ("user", "admin", "owner")
@@ -49,6 +50,8 @@ def public_user(user: dict, *, include_private: bool = False) -> dict:
     if include_private:
         out["prefs"] = user.get("prefs", {})
         out["password_changed_at"] = iso(user.get("password_changed_at"))
+        out["has_password"] = bool(user.get("password_hash"))
+        out["google_connected"] = bool(user.get("google_subject"))
     return out
 
 
@@ -63,7 +66,6 @@ class Notifier:
     PREF_FOR_KIND = {"security": "notify_security", "role": "notify_roles", "corpus": "notify_corpus"}
 
     def push(self, user_id: str, kind: str, title: str, body: str = "", link: str | None = None) -> None:
-        from backend.security import new_id
         pref = self.PREF_FOR_KIND.get(kind)
         if pref:
             user = self.db.users.read().get(user_id) or {}
