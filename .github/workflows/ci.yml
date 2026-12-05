@@ -36,15 +36,19 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: |
+            requirements.txt
+            requirements-auth.txt
       - name: Install declared dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt -r requirements-auth.txt
       - name: Unit, search-engine, API and security tests
         run: python -m unittest discover -s tests/backend -t . -v
       - name: Start-up smoke test (server, sign-in, ranked search, data-folder lock)
         run: python scripts/smoke_test.py
       - name: Benchmark trace collection (isolated data folder)
         run: python scripts/benchmark_trace.py --repetitions 1 --out-dir ci-benchmark
+      - name: Validate the controlled relevance dataset
+        run: python scripts/search_quality.py validate
 
   browser:
     name: Browser · Playwright Chromium
@@ -59,9 +63,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: |
+            requirements.txt
+            requirements-auth.txt
       - name: Install declared dependencies
-        run: python -m pip install -r ../../requirements.txt
+        run: python -m pip install -r ../../requirements.txt -r ../../requirements-auth.txt
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
