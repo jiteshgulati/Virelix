@@ -57,7 +57,7 @@ function googleAttempt(intent) {
 
 export function googleButton({ divider = true } = {}) {
   if (!session.googleAuth) {
-    return session.googleAuthRequested ? html`<p class="meta">Google sign-in is temporarily unavailable.</p>` : "";
+    return "";
   }
   return html`<div class="vx-google" data-google>
     ${divider ? html`<div class="vx-google-divider" aria-hidden="true">or</div>` : ""}
