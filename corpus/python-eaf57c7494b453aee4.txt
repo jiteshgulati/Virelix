@@ -1,0 +1,51 @@
+Title: concurrent.futures — Launching parallel tasks · Exception classes
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, concurrent.futures, library
+Source: https://docs.python.org/3.11/library/concurrent.futures.html#exception-classes
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+exception concurrent.futures.CancelledError
+
+Raised when a future is cancelled.
+
+exception concurrent.futures.TimeoutError
+
+A deprecated alias of TimeoutError,
+raised when a future operation exceeds the given timeout.
+
+Changed in version 3.11: This class was made an alias of TimeoutError.
+
+exception concurrent.futures.BrokenExecutor
+
+Derived from RuntimeError, this exception class is raised
+when an executor is broken for some reason, and cannot be used
+to submit or execute new tasks.
+
+New in version 3.7.
+
+exception concurrent.futures.InvalidStateError
+
+Raised when an operation is performed on a future that is not allowed
+in the current state.
+
+New in version 3.8.
+
+exception concurrent.futures.thread.BrokenThreadPool
+
+Derived from BrokenExecutor, this exception
+class is raised when one of the workers
+of a ThreadPoolExecutor
+has failed initializing.
+
+New in version 3.7.
+
+exception concurrent.futures.process.BrokenProcessPool
+
+Derived from BrokenExecutor (formerly
+RuntimeError), this exception class is raised when one of the
+workers of a ProcessPoolExecutor
+has terminated in a non-clean
+fashion (for example, if it was killed from the outside).
+
+New in version 3.3.

@@ -1,0 +1,11 @@
+Title: Autonegotiation
+Author: Wikipedia contributors
+Category: Computer Networks
+Tags: Computer Networks
+Source: https://en.wikipedia.org/wiki/Autonegotiation
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-11
+---
+Autonegotiation is a signaling mechanism and procedure used by Ethernet over twisted pair by which two connected devices choose common transmission parameters, such as speed, duplex mode, and flow control. In this process, the connected devices first share their capabilities regarding these parameters and then choose the highest-performance transmission mode they both support.
+Autonegotiation for twisted pair is defined in clause 28 of IEEE 802.3. and was originally an optional component in the Fast Ethernet standard. It is backwards compatible with the normal link pulses (NLP) used by 10BASE-T. The protocol was significantly extended in the Gigabit Ethernet standard, and is mandatory for 1000BASE-T gigabit Ethernet over twisted pair.
+In the OSI model, autonegotiation resides in the physical layer.

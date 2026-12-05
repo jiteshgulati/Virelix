@@ -1,0 +1,54 @@
+Title: threading — Thread-based parallelism · Event Objects
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, threading, library
+Source: https://docs.python.org/3.11/library/threading.html#event-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+This is one of the simplest mechanisms for communication between threads: one
+thread signals an event and other threads wait for it.
+
+An event object manages an internal flag that can be set to true with the
+set() method and reset to false with the clear()
+method.  The wait() method blocks until the flag is true.
+
+class threading.Event
+
+Class implementing event objects.  An event manages a flag that can be set to
+true with the set() method and reset to false with the
+clear() method.  The wait() method blocks until the flag is true.
+The flag is initially false.
+
+Changed in version 3.3: changed from a factory function to a class.
+
+is_set()
+
+Return True if and only if the internal flag is true.
+
+The method isSet is a deprecated alias for this method.
+
+set()
+
+Set the internal flag to true. All threads waiting for it to become true
+are awakened. Threads that call wait() once the flag is true will
+not block at all.
+
+clear()
+
+Reset the internal flag to false. Subsequently, threads calling
+wait() will block until set() is called to set the internal
+flag to true again.
+
+wait(timeout=None)
+
+Block as long as the internal flag is false and the timeout, if given,
+has not expired. The return value represents the
+reason that this blocking method returned; True if returning because
+the internal flag is set to true, or False if a timeout is given and
+the the internal flag did not become true within the given wait time.
+
+When the timeout argument is present and not None, it should be a
+floating point number specifying a timeout for the operation in seconds,
+or fractions thereof.
+
+Changed in version 3.1: Previously, the method always returned None.

@@ -1,0 +1,9 @@
+Title: Cap Gemini SDM
+Author: Wikipedia contributors
+Category: Software Engineering
+Tags: Software Engineering
+Source: https://en.wikipedia.org/wiki/Cap_Gemini_SDM
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-27
+---
+Cap Gemini SDM, or SDM2 (System Development Methodology) is a software development method developed by the software company Pandata in the Netherlands in 1970. The method is a waterfall model divided in seven phases that have a clear start and end. Each phase delivers subproducts, called milestones. It was used extensively in the Netherlands for ICT projects in the 1980s and 1990s. Pandata was purchased by the Capgemini group in the 1980s, and the last version of SDM to be published in English was SDM2 (6th edition) in 1991 by Cap Gemini Publishing BV. The method was regularly taught and distributed among Capgemini consultants and customers, until the waterfall method slowly went out of fashion in the wake of more iterative methods such as extreme programming, Rapid application development, Rational Unified Process, Agile software development and Capgemini's own Iterative Application Development method.

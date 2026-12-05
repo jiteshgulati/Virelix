@@ -1,0 +1,10 @@
+Title: Asymmetric multiprocessing
+Author: Wikipedia contributors
+Category: Computer Architecture
+Tags: Computer Architecture
+Source: https://en.wikipedia.org/wiki/Asymmetric_multiprocessing
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2025-06-17
+---
+An asymmetric multiprocessing (AMP or ASMP) system is a multiprocessor computer system where not all of the multiple interconnected central processing units (CPUs) are treated equally. For example, a system might allow (either at the hardware or operating system level) only one CPU to execute operating system code or might allow only one CPU to perform I/O operations.  Other AMP systems might allow any CPU to execute operating system code and perform I/O operations, so that they were symmetric with regard to processor roles, but attached some or all peripherals to particular CPUs, so that they were asymmetric with respect to the peripheral attachment.
+Asymmetric multiprocessing  was the only method for handling multiple CPUs before symmetric multiprocessing (SMP) was available. It has also been used to provide less expensive options on systems where SMP was available.

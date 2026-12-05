@@ -1,0 +1,10 @@
+Title: Object–relational impedance mismatch
+Author: Wikipedia contributors
+Category: Databases
+Tags: Databases
+Source: https://en.wikipedia.org/wiki/Object%E2%80%93relational_impedance_mismatch
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-07-03
+---
+Object–relational impedance mismatch is a set of difficulties going between data in relational data stores and data in domain-driven object models.  Relational Database Management Systems (RDBMS) is the standard method for storing data in a dedicated database, while object-oriented (OO) programming is the default method for business-centric design in programming languages. The problem lies in neither relational databases nor OO programming, but in the conceptual difficulty mapping between the two logic models. Both logical models are differently implementable using database servers, programming languages, design patterns, or other technologies. Issues range from application to enterprise scale, whenever stored relational data is used in domain-driven object models, and vice versa. Object-oriented data stores can trade this problem for other implementation difficulties.
+The term impedance mismatch comes from impedance matching in electrical engineering.

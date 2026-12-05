@@ -1,0 +1,10 @@
+Title: Content migration
+Author: Wikipedia contributors
+Category: Software Engineering
+Tags: Software Engineering
+Source: https://en.wikipedia.org/wiki/Content_migration
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-07-20
+---
+Content migration is the process of transferring information from one computer information system (IS) to another. The source or target system may be a web content management system (CMS), a digital asset management (DAM) system, or a document management system (DMS). Content may also originate from flat HTML files or application server formats such as Active Server Pages (ASP), JavaServer Pages (JSP), or PHP, in either static or dynamic form.
+Migrations are undertaken for a variety of business reasons, including system consolidation, compliance requirements, and organizational restructuring following mergers and acquisitions. They carry risks including data loss, broken links, and temporary loss of search engine rankings, and require careful planning around both content structure and metadata management.

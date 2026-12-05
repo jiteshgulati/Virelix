@@ -1,0 +1,14 @@
+Title: Canonical cover
+Author: Wikipedia contributors
+Category: Databases
+Tags: Databases
+Source: https://en.wikipedia.org/wiki/Canonical_cover
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-22
+---
+In relational database theory, a canonical cover, also known as minimal cover, Fc for F (a set of functional dependencies on a relation scheme) is a set of dependencies such that F logically implies all dependencies in Fc, and Fc logically implies all dependencies in F.
+The set Fc has two important properties:
+
+No functional dependency in Fc contains an extraneous attribute.
+Each left side of a functional dependency in Fc is unique. That is, there are no two dependencies a→b and c→d in Fc such that a=c.
+A canonical cover is not unique for a given set of functional dependencies, therefore one set F can have multiple covers Fc.

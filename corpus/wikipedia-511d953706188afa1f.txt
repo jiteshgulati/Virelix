@@ -1,0 +1,11 @@
+Title: Cut-through switching
+Author: Wikipedia contributors
+Category: Computer Networks
+Tags: Computer Networks
+Source: https://en.wikipedia.org/wiki/Cut-through_switching
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2025-09-04
+---
+In computer networking, cut-through switching, also called cut-through forwarding is a method for packet switching systems, wherein the switch starts forwarding a frame (or packet) before the whole frame has been received, normally as soon as the destination address and outgoing interface is determined. Compared to store and forward, this technique reduces latency through the switch and relies on the destination devices for error handling. Pure cut-through switching is only possible when the speed of the outgoing interface is at least equal or higher than the incoming interface speed.
+Adaptive switching dynamically selects between cut-through and store and forward behaviors based on current network conditions.
+Cut-through switching is closely associated with wormhole switching.

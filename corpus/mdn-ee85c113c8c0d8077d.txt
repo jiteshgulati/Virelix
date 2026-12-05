@@ -1,0 +1,18 @@
+Title: HTMLLinkElement: as property
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/HTMLLinkElement/as
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The as property of the HTMLLinkElement interface returns a string representing the type of content to be preloaded by a link element.
+
+The as property must have a value for link elements when rel="preload", or the resource will not be fetched.
+It may also be applied to link elements where rel="modulepreload", but if omitted, will default to script.
+The property should not be set for other types of link elements, such as rel="prefetch".
+
+This property reflects the value of the as attribute of the <link> HTML element.
+
+Value
+
+A string with the following allowed values: "audio", "document", "embed", "fetch", "font", "image", "object", "script", "style", "track", "video", "worker".

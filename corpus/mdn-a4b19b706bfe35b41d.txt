@@ -1,0 +1,32 @@
+Title: PerformanceSoftNavigation: getLargestInteractionContentfulPaint() method
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceSoftNavigation/getLargestInteractionContentfulPaint
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The getLargestInteractionContentfulPaint() method of the PerformanceSoftNavigation interface returns the current largest InteractionContentfulPaint relevant to this soft navigation.
+
+Some SPA may paint first and update the URL afterwards. Despite this, developers will want to include these paints when measuring Largest contentful paint for Soft navigation. Because interaction with any paints could also lead to a URL update and thus a soft navigation at any point in the future, this could be difficult to measure without potentially saving a temporary reference to every interaction's LCP, should it be needed.
+
+The getLargestInteractionContentfulPaint() method avoids developers having to do that by providing a means to get the latest, largest InteractionContentfulPaint for the soft navigation.
+
+It is defined as a method rather than a static property because it returns the latest, largest entry, and therefore may return different results over time if increasing InteractionContentfulPaint entries are recorded after the soft navigation.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+An InteractionContentfulPaint object representing the largest InteractionContentfulPaint for this soft navigation.
+
+Examples
+
+Using the getLargestInteractionContentfulPaint method
+
+In this example, calling entry.getLargestInteractionContentfulPaint() returns a JSON representation of the LargestContentfulPaint object.
+
+To get a JSON string, you can use JSON.stringify(entry) directly; it will call toJSON() automatically.

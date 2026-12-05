@@ -1,0 +1,48 @@
+Title: CSS color adjustment
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Color_adjustment
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS color adjustment module provides a model and controls automatic color adjustment by the user agent to handle user preferences, such as "Dark Mode", contrast adjustment, and other color scheme preferences.
+
+Together with the @media features @media/prefers-color-scheme, @media/prefers-contrast and @media/forced-colors, this module defines how and when colors are automatically adjusted by the browser.
+
+Reference
+
+Properties
+
+- color-scheme
+- forced-color-adjust
+- print-color-adjust
+
+Related concepts
+
+- <color> CSS data type
+- Related @media features:
+  - @media/prefers-color-scheme
+  - @media/prefers-contrast
+  - @media/forced-colors
+- Properties affected by forced colors mode
+  - accent-color
+  - background-color
+  - background-image
+  - border-color
+  - box-shadow
+  - caret-color
+  - color
+  - color-scheme
+  - column-rule-color
+  - fill
+  - flood-color
+  - flood-opacity
+  - lighting-color
+  - outline-color
+  - scrollbar-color
+  - stop-color
+  - stroke
+  - text-decoration-color
+  - text-emphasis-color
+  - text-shadow
+  - -webkit-tap-highlight-color

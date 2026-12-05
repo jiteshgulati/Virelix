@@ -1,0 +1,66 @@
+Title: CSS table
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Table
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS table module helps you define how to lay out table data.
+
+This CSS module defines styles applicable to the HTML table element, which is used to render tabular data. By default, tables are rendered as a two-dimensional grid with cells lined up in a series of consecutive rows and columns. This layout is generated from the table structure and sized according to the content of the cells. This module also enables defining the position of the table's caption, if present.
+
+The properties introduced in this module aren't limited to the <table> elements; they can be applied to any element with a table-related CSS display value.
+
+Reference
+
+Properties
+
+- border-collapse
+- border-spacing
+- caption-side
+- empty-cells
+- table-layout
+
+Guides
+
+- Learn: Styling tables
+  - : A guide to improving the appearance of HTML tables, covering table styling techniques.
+
+- Learn: HTML table basics
+  - : An introduction to HTML tables, including the HTML for creating rows and cells, headings, and making cells span multiple columns and rows.
+
+- Learn: HTML table accessibility
+  - : A look at advanced HTML table features, including captions and grouping table rows into table head, body and footer sections — as well as looking at the accessibility of tables for visually impaired users.
+
+Related concepts
+
+- display property
+- vertical-align property
+- text-align property
+
+- CSS box sizing module
+  - box-sizing
+  - height
+  - max-width
+  - min-height
+  - min-width
+  - width
+  - min-content keyword
+
+- CSS backgrounds and borders module
+  - border shorthand
+  - border-width
+  - border-style
+  - border-color
+
+- HTML table-related elements:
+  - table
+  - caption
+  - colgroup
+  - col
+  - thead
+  - tbody
+  - tfoot
+  - tr
+  - th
+  - td

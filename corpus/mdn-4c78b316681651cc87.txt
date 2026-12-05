@@ -1,0 +1,26 @@
+Title: MediaStreamEvent
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The MediaStreamEvent interface represents events that occurs in relation to a MediaStream. Two events of this type can be thrown: RTCPeerConnection.addstream_event and RTCPeerConnection.removestream_event.
+
+Constructors
+
+- MediaStreamEvent.MediaStreamEvent()
+  - : Returns a new MediaStreamEvent. It takes two parameters, the first being a string representing the type of the event; the second a dictionary containing the MediaStream it refers to.
+
+Instance properties
+
+_A MediaStreamEvent being an Event, this event also implements these properties_.
+
+- MediaStreamEvent.stream
+  - : Contains the MediaStream containing the stream associated with the event.
+
+Instance methods
+
+A MediaStreamEvent being an Event, this event also implements these properties. There is no specific MediaStreamEvent method.
+
+Examples

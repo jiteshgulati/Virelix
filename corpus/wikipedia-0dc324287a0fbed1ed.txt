@@ -1,0 +1,9 @@
+Title: Background Intelligent Transfer Service
+Author: Wikipedia contributors
+Category: Distributed Systems
+Tags: Distributed Systems
+Source: https://en.wikipedia.org/wiki/Background_Intelligent_Transfer_Service
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-28
+---
+Background Intelligent Transfer Service (BITS) is a component of Microsoft Windows XP and later iterations of the operating systems, which facilitates asynchronous, prioritized, and throttled transfer of files between machines using idle network bandwidth. It is most commonly used by recent versions of Windows Update, Microsoft Edge, Microsoft Office, Windows Server Update Services, and System Center Configuration Manager to deliver software updates to clients, Microsoft's anti-virus scanner Microsoft Security Essentials (a later version of Windows Defender) to fetch signature updates, and is also used by Microsoft's instant messaging products to transfer files. BITS is exposed through the Component Object Model (COM) and the UWP API Windows.Networking.BackgroundTransfer.

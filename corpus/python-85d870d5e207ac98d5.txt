@@ -1,0 +1,47 @@
+Title: enum — Support for enumerations · Supported _sunder_ names
+Author: Python Software Foundation and documentation contributors
+Category: Data Structures
+Tags: Data Structures, enum, library
+Source: https://docs.python.org/3.11/library/enum.html#supported-sunder-names
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+-
+
+_name_ – name of the member
+
+-
+
+_value_ – value of the member; can be set in __new__
+
+-
+
+_missing_() – a lookup function used when a value is not found;
+may be overridden
+
+-
+
+_ignore_ – a list of names, either as a list or a
+str, that will not be transformed into members, and will be removed
+from the final class
+
+-
+
+_order_ – no longer used, kept for backward
+compatibility (class attribute, removed during class creation)
+
+-
+
+_generate_next_value_() – used to get an appropriate value for
+an enum member; may be overridden
+
+Note
+
+For standard Enum classes the next value chosen is the last value seen
+incremented by one.
+
+For Flag classes the next value chosen will be the next highest
+power-of-two, regardless of the last value seen.
+
+New in version 3.6: _missing_, _order_, _generate_next_value_
+
+New in version 3.7: _ignore_

@@ -1,0 +1,42 @@
+Title: URL: canParse() static method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/URL/canParse_static
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The URL.canParse() static method of the URL interface returns a boolean indicating whether or not an absolute URL, or a relative URL combined with a base URL, are parsable and valid.
+
+This is a fast and easy alternative to constructing a URL within a try...catch block.
+It returns true for the same values for which the URL() constructor would succeed, and false for the values that would cause the constructor to throw.
+
+Syntax
+
+Parameters
+
+- url
+  - : A string or any other object with a stringifier — including, for example, an a or area element — that represents an absolute or relative URL.
+    If url is a relative URL, base is required, and will be used as the base URL.
+    If url is an absolute URL, a given base will be ignored.
+- base
+  - : A string representing the base URL to use in cases where url is a relative URL.
+    If not specified, it defaults to undefined.
+
+Return value
+
+true if the URL can be parsed and is valid; false otherwise.
+
+Examples
+
+This live example demonstrates how to use the URL.canParse() static method for a few different absolute and relative URL values.
+
+The first part of the example defines an HTML <pre> element to log to, along with a logging method log().
+
+Next we check that the URL.canParse() method is supported using the condition "canParse" in URL.
+If the method is supported we log the result of checking an absolute URL, a relative URL with no base URL, and a relative URL with a valid base URL.
+We also log the case when URL.canParse() is not supported.
+
+Last of all, the code below shows that the baseUrl doesn't have to be a string.
+Here we have passed a URL object.
+
+The results of each of the checks are shown below.

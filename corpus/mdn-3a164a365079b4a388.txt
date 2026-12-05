@@ -1,0 +1,26 @@
+Title: MediaStream: active property
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/active
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The active read-only property of the
+MediaStream interface returns a Boolean value which is
+true if the stream is currently active; otherwise, it returns
+false. A stream is considered active if at least one of
+its MediaStreamTracks does not have its property MediaStreamTrack.readyState
+set to ended. Once every track has ended, the stream's active property becomes
+false.
+
+Value
+
+A Boolean value which is true if the stream is currently active;
+otherwise, the value is false.
+
+Examples
+
+In this example, a new stream whose source is the user's local camera and microphone is
+requested using MediaDevices.getUserMedia. When that
+stream becomes available (that is, when the returned Promise is fulfilled),
+a button on the page is updated based on whether or not the stream is currently active.

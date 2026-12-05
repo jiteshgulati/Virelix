@@ -1,0 +1,23 @@
+Title: TrustedHTML
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/TrustedHTML
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The TrustedHTML interface of the Trusted Types API represents a string that a developer can insert into an injection sink that will render it as HTML. These objects are created via TrustedTypePolicy.createHTML() and therefore have no constructor.
+
+The value of a TrustedHTML object is set when the object is created and cannot be changed by JavaScript as there is no setter exposed.
+
+Instance methods
+
+- TrustedHTML.toJSON()
+  - : Returns a string representing the TrustedHTML object, which is the same value as TrustedHTML.toString(). Automatically called by JSON.stringify().
+- TrustedHTML.toString()
+  - : A string containing the sanitized HTML.
+
+Examples
+
+In the below example we create a policy that will create TrustedHTML objects using TrustedTypePolicyFactory.createPolicy(). We can then use TrustedTypePolicy.createHTML() to create a sanitized HTML string to be inserted into the document.
+
+The sanitized value can then be used with Element.innerHTML to ensure that no new HTML elements can be injected.

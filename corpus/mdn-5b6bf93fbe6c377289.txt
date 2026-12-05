@@ -1,0 +1,26 @@
+Title: WebGLQuery
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/WebGLQuery
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The WebGLQuery interface is part of the WebGL 2 API and provides ways to asynchronously query for information. By default, occlusion queries and primitive queries are available.
+
+Another kind of queries are disjoint timer queries, which allow you to measure performance and profiling of your GPU. Disjoint timer queries are available with the EXT_disjoint_timer_query extension only.
+
+When working with WebGLQuery objects, the following methods of the WebGL2RenderingContext are useful:
+
+- WebGL2RenderingContext.createQuery()
+- WebGL2RenderingContext.deleteQuery()
+- WebGL2RenderingContext.isQuery()
+- WebGL2RenderingContext.beginQuery()
+- WebGL2RenderingContext.endQuery()
+- WebGL2RenderingContext.getQuery()
+- WebGL2RenderingContext.getQueryParameter()
+
+Examples
+
+Creating a WebGLQuery object
+
+in this example, gl must be a WebGL2RenderingContext. WebGLQuery objects are not available in WebGL 1.

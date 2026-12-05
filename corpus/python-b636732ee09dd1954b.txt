@@ -1,0 +1,68 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · SQLite and Python types
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#sqlite-and-python-types
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+SQLite natively supports the following types: NULL, INTEGER,
+REAL, TEXT, BLOB.
+
+The following Python types can thus be sent to SQLite without any problem:
+
+Python type
+
+SQLite type
+
+None
+
+NULL
+
+int
+
+INTEGER
+
+float
+
+REAL
+
+str
+
+TEXT
+
+bytes
+
+BLOB
+
+This is how SQLite types are converted to Python types by default:
+
+SQLite type
+
+Python type
+
+NULL
+
+None
+
+INTEGER
+
+int
+
+REAL
+
+float
+
+TEXT
+
+depends on text_factory,
+str by default
+
+BLOB
+
+bytes
+
+The type system of the sqlite3 module is extensible in two ways: you can
+store additional Python types in an SQLite database via
+object adapters,
+and you can let the sqlite3 module convert SQLite types to
+Python types via converters.

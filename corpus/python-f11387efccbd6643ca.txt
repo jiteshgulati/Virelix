@@ -1,0 +1,72 @@
+Title: logging — Logging facility for Python · Logging Levels
+Author: Python Software Foundation and documentation contributors
+Category: Software Engineering
+Tags: Software Engineering, logging, library
+Source: https://docs.python.org/3.11/library/logging.html#logging-levels
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+The numeric values of logging levels are given in the following table. These are
+primarily of interest if you want to define your own levels, and need them to
+have specific values relative to the predefined levels. If you define a level
+with the same numeric value, it overwrites the predefined value; the predefined
+name is lost.
+
+Level
+
+Numeric value
+
+What it means / When to use it
+
+logging.NOTSET
+
+0
+
+When set on a logger, indicates that
+ancestor loggers are to be consulted
+to determine the effective level.
+If that still resolves to
+NOTSET, then all events
+are logged. When set on a handler,
+all events are handled.
+
+logging.DEBUG
+
+10
+
+Detailed information, typically only
+of interest to a developer trying to
+diagnose a problem.
+
+logging.INFO
+
+20
+
+Confirmation that things are working
+as expected.
+
+logging.WARNING
+
+30
+
+An indication that something
+unexpected happened, or that a
+problem might occur in the near
+future (e.g. ‘disk space low’). The
+software is still working as
+expected.
+
+logging.ERROR
+
+40
+
+Due to a more serious problem, the
+software has not been able to
+perform some function.
+
+logging.CRITICAL
+
+50
+
+A serious error, indicating that the
+program itself may be unable to
+continue running.

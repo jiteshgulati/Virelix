@@ -1,0 +1,31 @@
+Title: Compression Streams API
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Compression_Streams_API
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The Compression Streams API provides a JavaScript API for compressing and decompressing streams of data using the gzip or deflate formats.
+
+Built-in compression means that JavaScript applications will not need to include a compression library, which makes the download size of the application smaller.
+
+The Fetch API's Response can be used to convert streams to:
+
+- ArrayBuffer
+- Blob
+- Uint8Array
+- String
+- JSON
+
+Interfaces
+
+- CompressionStream
+  - : Compresses a stream of data.
+- DecompressionStream
+  - : Decompresses a stream of data.
+
+Examples
+
+In this example a stream is compressed using gzip compression.
+
+In the following example a function decompresses a blob using gzip.

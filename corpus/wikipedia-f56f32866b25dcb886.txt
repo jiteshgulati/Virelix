@@ -1,0 +1,10 @@
+Title: Complexity of constraint satisfaction
+Author: Wikipedia contributors
+Category: Artificial Intelligence
+Tags: Artificial Intelligence
+Source: https://en.wikipedia.org/wiki/Complexity_of_constraint_satisfaction
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2025-10-27
+---
+The complexity of constraint satisfaction is the application of computational complexity theory to constraint satisfaction. It has mainly been studied for discriminating between tractable and intractable classes of constraint satisfaction problems on finite domains.
+Solving a constraint satisfaction problem on a finite domain is an NP-complete problem in general. Research has shown a number of polynomial-time subcases, mostly obtained by restricting either the allowed domains or constraints or the way constraints can be placed over the variables. Research has also established a relationship between the constraint satisfaction problem and problems in other areas such as finite model theory and databases.

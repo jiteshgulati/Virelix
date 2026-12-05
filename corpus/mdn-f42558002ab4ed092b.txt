@@ -1,0 +1,19 @@
+Title: FileSystemSync
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSync
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+In the File and Directory Entries API, a FileSystemSync object represents a file system. It has two properties.
+
+Instance properties
+
+- name
+  - : A string that represents the name of the file system. The name must be unique across the list of exposed file systems.
+- root
+  - : A DirectoryEntry that is the root directory of the file system.
+
+Description
+
+The FileSystemSync object is your gateway to the entire API and you will use it a lot. So once you have a reference, cache the object in a global variable or class property.

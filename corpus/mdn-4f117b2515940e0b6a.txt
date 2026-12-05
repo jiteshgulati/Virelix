@@ -1,0 +1,36 @@
+Title: StorageManager: getDirectory() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/getDirectory
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The getDirectory() method of the StorageManager interface is used to obtain a reference to a FileSystemDirectoryHandle object allowing access to a directory and its contents, stored in the origin private file system (OPFS).
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+A  that fulfills with a FileSystemDirectoryHandle object.
+
+Exceptions
+
+- SecurityError DOMException
+  - : Thrown if the browser is not able to map the requested directory to the local OPFS, for example due to storage or memory constraints. Also thrown in some browsers if getDirectory() is called in private browsing mode.
+- UnknownError DOMException
+  - : Thrown in some browsers if getDirectory() is called in private browsing mode.
+
+Examples
+
+The following asynchronous event handler function is contained inside a Web Worker. On receiving a message from the main thread it:
+
+1. Gets a FileSystemDirectoryHandle representing the root of the OPFS using getDirectory(), storing it in the root variable.
+2. Gets a file handle using FileSystemDirectoryHandle.getFileHandle().
+3. Creates a synchronous file access handle using FileSystemFileHandle.createSyncAccessHandle().
+4. Gets the size of the file and creates an ArrayBuffer to contain it.
+5. Reads and writes to the file.
+6. Persists the changes to disk and closes the synchronous access handle.

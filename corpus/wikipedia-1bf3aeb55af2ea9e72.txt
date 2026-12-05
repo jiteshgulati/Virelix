@@ -1,0 +1,10 @@
+Title: Acceptance test-driven development
+Author: Wikipedia contributors
+Category: Software Engineering
+Tags: Software Engineering
+Source: https://en.wikipedia.org/wiki/Acceptance_test-driven_development
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-10-31
+---
+Acceptance test–driven development (ATDD) is a development methodology based on communication between the business customers, the developers, and the testers. ATDD encompasses many of the same practices as specification by example (SBE), behavior-driven development (BDD), example-driven development (EDD), and support-driven development also called story test–driven development (SDD). All these processes aid developers and testers in understanding the customer's needs before implementation and allow customers to be able to converse in their own domain language.
+ATDD is closely related to test-driven development (TDD). It differs by the emphasis on developer-tester-business customer collaboration. ATDD encompasses acceptance testing, but highlights writing acceptance tests before starting any coding.

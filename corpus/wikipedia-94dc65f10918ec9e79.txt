@@ -1,0 +1,11 @@
+Title: Australian Geoscience Data Cube
+Author: Wikipedia contributors
+Category: Information Retrieval
+Tags: Information Retrieval
+Source: https://en.wikipedia.org/wiki/Australian_Geoscience_Data_Cube
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2024-01-27
+---
+The Australian Geoscience Data Cube (AGDC) is an approach to storing, processing and analyzing large collections of Earth observation data. The technology is designed to meet challenges of national interest by being agile and flexible with vast amounts of layered grid data.
+The AGDC reduces processing time of traditional image analysis by calibrating, pre-computing known extents, pixel alignment and storing metadata in a cell lattice structure. The temporal-pixel aligned data can often be analysed faster across space and time dimensions than previous scene based techniques. This allows the AGDC to be flexible in tackling future challenges and improve analysis times on every-increasing data repositories of earth observation.
+The AGDC has also been used internationally  to allow countries to maintain ecologically sustainable programs and reduce the difficulty curve of utilizing Remote Sensing data.

@@ -1,0 +1,29 @@
+Title: urllib.request — Extensible library for opening URLs · HTTPPasswordMgr Objects
+Author: Python Software Foundation and documentation contributors
+Category: Computer Networks
+Tags: Computer Networks, urllib.request, library
+Source: https://docs.python.org/3.11/library/urllib.request.html#httppasswordmgr-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+These methods are available on HTTPPasswordMgr and
+HTTPPasswordMgrWithDefaultRealm objects.
+
+HTTPPasswordMgr.add_password(realm, uri, user, passwd)
+
+uri can be either a single URI, or a sequence of URIs. realm, user and
+passwd must be strings. This causes (user, passwd) to be used as
+authentication tokens when authentication for realm and a super-URI of any
+of the given URIs is given. If a URI includes a scheme, its credentials only
+match authentication URIs with the same scheme or no scheme. A URI without a
+scheme matches authentication URIs with any scheme.
+
+Changed in version 3.11.17: Authentication credentials for URIs with a scheme are now scoped by
+that scheme.
+
+HTTPPasswordMgr.find_user_password(realm, authuri)
+
+Get user/password for given realm and URI, if any.  This method will return
+(None, None) if there is no matching user/password.
+
+For HTTPPasswordMgrWithDefaultRealm objects, the realm None will be
+searched if the given realm has no matching user/password.

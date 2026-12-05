@@ -1,0 +1,8 @@
+{
+  "basis": "Recorded after the 32-document baseline and before the 500-document run. Ryzen 7 5700U, WSL2, 6.7 GiB visible RAM and approximately 4.75 GiB available during the baseline. A 600 MiB peak fits within about one eighth of available RAM. The existing smoke test expects startup in about 10 seconds. The HTTP limits reserve time for client and network overhead and allow for four simultaneous requests.",
+  "startup_max_ms": 10000,
+  "http_p95_max_ms": 100,
+  "concurrent_http_p95_max_ms": 250,
+  "peak_rss_max_mib": 600,
+  "steady_rss_max_mib": 450
+}

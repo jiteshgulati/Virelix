@@ -1,0 +1,35 @@
+Title: HTMLSlotElement: assign() method
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/HTMLSlotElement/assign
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The assign() method of the HTMLSlotElement interface sets the slot's _manually assigned nodes_ to an ordered set of slottables. The manually assigned nodes set is initially empty until nodes are assigned using assign().
+
+Syntax
+
+Parameters
+
+- node1, …, nodeN
+  - : A set of Element or Text nodes. Passing zero arguments clears the slot's manually assigned nodes, and its fallback content is displayed. Fallback content is also displayed when no nodes have been assigned or all assigned nodes have been removed from the shadow host.
+
+    Removing a node from the shadow host preserves its manual assignment, so reinserting it into the host restores its slot assignment unless the manual assignment has been changed using assign().
+
+Return value
+
+None (undefined).
+
+Examples
+
+Displaying assigned nodes and fallback content
+
+In this example, the assign() method is used to display one of two panels. Click a panel button to assign that panel to the slot, or click "Show fallback" to clear the assignment and display the slot's fallback content. Switching panels or clearing the assignment does not remove the panels from the shadow host.
+
+To compare clearing an assignment with removing a node, first display a panel, then click "Remove assigned panel". This removes the panel from the shadow host without calling assign(). The fallback content should appear automatically. Clicking any other button first restores any removed panels to the shadow host.
+
+HTML
+
+JavaScript
+
+Result

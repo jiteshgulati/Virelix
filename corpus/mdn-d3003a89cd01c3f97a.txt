@@ -1,0 +1,26 @@
+Title: `id` HTML global attribute
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/id
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The id global attribute defines an identifier (ID) that must be unique within the entire document.
+
+Syntax
+
+An ID attribute's value must not contain ASCII whitespace characters. Browsers treat non-conforming IDs that contain whitespace as if the whitespace is part of the ID. In contrast to the class attribute, which allows space-separated values, elements can only have one single ID value.
+
+Technically, the value for an ID attribute may contain any other Unicode character. However, when used in CSS selectors, either from JavaScript using APIs like Document.querySelector() or in CSS stylesheets, ID attribute values must be valid CSS identifiers. This means that if an ID attribute value is not a valid CSS identifier (for example, my?id or 1234) then it must be escaped before being used in a selector, either using the CSS.escape_static method or manually.
+
+For this reason, it's recommended that developers choose values for ID attributes that are valid CSS identifiers that don't require escaping.
+
+Also, not all valid ID attribute values are valid JavaScript identifiers. For example, 1234 is a valid attribute value but not a valid JavaScript identifier. This means that the value is not a valid variable name, so you can't access the element using code like window.1234. However, you can access it using window["1234"].
+
+Description
+
+The purpose of the ID attribute is to identify a single element when linking (using a fragment identifier), scripting, or styling (with CSS).
+
+You can access elements with ID attributes as global properties of the window object, where the property name is the ID value, and the property value is the corresponding element. For example, given this markup:
+
+You can access this paragraph element in JavaScript using the following code:

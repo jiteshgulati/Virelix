@@ -1,0 +1,22 @@
+Title: `class` HTML global attribute
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/class
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The class global attribute is a list of the classes of the element, separated by ASCII whitespace.
+
+Syntax
+
+The class attribute is a list of class values separated by ASCII whitespace.
+
+Each class value may contain any Unicode characters (except, of course, ASCII whitespace). However, when used in CSS selectors, either from JavaScript using APIs like Document.querySelector() or in CSS stylesheets, class attribute values must be valid CSS identifiers. This means that if a class attribute value is not a valid CSS identifier (for example, my?class or 1234) then it must be escaped before being used in a selector, either using the CSS.escape_static method or manually.
+
+For this reason, it's recommended that developers choose values for class attributes that are valid CSS identifiers that don't require escaping.
+
+Description
+
+Classes allow CSS and JavaScript to select and access specific elements via the class selectors or functions like the document.getElementsByClassName().
+
+Though the specification doesn't put requirements on the name of classes, web developers are encouraged to use names that describe the semantic purpose of the element, rather than the presentation of the element. For example, _attribute_ to describe an attribute rather than _italics_, although an element of this class may be presented by _italics_. Semantic names remain logical even if the presentation of the page changes.

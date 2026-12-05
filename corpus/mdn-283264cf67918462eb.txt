@@ -1,0 +1,19 @@
+Title: ResizeObserverSize
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserverSize
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The ResizeObserverSize interface of the Resize Observer API is used by the ResizeObserverEntry interface to access the box sizing properties of the element being observed.
+
+Instance properties
+
+- ResizeObserverSize.blockSize
+  - : The length of the observed element's border box in the block dimension. For boxes with a horizontal writing-mode, this is the vertical dimension, or height; if the writing-mode is vertical, this is the horizontal dimension, or width.
+- ResizeObserverSize.inlineSize
+  - : The length of the observed element's border box in the inline dimension. For boxes with a horizontal writing-mode, this is the horizontal dimension, or width; if the writing-mode is vertical, this is the vertical dimension, or height.
+
+Examples
+
+In this example the ResizeObserverEntry.contentBoxSize property returns a ResizeObserverSize object. This is an array containing the sizing information for the content box of the observed element.

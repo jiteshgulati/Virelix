@@ -1,0 +1,9 @@
+Title: Application Defined Network
+Author: Wikipedia contributors
+Category: Cloud Computing
+Tags: Cloud Computing
+Source: https://en.wikipedia.org/wiki/Application_Defined_Network
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-07-03
+---
+An Application Defined Network (ADN) is a style of enterprise data network that uses virtual networks and security components to provide a logical network for applications. This allows customized security and network policies to be created to meet the requirements of that specific application. ADN technology allows for simple physical architectures with fewer devices and less configuration and integration. Usage of ADNs help corporate data centers, cloud services, and third-party networks securely and cost-effectively. Some ADN solutions integrate 3G or 4G wireless backup services to enable a second internet connection when connectivity is lost on the primary access connection. The ADN design provides an application-to-application (A2A) based model instead of S2S (site-to-site) model.

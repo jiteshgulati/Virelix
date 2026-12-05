@@ -1,0 +1,377 @@
+Title: tarfile — Read and write tar archive files
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, tarfile, library
+Source: https://docs.python.org/3.11/library/tarfile.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/tarfile.py
+
+The tarfile module makes it possible to read and write tar
+archives, including those using gzip, bz2 and lzma compression.
+Use the zipfile module to read or write .zip files, or the
+higher-level functions in shutil.
+
+Some facts and figures:
+
+-
+
+reads and writes gzip, bz2 and lzma compressed archives
+if the respective modules are available.
+
+-
+
+read/write support for the POSIX.1-1988 (ustar) format.
+
+-
+
+read/write support for the GNU tar format including longname and longlink
+extensions, read-only support for all variants of the sparse extension
+including restoration of sparse files.
+
+-
+
+read/write support for the POSIX.1-2001 (pax) format.
+
+-
+
+handles directories, regular files, hardlinks, symbolic links, fifos,
+character devices and block devices and is able to acquire and restore file
+information like timestamp, access permissions and owner.
+
+Changed in version 3.3: Added support for lzma compression.
+
+tarfile.open(name=None, mode='r', fileobj=None, bufsize=10240, **kwargs)
+
+Return a TarFile object for the pathname name. For detailed
+information on TarFile objects and the keyword arguments that are
+allowed, see TarFile Objects.
+
+mode has to be a string of the form 'filemode[:compression]', it defaults
+to 'r'. Here is a full list of mode combinations:
+
+mode
+
+action
+
+'r' or 'r:*'
+
+Open for reading with transparent
+compression (recommended).
+
+'r:'
+
+Open for reading exclusively without
+compression.
+
+'r:gz'
+
+Open for reading with gzip compression.
+
+'r:bz2'
+
+Open for reading with bzip2 compression.
+
+'r:xz'
+
+Open for reading with lzma compression.
+
+'x' or
+'x:'
+
+Create a tarfile exclusively without
+compression.
+Raise a FileExistsError exception
+if it already exists.
+
+'x:gz'
+
+Create a tarfile with gzip compression.
+Raise a FileExistsError exception
+if it already exists.
+
+'x:bz2'
+
+Create a tarfile with bzip2 compression.
+Raise a FileExistsError exception
+if it already exists.
+
+'x:xz'
+
+Create a tarfile with lzma compression.
+Raise a FileExistsError exception
+if it already exists.
+
+'a' or 'a:'
+
+Open for appending with no compression. The
+file is created if it does not exist.
+
+'w' or 'w:'
+
+Open for uncompressed writing.
+
+'w:gz'
+
+Open for gzip compressed writing.
+
+'w:bz2'
+
+Open for bzip2 compressed writing.
+
+'w:xz'
+
+Open for lzma compressed writing.
+
+Note that 'a:gz', 'a:bz2' or 'a:xz' is not possible. If mode
+is not suitable to open a certain (compressed) file for reading,
+ReadError is raised. Use mode 'r' to avoid this.  If a
+compression method is not supported, CompressionError is raised.
+
+If fileobj is specified, it is used as an alternative to a file object
+opened in binary mode for name. It is supposed to be at position 0.
+
+For modes 'w:gz', 'r:gz', 'w:bz2', 'r:bz2', 'x:gz',
+'x:bz2', tarfile.open() accepts the keyword argument
+compresslevel (default 9) to specify the compression level of the file.
+
+For modes 'w:xz' and 'x:xz', tarfile.open() accepts the
+keyword argument preset to specify the compression level of the file.
+
+For special purposes, there is a second format for mode:
+'filemode|[compression]'.  tarfile.open() will return a TarFile
+object that processes its data as a stream of blocks.  No random seeking will
+be done on the file. If given, fileobj may be any object that has a
+read() or write() method
+(depending on the mode) that works with bytes.
+bufsize specifies the blocksize and defaults to 20 * 512 bytes.
+Use this variant in combination with e.g. sys.stdin.buffer, a socket
+file object or a tape device.
+However, such a TarFile object is limited in that it does
+not allow random access, see Examples.  The currently
+possible modes:
+
+Mode
+
+Action
+
+'r|*'
+
+Open a stream of tar blocks for reading
+with transparent compression.
+
+'r|'
+
+Open a stream of uncompressed tar blocks
+for reading.
+
+'r|gz'
+
+Open a gzip compressed stream for
+reading.
+
+'r|bz2'
+
+Open a bzip2 compressed stream for
+reading.
+
+'r|xz'
+
+Open an lzma compressed stream for
+reading.
+
+'w|'
+
+Open an uncompressed stream for writing.
+
+'w|gz'
+
+Open a gzip compressed stream for
+writing.
+
+'w|bz2'
+
+Open a bzip2 compressed stream for
+writing.
+
+'w|xz'
+
+Open an lzma compressed stream for
+writing.
+
+Changed in version 3.5: The 'x' (exclusive creation) mode was added.
+
+Changed in version 3.6: The name parameter accepts a path-like object.
+
+class tarfile.TarFile
+
+Class for reading and writing tar archives. Do not use this class directly:
+use tarfile.open() instead. See TarFile Objects.
+
+tarfile.is_tarfile(name)
+
+Return True if name is a tar archive file, that the tarfile
+module can read. name may be a str, file, or file-like object.
+
+Changed in version 3.9: Support for file and file-like objects.
+
+The tarfile module defines the following exceptions:
+
+exception tarfile.TarError
+
+Base class for all tarfile exceptions.
+
+exception tarfile.ReadError
+
+Is raised when a tar archive is opened, that either cannot be handled by the
+tarfile module or is somehow invalid.
+
+exception tarfile.CompressionError
+
+Is raised when a compression method is not supported or when the data cannot be
+decoded properly.
+
+exception tarfile.StreamError
+
+Is raised for the limitations that are typical for stream-like TarFile
+objects.
+
+exception tarfile.ExtractError
+
+Is raised for non-fatal errors when using TarFile.extract(), but only if
+TarFile.errorlevel== 2.
+
+exception tarfile.HeaderError
+
+Is raised by TarInfo.frombuf() if the buffer it gets is invalid.
+
+exception tarfile.FilterError
+
+Base class for members refused by
+filters.
+
+tarinfo
+
+Information about the member that the filter refused to extract,
+as TarInfo.
+
+exception tarfile.AbsolutePathError
+
+Raised to refuse extracting a member with an absolute path.
+
+exception tarfile.OutsideDestinationError
+
+Raised to refuse extracting a member outside the destination directory.
+
+exception tarfile.SpecialFileError
+
+Raised to refuse extracting a special file (e.g. a device or pipe).
+
+exception tarfile.AbsoluteLinkError
+
+Raised to refuse extracting a symbolic link with an absolute path.
+
+exception tarfile.LinkOutsideDestinationError
+
+Raised to refuse extracting a symbolic link pointing outside the destination
+directory.
+
+exception tarfile.LinkFallbackError
+
+Raised to refuse emulating a link (hard or symbolic) by extracting another
+archive member, when that member would be rejected by the filter location.
+The exception that was raised to reject the replacement member is available
+as BaseException.__context__.
+
+New in version 3.11.13.
+
+The following constants are available at the module level:
+
+tarfile.ENCODING
+
+The default character encoding: 'utf-8' on Windows, the value returned by
+sys.getfilesystemencoding() otherwise.
+
+tarfile.REGTYPE
+
+tarfile.AREGTYPE
+
+A regular file type.
+
+tarfile.LNKTYPE
+
+A link (inside tarfile) type.
+
+tarfile.SYMTYPE
+
+A symbolic link type.
+
+tarfile.CHRTYPE
+
+A character special device type.
+
+tarfile.BLKTYPE
+
+A block special device type.
+
+tarfile.DIRTYPE
+
+A directory type.
+
+tarfile.FIFOTYPE
+
+A FIFO special device type.
+
+tarfile.CONTTYPE
+
+A contiguous file type.
+
+tarfile.GNUTYPE_LONGNAME
+
+A GNU tar longname type.
+
+tarfile.GNUTYPE_LONGLINK
+
+A GNU tar longlink type.
+
+tarfile.GNUTYPE_SPARSE
+
+A GNU tar sparse file type.
+
+Each of the following constants defines a tar archive format that the
+tarfile module is able to create. See section Supported tar formats for
+details.
+
+tarfile.USTAR_FORMAT
+
+POSIX.1-1988 (ustar) format.
+
+tarfile.GNU_FORMAT
+
+GNU tar format.
+
+tarfile.PAX_FORMAT
+
+POSIX.1-2001 (pax) format.
+
+tarfile.DEFAULT_FORMAT
+
+The default format for creating archives. This is currently PAX_FORMAT.
+
+Changed in version 3.8: The default format for new archives was changed to
+PAX_FORMAT from GNU_FORMAT.
+
+See also
+
+Module zipfile
+
+Documentation of the zipfile standard module.
+
+Archiving operations
+
+Documentation of the higher-level archiving facilities provided by the
+standard shutil module.
+
+GNU tar manual, Basic Tar Format
+
+Documentation for tar archive files, including GNU tar extensions.

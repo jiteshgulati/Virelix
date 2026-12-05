@@ -1,0 +1,23 @@
+Title: 202 Accepted
+Author: Mozilla Contributors
+Category: HTTP
+Tags: HTTP, http
+Source: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The HTTP 202 Accepted successful response status code indicates that a request has been accepted for processing, but processing has not been completed or may not have started.
+The actual processing of the request is not guaranteed; a task or action may fail or be disallowed when a server tries to process it.
+
+A 202 response is non-committal, meaning there is no way to later send an asynchronous HTTP response to indicate the outcome of the processing.
+This response code is typically used when the request is handled by another process or server, or when requests are processed in batches.
+
+Status
+
+Examples
+
+Begin automated task
+
+In the following example, we want to kick off an automation process to email dog owners about a pickup task:
+
+The response indicates that the request to start a task was accepted for processing.
+A URL is sent in the response body so the client can track changes to the status of the task:

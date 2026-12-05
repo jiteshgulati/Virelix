@@ -1,0 +1,11 @@
+Title: Applied Information Science in Economics
+Author: Wikipedia contributors
+Category: Information Retrieval
+Tags: Information Retrieval
+Source: https://en.wikipedia.org/wiki/Applied_Information_Science_in_Economics
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2025-04-25
+---
+The Applied Information Science in Economics (Russian: Прикладная информатика в Экономике) or Applied Computer Science in Economics is a professional qualification generally awarded in Russian Federation. The degree inherited from the U.S.S.R. education system also known as Specialist degree. The degree is awarded after five years of full-time study and includes several internships, course-works, thesis writing and defense.
+The degree has similarities with German Magister Artium or Diplom degree. However, due to the Bologna Process number of such degrees are declining.
+Degree focuses on applying mathematical methods in economics involving maximum information technology. It is very close to applied mathematics, but includes also major part of computer science.

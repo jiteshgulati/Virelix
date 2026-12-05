@@ -1,0 +1,62 @@
+Title: xmlrpc.server — Basic XML-RPC servers
+Author: Python Software Foundation and documentation contributors
+Category: Python
+Tags: Python, xmlrpc.server, library
+Source: https://docs.python.org/3.11/library/xmlrpc.server.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/xmlrpc/server.py
+
+The xmlrpc.server module provides a basic server framework for XML-RPC
+servers written in Python.  Servers can either be free standing, using
+SimpleXMLRPCServer, or embedded in a CGI environment, using
+CGIXMLRPCRequestHandler.
+
+Warning
+
+The xmlrpc.server module is not secure against maliciously
+constructed data.  If you need to parse untrusted or unauthenticated data see
+XML vulnerabilities.
+
+Availability: not Emscripten, not WASI.
+
+This module does not work or is not available on WebAssembly platforms
+wasm32-emscripten and wasm32-wasi. See
+WebAssembly platforms for more information.
+
+class xmlrpc.server.SimpleXMLRPCServer(addr, requestHandler=SimpleXMLRPCRequestHandler, logRequests=True, allow_none=False, encoding=None, bind_and_activate=True, use_builtin_types=False)
+
+Create a new server instance.  This class provides methods for registration of
+functions that can be called by the XML-RPC protocol.  The requestHandler
+parameter should be a factory for request handler instances; it defaults to
+SimpleXMLRPCRequestHandler.  The addr and requestHandler parameters
+are passed to the socketserver.TCPServer constructor.  If logRequests
+is true (the default), requests will be logged; setting this parameter to false
+will turn off logging.   The allow_none and encoding parameters are passed
+on to xmlrpc.client and control the XML-RPC responses that will be returned
+from the server. The bind_and_activate parameter controls whether
+server_bind() and server_activate() are called immediately by the
+constructor; it defaults to true. Setting it to false allows code to manipulate
+the allow_reuse_address class variable before the address is bound.
+The use_builtin_types parameter is passed to the
+loads() function and controls which types are processed
+when date/times values or binary data are received; it defaults to false.
+
+Changed in version 3.3: The use_builtin_types flag was added.
+
+class xmlrpc.server.CGIXMLRPCRequestHandler(allow_none=False, encoding=None, use_builtin_types=False)
+
+Create a new instance to handle XML-RPC requests in a CGI environment.  The
+allow_none and encoding parameters are passed on to xmlrpc.client
+and control the XML-RPC responses that will be returned from the server.
+The use_builtin_types parameter is passed to the
+loads() function and controls which types are processed
+when date/times values or binary data are received; it defaults to false.
+
+Changed in version 3.3: The use_builtin_types flag was added.
+
+class xmlrpc.server.SimpleXMLRPCRequestHandler
+
+Create a new request handler instance.  This request handler supports POST
+requests and modifies logging so that the logRequests parameter to the
+SimpleXMLRPCServer constructor parameter is honored.

@@ -1,0 +1,15 @@
+Title: Defensive programming
+Author: Wikipedia contributors
+Category: Programming Languages
+Tags: Programming Languages
+Source: https://en.wikipedia.org/wiki/Defensive_programming
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-09-02
+---
+Defensive programming is a form of defensive design intended to develop programs that are capable of detecting potential security abnormalities and make predetermined responses. It ensures the continuing function of a piece of software under unforeseen circumstances. Defensive programming practices are often used where high availability, safety, or security is needed.
+Defensive programming is an approach to improve software and source code, in terms of:
+
+General quality – reducing the number of software bugs and problems.
+Making the source code comprehensible – the source code should be readable and understandable so it is approved in a code audit.
+Making the software behave in a predictable manner despite unexpected inputs or user actions.
+Overly defensive programming, however, may safeguard against errors that will never be encountered, thus incurring run-time and maintenance costs.

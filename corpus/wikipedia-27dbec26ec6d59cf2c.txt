@@ -1,0 +1,11 @@
+Title: All nearest smaller values
+Author: Wikipedia contributors
+Category: Algorithms
+Tags: Algorithms
+Source: https://en.wikipedia.org/wiki/All_nearest_smaller_values
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-09-29
+---
+In computer science, the all nearest smaller values (ANSV) problem is: given an array A[1..n], compute for each position i the index
+P[i]=max⁡{j<i∣A[j]<A[i]}, or determine that no such j exists.  The corresponding nearest-smaller value is A[P[i]].  Some presentations report A[P[i]], but many applications require the indices P[i].
+This problem can be solved efficiently both by parallel and non-parallel algorithms: Berkman, Schieber & Vishkin (1993),  who first identified the procedure as a useful subroutine for other parallel programs, developed efficient algorithms to solve it in the Parallel Random Access Machine model; it may also be solved in linear time on a non-parallel computer using a stack-based algorithm. Later researchers have studied algorithms to solve it in other models of parallel computation.

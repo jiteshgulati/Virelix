@@ -1,0 +1,30 @@
+Title: `headingreset` HTML global attribute
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/headingreset
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The headingreset global attribute stops the headingoffset values of ancestor elements from applying to the heading elements inside the element it is set on.
+
+Values
+
+This is a boolean attribute; it takes effect when it is present. A value for it is ignored, so headingreset, headingreset="", and headingreset="false" all have the same effect.
+
+Description
+
+When a browser computes the heading level of a heading element, it walks up the ancestor chain and adds up the headingoffset values it finds. The headingreset attribute stops that walk: offsets set on the element itself still count, but no ancestor above it contributes an offset.
+
+Use this attribute for content that is not part of the structure of the surrounding document, such as a dialog, a popover, or markup inserted from another source. Their headings then take the level of their element name.
+
+If the element carries both headingoffset and headingreset, its own offset applies and everything above it is discarded.
+
+Examples
+
+Resetting heading levels in a dialog
+
+In this example, the <section> offsets its headings by 2, so the heading directly inside it is at level 3. The <dialog> element has headingreset, so the section's offset never reaches the heading inside the dialog, which stays at level 1:
+
+Using headingreset and headingoffset on the same element
+
+In this example, the outer offset of 3 never reaches the heading. Only the offset on the element with headingreset applies, so the heading is at level 2:

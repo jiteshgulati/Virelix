@@ -1,0 +1,24 @@
+Title: SpeechRecognitionResult
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognitionResult
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The SpeechRecognitionResult interface of the Web Speech API represents a single recognition match, which may contain multiple SpeechRecognitionAlternative objects.
+
+Instance properties
+
+- SpeechRecognitionResult.isFinal
+  - : A boolean value that states whether this result is final (true) or not (false) — if so, then this is the final time this result will be returned; if not, then this result is an interim result, and may be updated later on.
+- SpeechRecognitionResult.length
+  - : Returns the length of the "array" — the number of SpeechRecognitionAlternative objects contained in the result (also referred to as "n-best alternatives".)
+
+Instance methods
+
+- SpeechRecognitionResult.item
+  - : A standard getter that allows SpeechRecognitionAlternative objects within the result to be accessed via array syntax.
+
+Examples
+
+This code is excerpted from our Speech color changer example.

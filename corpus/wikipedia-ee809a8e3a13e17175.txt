@@ -1,0 +1,9 @@
+Title: Chandra–Toueg consensus algorithm
+Author: Wikipedia contributors
+Category: Distributed Systems
+Tags: Distributed Systems
+Source: https://en.wikipedia.org/wiki/Chandra%E2%80%93Toueg_consensus_algorithm
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2024-05-05
+---
+The Chandra–Toueg consensus algorithm, published by Tushar Deepak Chandra and Sam Toueg in 1996, is an algorithm for solving consensus in a network of unreliable processes equipped with an eventually strong failure detector.  The failure detector is an abstract version of timeouts; it signals to each process when other processes may have crashed.  An eventually strong failure detector is one that never identifies some specific non-faulty process as having failed after some initial period of confusion, and, at the same time, eventually identifies all faulty processes as failed (where a faulty process is a process which eventually fails or crashes and a non-faulty process never fails). The Chandra–Toueg consensus algorithm assumes that the number of faulty processes, denoted by f, is less than n/2 (i.e. the minority), i.e. it assumes f < n/2, where n is the total number of processes.

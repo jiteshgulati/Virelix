@@ -1,0 +1,12 @@
+Title: Dasher (software)
+Author: Wikipedia contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI
+Source: https://en.wikipedia.org/wiki/Dasher_(software)
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-28
+---
+Dasher is an input method and computer accessibility tool which enables users to compose text without using a keyboard, by entering text on a screen with a pointing device such as a mouse, touch screen, or mice operated by the foot or head. Such instruments could serve as prosthetic devices for disabled people who cannot use standard keyboards, or where the use of one is impractical.
+Dasher is free and open-source software, subject to the requirements of the GNU General Public License (GPL), version 2. Dasher is available for operating systems with GTK+ support, i.e. Linux, BSDs and other Unix-like including macOS, Windows, Pocket PC, iOS and Android.
+Dasher was invented by David J. C. MacKay and developed by David Ward and other members of MacKay's Cambridge research group. The Dasher project is supported by the Gatsby Charitable Foundation and by the EU aegis-project.
+Dasher's code is currently maintained by the ACE Centre, and is being relicensed to the MIT License.

@@ -1,0 +1,60 @@
+Title: PerformancePaintTiming
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PerformancePaintTiming
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The PerformancePaintTiming interface provides timing information about "paint" (also called "render") operations during web page construction. "Paint" refers to conversion of the render tree to on-screen pixels.
+
+There are two key paint moments this API provides:
+
+- First Paint (FP): Time when anything is rendered. Note that the marking of the first paint is optional, not all user agents report it.
+- First Contentful Paint (FCP): Time when the first Contentful paint — the first bit of DOM text or image content is rendered.
+
+A third key paint moment is provided by the LargestContentfulPaint API:
+
+- Largest Contentful Paint (LCP): Render time of the largest image or text block visible within the viewport, recorded from when the page first begins to load.
+
+The data this API provides helps you minimize the time that users have to wait before they can see the site's content start to appear. Decreasing the time until these key paint moments make sites feel more responsive, performant, and engaging for your users.
+
+Like other Performance APIs, this API extends PerformanceEntry.
+
+Instance properties
+
+This interface directly defines the following properties:
+
+- PerformancePaintTiming.paintTime
+  - : Returns the DOMHighResTimeStamp when the rendering phase ended and the paint phase started.
+- PerformancePaintTiming.presentationTime
+  - : Returns the DOMHighResTimeStamp when the painted pixels were actually drawn on the screen.
+
+It also extends the following PerformanceEntry properties, qualifying and constraining them as described:
+
+- PerformanceEntry.entryType
+  - : Returns "paint".
+- PerformanceEntry.name
+  - : Returns either "first-paint" or "first-contentful-paint".
+- PerformanceEntry.startTime
+  - : Returns the DOMHighResTimeStamp when the paint occurred.
+- PerformanceEntry.duration
+  - : Returns 0.
+
+Instance methods
+
+- PerformancePaintTiming.toJSON()
+  - : Returns a JSON-serializable plain object representing the PerformancePaintTiming object. Automatically called by JSON.stringify().
+
+Examples
+
+Getting basic paint timings
+
+Example using a PerformanceObserver, which notifies of new paint performance entries as they are recorded in the browser's performance timeline. Use the buffered option to access entries from before the observer creation.
+
+Example using Performance.getEntriesByType(), which only shows paint performance entries present in the browser's performance timeline at the time you call this method:
+
+Getting separate paint and presentation timings
+
+The paintTime and presentationTime properties enable you to retrieve specific timings for the paint phase starting and the painted pixels being drawn on the screen. The paintTime is broadly interoperable, whereas the presentationTime is implementation-dependent.
+
+This example builds on the earlier Performance.getEntriesByType() example, showing how to check for paintTime and presentationTime support and retrieve those values if they are available. In non-supporting browsers, the code retrieves the loadTime.

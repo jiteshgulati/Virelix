@@ -1,0 +1,25 @@
+Title: SVGUnitTypes
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SVGUnitTypes
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The SVGUnitTypes interface defines a commonly used set of constants used for reflecting gradientUnits, patternContentUnits and other similar attributes.
+
+Static properties
+
+- SVG_UNIT_TYPE_UNKNOWN (0)
+  - : The type is not one of predefined types. It is invalid to attempt to define a new value of this type or to attempt to switch an existing value to this type.
+- SVG_UNIT_TYPE_USERSPACEONUSE (1)
+  - : Corresponds to the value userSpaceOnUse.
+- SVG_UNIT_TYPE_OBJECTBOUNDINGBOX (2)
+  - : Corresponds to the value objectBoundingBox.
+
+Instance properties
+
+_This interface doesn't implement any specific properties._
+
+Instance methods
+
+_This interface doesn't implement any specific methods._

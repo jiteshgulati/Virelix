@@ -1,0 +1,53 @@
+Title: ARIA: aria-rowindex attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-rowindex attribute defines an element's position with respect to the total number of rows within a table, grid, or treegrid.
+
+Description
+
+Some tables have many, many rows. Loading only a subsection of rows may be done as a design requirement, to improve performance, or to improve user experience.
+
+When only a subset of rows are loaded, you do need to let all users know which subsets of rows are being displayed. The aria-rowindex attribute is used to define the cell or row's row index or position with respect to the total number of rows within a table, grid, or treegrid.
+
+Included on the  element or on an element with a role of row, or directly on the , , or element with role of cell or gridcell, the value is the row's position with respect to the full table.
+
+The value for aria-rowindex is an integer greater than or equal to 1, greater than the aria-rowindex value of any previous rows, and less than or equal to the number of rows in the full table.
+
+If all of the rows are loaded and in the DOM, you don't need to include aria-rowindex as browsers automatically calculate the index of each row. However, when only a subset of the rows are present in the DOM, aria-rowindex is needed to indicate each row's position with respect to the full table. If only a subset of rows are loaded, you also need to include aria-rowcount on the table ancestor, even if you don't know the total rowcount.
+
+If the table with only a subset of rows has a cell that spans more than one row, both the row and cell need to have the aria-rowindex set. If a cell spans more than one row－when a cell role includes the aria-rowspan attribute or HTML cell has a rowspan attribute set to a value greater than 1－include the row's aria-rowindex value on the spanning cell in addition to the appropriate row spanning attribute. The value should be the row index of the row where the span starts.
+
+Values
+
+- <integer>
+  - : An integer greater than or equal to 1, greater than the aria-rowindex of the previous row, if any, and less than or equal to the value of aria-rowcount.
+
+Associated interfaces
+
+- Element.ariaRowIndex
+  - : The ariaRowIndex property, part of the Element interface, reflects the value of the aria-rowindex attribute.
+- ElementInternals.ariaRowIndex
+  - : The ariaRowIndex property, part of the ElementInternals interface, reflects the value of the aria-rowindex attribute.
+
+Associated roles
+
+Used in roles:
+
+- cell
+- row
+
+Inherited into roles:
+
+- columnheader
+- gridcell
+- rowheader
+
+Examples
+
+The following example shows a grid with 24 rows, of which the first row and rows 7 through 10 are displayed to the user. The last "position" cell spans column 9 and 10.
+
+Note both aria-rowspan and aria-rowindex are present on the Goalkeeper cell, which spans two rows.

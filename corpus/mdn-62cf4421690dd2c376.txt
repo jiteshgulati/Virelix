@@ -1,0 +1,42 @@
+Title: DedicatedWorkerGlobalScope: cancelAnimationFrame() method
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/DedicatedWorkerGlobalScope/cancelAnimationFrame
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The cancelAnimationFrame() method of the DedicatedWorkerGlobalScope interface cancels an animation frame request previously scheduled through a call to DedicatedWorkerGlobalScope.requestAnimationFrame().
+
+Calling the cancelAnimationFrame() method requires the current worker to have an associated owner Window. That means that the current worker must be created by Window or by a dedicated worker that also has an associated owner Window.
+
+Syntax
+
+Parameters
+
+- handle
+  - : The ID value returned by a call to DedicatedWorkerGlobalScope.requestAnimationFrame(); the call must have been made in the same worker.
+
+Return value
+
+None (undefined).
+
+Exceptions
+
+- NotSupportedError DOMException
+  - : Thrown if the method is not supported by the current worker.
+
+Examples
+
+Here's a complete example showing how to use requestAnimationFrame() in a dedicated worker with an OffscreenCanvas.
+
+The HTML should contain:
+
+It should link to the following JavaScript:
+
+worker.js:
+
+On the main thread, we start by transferring the control of a canvas element to an OffscreenCanvas, using HTMLCanvasElement.transferControlToOffscreen() and send a message to "start" its work to the worker, with the offscreen canvas.
+
+In the worker file (worker.js), we handle the animation logic. When receiving the "start" message, the worker starts the animation, moving the rectangle from left to right. Upon reception of a "stop" message, it will stop the animation.
+
+Finally, the main thread can send a "stop" message to the worker to stop the animation after a delay, allowing the animation to be visible before stopping.

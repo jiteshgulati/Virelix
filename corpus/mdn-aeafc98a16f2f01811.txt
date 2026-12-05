@@ -1,0 +1,43 @@
+Title: async function*
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function%2A
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The async function* declaration creates a binding of a new async generator function to a given name.
+
+You can also define async generator functions using the async function* expression.
+
+Syntax
+
+Parameters
+
+- name
+  - : The function name.
+- param
+  - : The name of a formal parameter for the function. For the parameters' syntax, see the Functions reference.
+- statements
+  - : The statements comprising the body of the function.
+
+Description
+
+An async function* declaration creates an AsyncGeneratorFunction object. Each time when an async generator function is called, it returns a new AsyncGenerator object, which conforms to the async iterator protocol. Every call to next() returns a Promise that resolves to the iterator result object.
+
+An async generator function combines the features of async functions and generator functions. You can use both the await and yield keywords within the function body. This empowers you to handle asynchronous tasks ergonomically with await, while leveraging the lazy nature of generator functions.
+
+When a promise is yielded from an async generator, the iterator result promise's eventual state will match that of the yielded promise. For example:
+
+Error: failed will be logged, because if the yielded promise rejects, the iterator result will reject as well. The value property of an async generator's resolved result will not be another promise.
+
+async function* declarations behave similarly to Statements/function declarations — they are hoisted to the top of their scope and can be called anywhere in their scope, and they can be redeclared only in certain contexts.
+
+Examples
+
+Declaring an async generator function
+
+Async generator functions always produce promises of results — even when each yield step is synchronous.
+
+Using an async generator function to read a series of files
+
+In this example, we read a series of files and only access their content when requested, using Node's fs/promises module.

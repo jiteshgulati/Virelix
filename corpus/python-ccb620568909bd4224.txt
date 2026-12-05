@@ -1,0 +1,100 @@
+Title: importlib — The implementation of import · Introduction
+Author: Python Software Foundation and documentation contributors
+Category: Software Engineering
+Tags: Software Engineering, importlib, library
+Source: https://docs.python.org/3.11/library/importlib.html#introduction
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+The purpose of the importlib package is three-fold.
+
+One is to provide the
+implementation of the import statement (and thus, by extension, the
+__import__() function) in Python source code. This provides an
+implementation of import which is portable to any Python
+interpreter. This also provides an implementation which is easier to
+comprehend than one implemented in a programming language other than Python.
+
+Two, the components to implement import are exposed in this
+package, making it easier for users to create their own custom objects (known
+generically as an importer) to participate in the import process.
+
+Three, the package contains modules exposing additional functionality for
+managing aspects of Python packages:
+
+-
+
+importlib.metadata presents access to metadata from third-party
+distributions.
+
+-
+
+importlib.resources provides routines for accessing non-code
+“resources” from Python packages.
+
+See also
+
+The import statement
+
+The language reference for the import statement.
+
+Packages specification
+
+Original specification of packages. Some semantics have changed since
+the writing of this document (e.g. redirecting based on None
+in sys.modules).
+
+The __import__() function
+
+The import statement is syntactic sugar for this function.
+
+The initialization of the sys.path module search path
+
+The initialization of sys.path.
+
+PEP 235
+
+Import on Case-Insensitive Platforms
+
+PEP 263
+
+Defining Python Source Code Encodings
+
+PEP 302
+
+New Import Hooks
+
+PEP 328
+
+Imports: Multi-Line and Absolute/Relative
+
+PEP 366
+
+Main module explicit relative imports
+
+PEP 420
+
+Implicit namespace packages
+
+PEP 451
+
+A ModuleSpec Type for the Import System
+
+PEP 488
+
+Elimination of PYO files
+
+PEP 489
+
+Multi-phase extension module initialization
+
+PEP 552
+
+Deterministic pycs
+
+PEP 3120
+
+Using UTF-8 as the Default Source Encoding
+
+PEP 3147
+
+PYC Repository Directories

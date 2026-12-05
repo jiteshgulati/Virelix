@@ -1,0 +1,14 @@
+Title: Balking pattern
+Author: Wikipedia contributors
+Category: Distributed Systems
+Tags: Distributed Systems
+Source: https://en.wikipedia.org/wiki/Balking_pattern
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-09
+---
+The balking pattern is a software design pattern that only executes an action on an object when the object is in a particular  state. For example, if an object reads ZIP files and a calling method invokes a get method on the object when the ZIP file is not open, the object would "balk" at the request.  In the Java programming language, for example, an IllegalStateException might be thrown under these circumstances. In C# it would be InvalidOperationException.
+There are some specialists in this field who consider balking more of an anti-pattern than a design pattern.  If an object cannot support its API, it should either limit the API so that the offending call is not available, or so that the call can be made without limitation. It should:
+
+Be created in a "sane state";
+not make itself available until it is in a sane state;
+become a facade and answer back an object that is in a sane state.

@@ -1,0 +1,13 @@
+Title: European Processor Initiative
+Author: Wikipedia contributors
+Category: Computer Architecture
+Tags: Computer Architecture
+Source: https://en.wikipedia.org/wiki/European_Processor_Initiative
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-09-04
+---
+European Processor Initiative (EPI) was a strategic European project aiming to design and implement a roadmap for a new family of low-power European processors and accelerators for extreme scale computing, high-performance (HPC), Big Data, Edge and a range of emerging applications including AI and automotive.
+The EPI project was divided into two phases, often referred to as Phase1/SGA1 and Phase2/SGA2 referencing the Specific Grant Agreement legal framework. The first phase was implemented under the European Commission program Horizon 2020 (SGA1: 826647) from December 2018 to December 2021. The second phase was implemented following a EuroHPC Joint Undertaking call (H2020-JTI-EuroHPC-2020-02) by EuroHPC under Specific Grant Agreement No 101036168 (EPI SGA2), from January 2022 to March 2026. The project was co-funded by the European Union, partners’ Member States and Financing Authorities, and by internal partners’ funding.
+The Core EPI objectives were the development of European microprocessors and accelerators to support European technological autonomy and sovereignty that will serve as central components of future European supercomputers to tackle societal challenges and boost innovation and the digital transformation of the European economy and science and compete on the global HPC market.
+In the second phase, the specific focus was to finalize the development of the first generation of low-power microprocessor units and accelerators to target the European Exascale machines, start developing the second generation, and ensure paths for industrialization and commercialization of these technologies.
+The project was concluded in 2026 with some significant outcomes.

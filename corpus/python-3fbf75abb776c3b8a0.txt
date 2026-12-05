@@ -1,0 +1,83 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · How to convert SQLite values to custom Python types
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#how-to-convert-sqlite-values-to-custom-python-types
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Writing an adapter lets you convert from custom Python types to SQLite
+values.
+To be able to convert from SQLite values to custom Python types,
+we use converters.
+
+Let’s go back to the Point class. We stored the x and y coordinates
+separated via semicolons as strings in SQLite.
+
+First, we’ll define a converter function that accepts the string as a parameter
+and constructs a Point object from it.
+
+Note
+
+Converter functions are always passed a bytes object,
+no matter the underlying SQLite data type.
+
+def convert_point(s):
+    x, y = map(float, s.split(b";"))
+    return Point(x, y)
+
+We now need to tell sqlite3 when it should convert a given SQLite value.
+This is done when connecting to a database, using the detect_types parameter
+of connect(). There are three options:
+
+-
+
+Implicit: set detect_types to PARSE_DECLTYPES
+
+-
+
+Explicit: set detect_types to PARSE_COLNAMES
+
+-
+
+Both: set detect_types to
+sqlite3.PARSE_DECLTYPES | sqlite3.PARSE_COLNAMES.
+Column names take precedence over declared types.
+
+The following example illustrates the implicit and explicit approaches:
+
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __repr__(self):
+        return f"Point({self.x}, {self.y})"
+
+def adapt_point(point):
+    return f"{point.x};{point.y}"
+
+def convert_point(s):
+    x, y = list(map(float, s.split(b";")))
+    return Point(x, y)
+
+# Register the adapter and converter
+sqlite3.register_adapter(Point, adapt_point)
+sqlite3.register_converter("point", convert_point)
+
+# 1) Parse using declared types
+p = Point(4.0, -3.2)
+con = sqlite3.connect(":memory:", detect_types=sqlite3.PARSE_DECLTYPES)
+cur = con.execute("CREATE TABLE test(p point)")
+
+cur.execute("INSERT INTO test(p) VALUES(?)", (p,))
+cur.execute("SELECT p FROM test")
+print("with declared types:", cur.fetchone()[0])
+cur.close()
+con.close()
+
+# 2) Parse using column names
+con = sqlite3.connect(":memory:", detect_types=sqlite3.PARSE_COLNAMES)
+cur = con.execute("CREATE TABLE test(p)")
+
+cur.execute("INSERT INTO test(p) VALUES(?)", (p,))
+cur.execute('SELECT p AS "p [point]" FROM test')
+print("with column names:", cur.fetchone()[0])

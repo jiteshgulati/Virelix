@@ -1,0 +1,51 @@
+Title: CSS nesting at-rules
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting/At-rules
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Any at-rule whose body contains style rules can be nested inside another style rule using CSS nesting. Style rules nested inside at-rules take their nesting selector definition from the nearest ancestor style rule. Properties can be directly included inside a nested at-rule, acting as if they were nested in a & {...} block.
+
+at-rules that can be nested
+
+-
+-
+-
+-
+-
+-
+
+Examples
+
+Nesting @media at-rule
+
+In this example we see three blocks of CSS. The first one shows how to write typical at-rule nesting, the second is an expanded way of writing the nesting as the browser parses it, and the third one shows the non-nested equivalent.
+
+Nested CSS
+
+Expanded nested CSS
+
+Non-nested equivalent
+
+Multiple nested @media at-rules
+
+At-rules can be nested within other at-rules. Below you can see an example of this, and how it would be written without nesting.
+
+Nested at-rules
+
+Non-nested equivalent
+
+Nesting Cascade Layers (@layer)
+
+Cascade Layers can be nested to create child-layers. These are joined with a . (dot).
+
+Defining the parent & child layers
+
+We start by defining the named cascade layers, prior to using them, without any style assignments.
+
+Assigning rules to layers with nesting
+
+Here the .foo selector assigns its rules to the base @layer. The nested support @layer creates the base.support sub-layer, and the & nesting selector is used to create the rules for the .foo .bar selector.
+
+Equivalent without nesting

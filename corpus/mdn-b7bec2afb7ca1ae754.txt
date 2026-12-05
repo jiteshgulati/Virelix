@@ -1,0 +1,15 @@
+Title: Common media types
+Author: Mozilla Contributors
+Category: HTTP
+Tags: HTTP, http
+Source: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types/Common_types
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+This topic lists the most common MIME types with corresponding document types, ordered by their common extensions.
+
+The following two important MIME types are the default types:
+
+- text/plain is the default value for textual files. A textual file should be human-readable and must not contain binary data.
+- application/octet-stream is the default value for all other cases. An unknown file type should use this type. When navigating to a resource served with this type, browsers generally download it instead of displaying it as a page, to avoid executing scripts in the serving site's origin. However, such resources may still be used in other contexts, including being executed as JavaScript when referenced by a classic script element—to prevent such behavior, send X-Content-Type-Options: nosniff.
+
+IANA is the official registry of MIME media types and maintains a list of all the official MIME types. This table lists important MIME types for the Web:

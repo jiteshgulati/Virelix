@@ -1,0 +1,33 @@
+Title: FileSystemSyncAccessHandle: close() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle/close
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The close() method of the
+FileSystemSyncAccessHandle interface closes an open synchronous file handle, disabling any further operations on it and releasing the exclusive lock previously put on the file associated with the file handle.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+None ().
+
+Exceptions
+
+None.
+
+Examples
+
+The following asynchronous event handler function is contained inside a Web Worker. On receiving a message from the main thread it:
+
+- Creates a synchronous file access handle.
+- Gets the size of the file and creates an ArrayBuffer to contain it.
+- Reads the file contents into the buffer.
+- Encodes the message and writes it to the end of the file.
+- Persists the changes to disk and closes the access handle.

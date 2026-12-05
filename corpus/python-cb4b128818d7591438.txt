@@ -1,0 +1,35 @@
+Title: csv — CSV File Reading and Writing · Reader Objects
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, csv, library
+Source: https://docs.python.org/3.11/library/csv.html#reader-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Reader objects (DictReader instances and objects returned by the
+reader() function) have the following public methods:
+
+csvreader.__next__()
+
+Return the next row of the reader’s iterable object as a list (if the object
+was returned from reader()) or a dict (if it is a DictReader
+instance), parsed according to the current Dialect.  Usually you
+should call this as next(reader).
+
+Reader objects have the following public attributes:
+
+csvreader.dialect
+
+A read-only description of the dialect in use by the parser.
+
+csvreader.line_num
+
+The number of lines read from the source iterator. This is not the same as the
+number of records returned, as records can span multiple lines.
+
+DictReader objects have the following public attribute:
+
+DictReader.fieldnames
+
+If not passed as a parameter when creating the object, this attribute is
+initialized upon first access or when the first record is read from the
+file.

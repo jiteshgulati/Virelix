@@ -1,0 +1,10 @@
+Title: Bodystorming
+Author: Wikipedia contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI
+Source: https://en.wikipedia.org/wiki/Bodystorming
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-11
+---
+Bodystorming is a technique sometimes used in interaction design or as a creativity technique. It has also been cited as catalyzing scientific research when used as a modeling tool.
+The idea is to imagine what it would be like if the product existed, and act as though it exists, ideally in the place it would be used. It is going through an idea with improvised artifacts and physical activities to envision a solution. This user experience design (UXD) technique is ideal to design physical spaces (e.g. the interior design of a shop) but can also be used to design physical products or software.

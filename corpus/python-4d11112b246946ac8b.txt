@@ -1,0 +1,40 @@
+Title: socket — Low-level networking interface
+Author: Python Software Foundation and documentation contributors
+Category: Computer Networks
+Tags: Computer Networks, socket, library
+Source: https://docs.python.org/3.11/library/socket.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/socket.py
+
+This module provides access to the BSD socket interface. It is available on
+all modern Unix systems, Windows, MacOS, and probably additional platforms.
+
+Note
+
+Some behavior may be platform dependent, since calls are made to the operating
+system socket APIs.
+
+Availability: not Emscripten, not WASI.
+
+This module does not work or is not available on WebAssembly platforms
+wasm32-emscripten and wasm32-wasi. See
+WebAssembly platforms for more information.
+
+The Python interface is a straightforward transliteration of the Unix system
+call and library interface for sockets to Python’s object-oriented style: the
+socket() function returns a socket object whose methods implement
+the various socket system calls.  Parameter types are somewhat higher-level than
+in the C interface: as with read() and write() operations on Python
+files, buffer allocation on receive operations is automatic, and buffer length
+is implicit on send operations.
+
+See also
+
+Module socketserver
+
+Classes that simplify writing network servers.
+
+Module ssl
+
+A TLS/SSL wrapper for socket objects.

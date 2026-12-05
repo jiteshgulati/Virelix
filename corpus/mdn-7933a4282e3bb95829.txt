@@ -1,0 +1,63 @@
+Title: Array.prototype.concat()
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The concat() method of Array instances is used to merge two or more arrays.
+This method does not change the existing arrays, but instead returns a new array.
+
+Syntax
+
+Parameters
+
+- value1, …, valueN
+  - : Arrays and/or values to concatenate into a new array. If all
+    valueN parameters are omitted, concat returns a
+    shallow copy of the existing array on which it is called. See the description below
+    for more details.
+
+Return value
+
+A new Array instance.
+
+Description
+
+The concat method creates a new array. The array will first be populated by the elements in the object on which it is called. Then, for each argument, its value will be concatenated into the array — for normal objects or primitives, the argument itself will become an element of the final array; for arrays or array-like objects with the property Symbol.isConcatSpreadable set to a truthy value, each element of the argument will be independently added to the final array. The concat method does not recurse into nested array arguments.
+
+The concat() method is a copying method. It does not alter this or any of the arrays provided as arguments but instead returns a shallow copy that contains the same elements as the ones from the original arrays.
+
+The concat() method preserves empty slots if any of the source arrays is sparse.
+
+The concat() method is generic. The this value is treated in the same way as the other arguments (except it will be converted to an object first), which means plain objects will be directly prepended to the resulting array, while array-like objects with truthy [Symbol.isConcatSpreadable] will be spread into the resulting array.
+
+Examples
+
+Concatenating two arrays
+
+The following code concatenates two arrays:
+
+Concatenating three arrays
+
+The following code concatenates three arrays:
+
+Concatenating values to an array
+
+The following code concatenates three values to an array:
+
+Concatenating nested arrays
+
+The following code concatenates nested arrays and demonstrates retention of references:
+
+Concatenating array-like objects with Symbol.isConcatSpreadable
+
+concat does not treat all array-like objects as arrays by default — only if Symbol.isConcatSpreadable is set to a truthy value (e.g., true).
+
+Using concat() on sparse arrays
+
+If any of the source arrays is sparse, the resulting array will also be sparse:
+
+Calling concat() on non-array objects
+
+If the this value is not an array, it is converted to an object and then treated in the same way as the arguments for concat(). In this case the return value is always a plain new array.

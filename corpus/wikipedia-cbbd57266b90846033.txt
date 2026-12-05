@@ -1,0 +1,12 @@
+Title: AI anthropomorphism
+Author: Wikipedia contributors
+Category: Artificial Intelligence
+Tags: Artificial Intelligence
+Source: https://en.wikipedia.org/wiki/AI_anthropomorphism
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-12-03
+---
+AI anthropomorphism is the attribution of human-like feelings, mental states, and behavioral characteristics to artificial intelligence systems. Factors related to the user of the AI – such as culture, age, education, gender, and personality traits – are also important determinants of the strength of anthropomorphic effects.
+Since the earliest days of AI development, humans have interpreted machine outputs through anthropomorphic frameworks, but the recent emergence of generative AI has amplified these tendencies. Terms such as learning, understanding, reasoning, thinking, hallucinating and planning are frequently used in AI research to describe capabilities of AI systems, without necessarily implying consciousness, sentience, human-like cognition, or understanding in a stronger philosophical sense.
+In research and engineering, there is a distinction between anthropomorphism and anthropomorphic design. The former is an innate human tendency toward non-human entities. The latter is the scientific community or commercial effort to “design anthropomorphism”. Such a design can involve the manipulation of cues, including AI appearance, behaviour and language. Contemporary AI systems today can generate extremely human-like outputs and are often designed specifically to do so, meaning that their anthropomorphic effects can be especially powerful.
+In some cases, anthropomorphism is accompanied with explicit beliefs that AI systems are capable of empathy, goodwill, understanding, or consciousness.

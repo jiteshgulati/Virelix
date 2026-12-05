@@ -1,0 +1,15 @@
+Title: IntersectionObserverEntry: boundingClientRect property
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserverEntry/boundingClientRect
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The boundingClientRect read-only property of the IntersectionObserverEntry interface returns a DOMRectReadOnly which in essence describes a rectangle describing the smallest rectangle that contains the entire target element.
+
+Value
+
+A DOMRectReadOnly which describes the smallest rectangle that contains every part of the target element whose intersection change is being described.
+This value is obtained using the same algorithm as Element.getBoundingClientRect(), so refer to that article for details on precisely what is done to obtain this rectangle and what is and is not included within its bounds.
+
+In the general case, however, it's safe to think of this as the bounds rectangle of the target element.

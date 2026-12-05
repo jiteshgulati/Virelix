@@ -1,0 +1,117 @@
+Title: zipfile — Work with ZIP archives
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, zipfile, library
+Source: https://docs.python.org/3.11/library/zipfile.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/zipfile.py
+
+The ZIP file format is a common archive and compression standard. This module
+provides tools to create, read, write, append, and list a ZIP file.  Any
+advanced use of this module will require an understanding of the format, as
+defined in PKZIP Application Note.
+
+This module does not currently handle multi-disk ZIP files.
+It can handle ZIP files that use the ZIP64 extensions
+(that is ZIP files that are more than 4 GiB in size).  It supports
+decryption of encrypted files in ZIP archives, but it currently cannot
+create an encrypted file.  Decryption is extremely slow as it is
+implemented in native Python rather than C.
+
+The module defines the following items:
+
+exception zipfile.BadZipFile
+
+The error raised for bad ZIP files.
+
+New in version 3.2.
+
+exception zipfile.BadZipfile
+
+Alias of BadZipFile, for compatibility with older Python versions.
+
+Deprecated since version 3.2.
+
+exception zipfile.LargeZipFile
+
+The error raised when a ZIP file would require ZIP64 functionality but that has
+not been enabled.
+
+class zipfile.ZipFile
+
+The class for reading and writing ZIP files.  See section
+ZipFile Objects for constructor details.
+
+class zipfile.Path
+
+Class that implements a subset of the interface provided by
+pathlib.Path, including the full
+importlib.resources.abc.Traversable interface.
+
+New in version 3.8.
+
+class zipfile.PyZipFile
+
+Class for creating ZIP archives containing Python libraries.
+
+class zipfile.ZipInfo(filename='NoName', date_time=(1980, 1, 1, 0, 0, 0))
+
+Class used to represent information about a member of an archive. Instances
+of this class are returned by the getinfo() and infolist()
+methods of ZipFile objects.  Most users of the zipfile module
+will not need to create these, but only use those created by this
+module. filename should be the full name of the archive member, and
+date_time should be a tuple containing six fields which describe the time
+of the last modification to the file; the fields are described in section
+ZipInfo Objects.
+
+zipfile.is_zipfile(filename)
+
+Returns True if filename is a valid ZIP file based on its magic number,
+otherwise returns False.  filename may be a file or file-like object too.
+
+Changed in version 3.1: Support for file and file-like objects.
+
+zipfile.ZIP_STORED
+
+The numeric constant for an uncompressed archive member.
+
+zipfile.ZIP_DEFLATED
+
+The numeric constant for the usual ZIP compression method.  This requires the
+zlib module.
+
+zipfile.ZIP_BZIP2
+
+The numeric constant for the BZIP2 compression method.  This requires the
+bz2 module.
+
+New in version 3.3.
+
+zipfile.ZIP_LZMA
+
+The numeric constant for the LZMA compression method.  This requires the
+lzma module.
+
+New in version 3.3.
+
+Note
+
+The ZIP file format specification has included support for bzip2 compression
+since 2001, and for LZMA compression since 2006. However, some tools
+(including older Python releases) do not support these compression
+methods, and may either refuse to process the ZIP file altogether,
+or fail to extract individual files.
+
+See also
+
+PKZIP Application Note
+
+Documentation on the ZIP file format by Phil Katz, the creator of the format and
+algorithms used.
+
+Info-ZIP Home Page
+
+Information about the Info-ZIP project’s ZIP archive programs and development
+libraries.

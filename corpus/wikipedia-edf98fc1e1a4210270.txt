@@ -1,0 +1,11 @@
+Title: Attack patterns
+Author: Wikipedia contributors
+Category: Software Engineering
+Tags: Software Engineering
+Source: https://en.wikipedia.org/wiki/Attack_patterns
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-06-15
+---
+In computer science, attack patterns are a group of rigorous methods for finding bugs or errors in code related to computer security.
+Attack patterns are often used for testing purposes and are very important for ensuring that potential vulnerabilities are prevented.  The attack patterns themselves can be used to highlight areas which need to be considered for security hardening in a software application. They also provide, either physically or in reference, the common solution pattern for preventing the attack.  Such a practice can be termed defensive coding patterns.
+Attack patterns define a series of repeatable steps that can be applied to simulate an attack against the security of a system.

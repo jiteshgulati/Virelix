@@ -1,0 +1,37 @@
+Title: CSS round display
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Round_display
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS round display module defines CSS extensions to support a round display, such as wrist-watches, to help developers build web pages suitable for those devices.
+
+Reference
+
+Properties
+
+The CSS round display module introduces the border-boundary and shape-inside properties. Currently, no browsers support these features.
+
+At-rules and descriptors
+
+- @media/shape (@media feature)
+
+Guides
+
+- Using media queries
+  - : Introduces media queries, their syntax, and the operators and media features used to construct media query expressions.
+
+- Overview of CSS Shapes
+  - : Defines basic shapes and how to debug them with developer tools.
+
+- Using environment variables
+  - : Overview of what environment variables are, browser defined environment variables, and how to use the env() function.
+
+Related concepts
+
+- @media at-rule
+- offset-distance property
+- offset-path property
+- offset-position property
+- viewport-fit value for meta content attribute

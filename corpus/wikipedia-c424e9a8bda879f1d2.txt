@@ -1,0 +1,13 @@
+Title: Amnesiac flooding
+Author: Wikipedia contributors
+Category: Distributed Systems
+Tags: Distributed Systems
+Source: https://en.wikipedia.org/wiki/Amnesiac_flooding
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2024-07-28
+---
+In distributed computing amnesic flooding is a stateless distributed flooding algorithm that can be implemented as a broadcast protocol in synchronous distributed networks without the need to store messages or flags between communication rounds. The algorithm is simple:
+When a node receives a message, it forwards it to all of its neighbours it did not receive the message from. To initiate a broadcast on a network, a node simply sends the message to all of its neighbours.
+The algorithm has been shown to terminate when the message begins at any subset of the network nodes  or any sequence thereof.
+For I⊆V a subset of the nodes of a graph G, then t(I) the time until an amnesiac flood terminates when started from I is known to obey the following bounds: t(I)=e(I) if G is I-bipartite and e(I)<t(I)≤e(I)+d(G)+1 if it is not, where e(I) is the eccentricity of I and d(G) is the diameter. A graph is I-bipartite, if the quotient graph of G with I contracted to a single node is bipartite. This termination time is optimal for I-bipartite graphs and is asymptotically optimal for single node initialisation on non-bipartite graphs.
+This termination is robust with respect to the loss of edges and nodes, however it fails with delays on edges or the addition of new edges.

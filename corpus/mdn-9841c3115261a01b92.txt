@@ -1,0 +1,60 @@
+Title: CanvasRenderingContext2D: arc() method
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/arc
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The
+CanvasRenderingContext2D.arc()
+method of the Canvas 2D API adds a circular arc to the current sub-path.
+
+Syntax
+
+The arc() method creates a circular arc centered at (x, y)
+with a radius of radius. The path starts at startAngle, ends
+at endAngle, and travels in the direction given by
+counterclockwise (defaulting to clockwise).
+
+Parameters
+
+- x
+  - : The horizontal coordinate of the arc's center.
+- y
+  - : The vertical coordinate of the arc's center.
+- radius
+  - : The arc's radius. Must be positive.
+- startAngle
+  - : The angle at which the arc starts in radians, measured from the positive x-axis.
+- endAngle
+  - : The angle at which the arc ends in radians, measured from the positive x-axis.
+- counterclockwise
+  - : An optional boolean value. If true, draws the arc
+    counter-clockwise between the start and end angles. The default is false
+    (clockwise).
+
+Return value
+
+None (undefined).
+
+Examples
+
+Drawing a full circle
+
+This example draws a complete circle with the arc() method.
+
+HTML
+
+JavaScript
+
+The arc is given an x-coordinate of 100, a y-coordinate of 75, and a radius of 50. To
+make a full circle, the arc begins at an angle of 0 radians (0°), and
+ends at an angle of 2π radians (360°).
+
+Result
+
+Different shapes demonstrated
+
+This example draws various shapes to show what is possible with arc().
+
+Result

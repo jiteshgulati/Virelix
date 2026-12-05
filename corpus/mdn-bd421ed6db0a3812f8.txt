@@ -1,0 +1,36 @@
+Title: DOMPointReadOnly: DOMPointReadOnly() constructor
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/DOMPointReadOnly/DOMPointReadOnly
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The DOMPointReadOnly()
+constructor returns a new DOMPointReadOnly object representing a point
+in 2D or 3D space, optionally with perspective, whose values cannot be altered by
+script code.
+
+Syntax
+
+Parameters
+
+- x
+  - : The value of the horizontal coordinate, x, as a floating point number. The default
+    value is 0.
+- y
+  - : The value of the vertical coordinate, y, as a floating point number. The default
+    value is 0.
+- z
+  - : The value of the depth coordinate, z, as a floating point number. The default value
+    is 0.
+- w
+  - : The value of the perspective, w, as a floating point number. The default is 1.
+
+Return value
+
+A new DOMPointReadOnly object representing the specified location in
+space.
+
+Examples
+
+The following code demonstrates creating both 2D and 3D points.

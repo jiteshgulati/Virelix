@@ -1,0 +1,31 @@
+Title: FileSystemObserver: FileSystemObserver() constructor
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemObserver/FileSystemObserver
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The FileSystemObserver() constructor creates a new FileSystemObserver object instance.
+
+Syntax
+
+Parameters
+
+- callback
+  - : A user-defined callback function that will be called when the observer has observed a change in the file system entry it has been asked to observe (via FileSystemObserver.observe()). The callback function will be passed the following two parameters:
+    - records
+      - : An array of FileSystemChangeRecord objects that contain details of all the observed changes.
+    - observer
+      - : A reference to the current FileSystemObserver object, which is made available in case, for example, you want to stop observations after the current records have been received using the  method.
+
+Return value
+
+A new FileSystemObserver object.
+
+Examples
+
+Initializing a FileSystemObserver
+
+Before you can start observing file or directory changes, you need to initialize a FileSystemObserver to handle the observations:
+
+The callback function body can be specified to return and process file change observations in any way you want:

@@ -1,0 +1,42 @@
+Title: SpeechRecognitionErrorEvent: error property
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognitionErrorEvent/error
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The error read-only property of the
+SpeechRecognitionErrorEvent interface returns the type of error raised.
+
+Value
+
+An enumerated value representing the type of error. Possible values include:
+
+- aborted
+  - : Speech input was aborted in some manner, perhaps by some user-agent-specific
+    behavior like a button the user can press to cancel speech input.
+- audio-capture
+  - : Audio capture failed.
+- bad-grammar
+  - : There was an error in the speech recognition grammar or semantic tags, or the chosen
+    grammar format or semantic tag format was unsupported.
+- language-not-supported
+  - : The user agent does not support the language specified in the SpeechRecognition.lang property of the SpeechRecognition object.
+    The set of supported languages is browser-dependent.
+    You can check whether a language is supported before starting recognition by using the SpeechRecognition.available_static method.
+- network
+  - : Network communication required for completing the recognition failed.
+- no-speech
+  - : No speech was detected.
+- not-allowed
+  - : The user agent disallowed any speech input from occurring for reasons of security,
+    privacy or user preference.
+- phrases-not-supported
+  - : The speech recognition model does not support SpeechRecognition.phrases for contextual biasing.
+- service-not-allowed
+  - : The user agent disallowed the requested speech recognition service, either because
+    the user agent doesn't support it or because of reasons of security, privacy or user
+    preference. In this case it would allow another more suitable speech recognition
+    service to be used instead.
+
+Examples

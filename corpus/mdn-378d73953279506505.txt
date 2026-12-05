@@ -1,0 +1,24 @@
+Title: debugger
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The debugger statement invokes any available debugging
+functionality, such as setting a breakpoint. If no debugging functionality is available,
+this statement has no effect.
+
+Syntax
+
+Examples
+
+Using the debugger statement
+
+The following example shows code where a debugger statement has been
+inserted, to invoke a debugger (if one exists) when the function is called.
+
+When the debugger is invoked, execution is paused at the debugger
+statement. It is like a breakpoint in the script source.
+
+A browser with developer tools open to the debugger panel showing how execution is paused at the debugger statement to allow close inspection of variables, scopes, events, etc.

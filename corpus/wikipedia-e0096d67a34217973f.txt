@@ -1,0 +1,16 @@
+Title: Domain relational calculus
+Author: Wikipedia contributors
+Category: Databases
+Tags: Databases
+Source: https://en.wikipedia.org/wiki/Domain_relational_calculus
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2025-10-21
+---
+In computer science, domain relational calculus (DRC) is a calculus that was introduced by Michel Lacroix and Alain Pirotte as a declarative database query language for the relational data model.
+In DRC, queries have the form:
+
+{⟨X1,X2,....,Xn⟩∣p(⟨X1,X2,....,Xn⟩)}
+where each Xi is either a domain variable or constant, and p(⟨X1,X2,....,Xn⟩) denotes a DRC formula.  The result of the query is the set of tuples X1 to Xn that make the DRC formula true.
+This language uses the same operators as tuple calculus,
+the logical connectives ∧ (and), ∨ (or) and ¬ (not). The existential quantifier (∃) and the universal quantifier (∀) can be used to bind the variables.
+Its computational expressiveness is equivalent to that of relational algebra.

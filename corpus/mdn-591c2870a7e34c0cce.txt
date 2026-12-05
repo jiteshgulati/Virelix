@@ -1,0 +1,26 @@
+Title: `containertiming` HTML global attribute
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/containertiming
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The containertiming global attribute marks an element as a _container root_, for which PerformanceContainerTiming entries can be observed by PerformanceObserver objects using the "container" type.
+
+Any paints to new areas inside the container root's subtree contribute to the container's timing (content painted inside the container root itself is excluded, as are repaints to already painted areas).
+Timing entries are reported only until the user scrolls or interacts with the page.
+Descendant subtrees can be excluded from a container's timing using the containertimingignore attribute.
+For more details, see the PerformanceContainerTiming interface.
+
+In the DOM, this attribute is reflected as HTMLElement.containerTiming.
+
+Value
+
+A string that identifies the container.
+This is returned in PerformanceContainerTiming.identifier.
+
+Examples
+
+Marking a container root
+
+This example marks two elements as container roots, identified as "hero" and "product-list".

@@ -1,0 +1,28 @@
+Title: VideoPlaybackQuality: corruptedVideoFrames property
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/VideoPlaybackQuality/corruptedVideoFrames
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The VideoPlaybackQuality interface's read-only
+corruptedVideoFrames property the number of corrupted
+video frames that have been received since the video element was
+last loaded or reloaded.
+
+Value
+
+The number of corrupted video frames that have been received since the
+video element was last loaded or reloaded.
+
+It is up to the user agent to determine whether or not to display a
+corrupted video frame. If a corrupted frame is dropped, then both
+corruptedVideoFrames and
+VideoPlaybackQuality.droppedVideoFrames are
+incremented.
+
+Examples
+
+This example determines the percentage of frames which have been corrupted, and if the
+value is greater than 5%, calls a function called downgradeVideo() that
+would be implemented to switch to a different video that might tax the network less.

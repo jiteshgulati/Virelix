@@ -1,0 +1,35 @@
+Title: WebGL2RenderingContext: beginQuery() method
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/WebGL2RenderingContext/beginQuery
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The WebGL2RenderingContext.beginQuery() method of the WebGL 2 API starts an asynchronous query. The
+target parameter indicates which kind of query to begin.
+
+Syntax
+
+Parameters
+
+- target
+  - : A WebGL_API/Types specifying the target of the query. Possible values:
+    - gl.ANY_SAMPLES_PASSED
+      - : Specifies an occlusion query: these queries
+        detect whether an object is visible (whether the scoped drawing commands pass the
+        depth test and if so, how many samples pass).
+    - gl.ANY_SAMPLES_PASSED_CONSERVATIVE
+      - : Same as above, but less
+        accurate and faster version.
+    - gl.TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN
+      - : Number of primitives that
+        are written to transform feedback buffers.
+
+- query
+  - : A WebGLQuery object for which to start the querying.
+
+Return value
+
+None (undefined).
+
+Examples

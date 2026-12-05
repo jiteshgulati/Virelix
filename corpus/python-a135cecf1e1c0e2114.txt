@@ -1,0 +1,134 @@
+Title: pathlib — Object-oriented filesystem paths · Correspondence to tools in the os module
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, pathlib, library
+Source: https://docs.python.org/3.11/library/pathlib.html#correspondence-to-tools-in-the-os-module
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Below is a table mapping various os functions to their corresponding
+PurePath/Path equivalent.
+
+Note
+
+Not all pairs of functions/methods below are equivalent. Some of them,
+despite having some overlapping use-cases, have different semantics. They
+include os.path.abspath() and Path.absolute(),
+os.path.relpath() and PurePath.relative_to().
+
+os and os.path
+
+pathlib
+
+os.path.abspath()
+
+Path.absolute() [1]
+
+os.path.realpath()
+
+Path.resolve()
+
+os.chmod()
+
+Path.chmod()
+
+os.mkdir()
+
+Path.mkdir()
+
+os.makedirs()
+
+Path.mkdir()
+
+os.rename()
+
+Path.rename()
+
+os.replace()
+
+Path.replace()
+
+os.rmdir()
+
+Path.rmdir()
+
+os.remove(), os.unlink()
+
+Path.unlink()
+
+os.getcwd()
+
+Path.cwd()
+
+os.path.exists()
+
+Path.exists()
+
+os.path.expanduser()
+
+Path.expanduser() and
+Path.home()
+
+os.listdir()
+
+Path.iterdir()
+
+os.path.isdir()
+
+Path.is_dir()
+
+os.path.isfile()
+
+Path.is_file()
+
+os.path.islink()
+
+Path.is_symlink()
+
+os.link()
+
+Path.hardlink_to()
+
+os.symlink()
+
+Path.symlink_to()
+
+os.readlink()
+
+Path.readlink()
+
+os.path.relpath()
+
+PurePath.relative_to() [2]
+
+os.stat()
+
+Path.stat(),
+Path.owner(),
+Path.group()
+
+os.path.isabs()
+
+PurePath.is_absolute()
+
+os.path.join()
+
+PurePath.joinpath()
+
+os.path.basename()
+
+PurePath.name
+
+os.path.dirname()
+
+PurePath.parent
+
+os.path.samefile()
+
+Path.samefile()
+
+os.path.splitext()
+
+PurePath.stem and
+PurePath.suffix
+
+Footnotes

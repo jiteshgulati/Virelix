@@ -1,0 +1,26 @@
+Title: 100 Continue
+Author: Mozilla Contributors
+Category: HTTP
+Tags: HTTP, http
+Source: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/100
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The HTTP 100 Continue informational response status code indicates that the initial part of a request has been received and has not yet been rejected by the server.
+The client should continue with a request or discard the 100 response if the request is already finished.
+
+When a request has an Expect header, the 100 Continue response indicates that the server is ready or capable of receiving the request content.
+Waiting for a 100 Continue response can be helpful if a client anticipates that an error is likely, for example, when sending state-changing operations without previously verified authentication credentials.
+
+Status
+
+Examples
+
+PUT request with 100 Continue
+
+The following PUT request sends information to a server about a file upload.
+The client is indicating that it will proceed with the content if it receives a 100 response to avoid sending data over the network that could result in an error like 405, 401, or 403.
+At first, the client sends headers only, including an Expect header:
+
+The server indicates that the request can proceed:
+
+The client completes the request by sending the actual data:

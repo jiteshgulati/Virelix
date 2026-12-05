@@ -1,0 +1,38 @@
+Title: Response: blob() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Response/blob
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The blob() method of the Response interface takes
+a Response stream and reads it to completion. It returns a promise that
+resolves with a Blob.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+A promise that resolves with a Blob whose data is the body's bytes and the media type is the response's Content-Type header's value.
+
+Exceptions
+
+- AbortError DOMException
+  - : The request was aborted.
+- TypeError
+  - : Thrown for one of the following reasons:
+    - The response body is disturbed or locked.
+    - There was an error decoding the body content (for example, because the Content-Encoding header is incorrect).
+
+Examples
+
+In our fetch request example (run fetch request live), we
+create a new request using the Request.Request constructor,
+then use it to fetch a JPG. When the fetch is successful, we read a Blob
+out of the response using blob(), put it into an object URL using
+URL.createObjectURL_static, and then set that URL as the source of an
+img element to display the image.

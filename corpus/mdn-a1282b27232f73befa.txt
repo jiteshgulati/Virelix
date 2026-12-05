@@ -1,0 +1,24 @@
+Title: SyntaxError: continue must be inside loop
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Bad_continue
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The JavaScript exception "continue must be inside loop" occurs when a Statements/continue statement is not inside a loop statement.
+
+Message
+
+Error type
+
+SyntaxError.
+
+What went wrong?
+
+Statements/continue statements can be used to continue a loop, and using them elsewhere is a syntax error. Alternatively, you can provide a label to the continue statement to continue any loop with that label — however, if the label does not reference a containing statement, another error SyntaxError: label not found will be thrown, and if the label references a statement that is not a loop, a syntax error is still thrown.
+
+Examples
+
+Using continue in callbacks
+
+If you want to proceed with the next iteration in a Array/forEach loop, use Statements/return instead, or convert it to a Statements/for...of loop.

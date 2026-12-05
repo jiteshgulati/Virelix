@@ -1,0 +1,90 @@
+Title: Detecting device orientation
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Device_orientation_events/Detecting_device_orientation
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Increasingly, web-enabled devices are capable of determining their orientation; that is, they can report data indicating changes to their orientation with relation to the pull of gravity. In particular, hand-held devices such as mobile phones can use this information to automatically rotate the display to remain upright, presenting a wide-screen view of the web content when the device is rotated so that its width is greater than its height.
+
+There are two JavaScript events that handle orientation information. The first one is the DeviceOrientationEvent, which is sent when the accelerometer detects a change to the orientation of the device. By receiving and processing the data reported by these orientation events, it's possible to interactively respond to rotation and elevation changes caused by the user moving the device.
+
+The second event is the DeviceMotionEvent, which is sent when a change in acceleration was added. It is different from the DeviceOrientationEvent because it is listening for changes in acceleration as opposed to orientation. Sensors that are commonly capable of detecting DeviceMotionEvent include sensors in laptops to protect moving storage devices. DeviceOrientationEvent is more commonly found in mobile devices.
+
+Requesting permission
+
+Some user agent require explicit permission from the user before accessing device orientation and motion data. In environments where this is needed, the DeviceOrientationEvent.requestPermission_static and DeviceMotionEvent.requestPermission_static static methods can be used to request this permission. Both methods return a Promise that resolves with "granted" or "denied", and both must be called from within a user gesture (such as a click event handler).
+
+Because not all user agents implement these methods, you should feature-detect them before calling. The following example shows how to request both permissions from a button click handler:
+
+Processing orientation events
+
+All you need to do in order to begin receiving orientation change is to listen to the Window.deviceorientation_event event:
+
+After registering your event listener (in this case, a JavaScript function called handleOrientation()), your listener function periodically gets called with updated orientation data.
+
+The orientation event contains four values:
+
+- DeviceOrientationEvent.absolute
+- DeviceOrientationEvent.alpha
+- DeviceOrientationEvent.beta
+- DeviceOrientationEvent.gamma
+
+The event handler function can look something like this:
+
+Orientation values explained
+
+The value reported for each axis indicates the amount of rotation around a given axis in reference to a standard coordinate frame. These are described in greater detail in the Orientation and motion data explained article which is summarized below.
+
+- The DeviceOrientationEvent.alpha value represents the motion of the device around the z axis, represented in degrees with values ranging from 0 (inclusive) to 360 (exclusive).
+- The DeviceOrientationEvent.beta value represents the motion of the device around the x axis, represented in degrees with values ranging from -180 (inclusive) to 180 (exclusive). This represents a front to back motion of the device.
+- The DeviceOrientationEvent.gamma value represents the motion of the device around the y axis, represented in degrees with values ranging from -90 (inclusive) to 90 (exclusive). This represents a left to right motion of the device.
+
+Orientation example
+
+This example will work on any browser supporting the Window.deviceorientation_event event and running on a device able to detect its orientation.
+
+So let's imagine a ball in a garden:
+
+This garden is 200 pixel wide (yes, it's a tiny one), and the ball is in the center:
+
+Now, if we move our device, the ball will move accordingly:
+
+ to open this example in a new window; because Window.deviceorientation_event doesn't work in a cross-origin iframe in all browsers.
+
+Processing motion events
+
+Motion events are handled the same way as the orientation events except that they have their own event's name: Window.devicemotion_event
+
+What's really changed are the information provided within the DeviceMotionEvent object passed as a parameter of the event listener (handleMotion() in our example).
+
+The motion event contains four properties:
+
+- DeviceMotionEvent.acceleration
+- DeviceMotionEvent.accelerationIncludingGravity
+- DeviceMotionEvent.rotationRate
+- DeviceMotionEvent.interval
+
+Motion values explained
+
+The DeviceMotionEvent objects provide web developers with information about the speed of changes for the device's position and orientation. The changes are provided along three axis (see Orientation and motion data explained for details).
+
+For DeviceMotionEvent.acceleration and DeviceMotionEvent.accelerationIncludingGravity, those axes correspond to the following:
+
+- x
+  - : Represents the axis from West to East
+- y
+  - : Represents the axis from South to North
+- z
+  - : Represents the axis perpendicular to the ground
+
+For DeviceMotionEvent.rotationRate, the situation is a bit different; the information corresponds to the following in each case:
+
+- alpha
+  - : Represents a rotation rate along the axis perpendicular to the screen (or keyboard for desktop).
+- beta
+  - : Represents a rotation rate along the axis going from left to right of the plane of the screen (or keyboard for desktop).
+- gamma
+  - : Represents a rotation rate along the axis going from bottom to top of the plane of the screen (or keyboard for desktop).
+
+Finally, DeviceMotionEvent.interval represents the interval of time, in milliseconds, at which data are obtained from the device.

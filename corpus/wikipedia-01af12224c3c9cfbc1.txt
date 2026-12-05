@@ -1,0 +1,11 @@
+Title: Binomial options pricing model
+Author: Wikipedia contributors
+Category: Data Structures
+Tags: Data Structures
+Source: https://en.wikipedia.org/wiki/Binomial_options_pricing_model
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-15
+---
+In finance, the binomial options pricing model (BOPM) provides a generalizable numerical method for the valuation of options. Essentially, the model uses a "discrete-time" (lattice based) model of the varying price over time of the underlying financial instrument, addressing cases where the closed-form Black–Scholes formula is wanting, which in general does not exist for the BOPM.
+The binomial model was first proposed by William Sharpe in the 1978 edition of Investments (ISBN 013504605X), and formalized by Cox, Ross and Rubinstein in 1979 and by Rendleman and Bartter in that same year.
+For binomial trees as applied to fixed income and interest rate derivatives see Lattice model (finance)  § Interest rate derivatives.

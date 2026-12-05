@@ -1,0 +1,37 @@
+Title: zipfile — Work with ZIP archives · Decompression pitfalls
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, zipfile, library
+Source: https://docs.python.org/3.11/library/zipfile.html#decompression-pitfalls
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+The extraction in zipfile module might fail due to some pitfalls listed below.
+
+From file itself
+
+Decompression may fail due to incorrect password / CRC checksum / ZIP format or
+unsupported compression method / decryption.
+
+File System limitations
+
+Exceeding limitations on different file systems can cause decompression failed.
+Such as allowable characters in the directory entries, length of the file name,
+length of the pathname, size of a single file, and number of files, etc.
+
+Resources limitations
+
+The lack of memory or disk volume would lead to decompression
+failed. For example, decompression bombs (aka ZIP bomb)
+apply to zipfile library that can cause disk volume exhaustion.
+
+Interruption
+
+Interruption during the decompression, such as pressing control-C or killing the
+decompression process may result in incomplete decompression of the archive.
+
+Default behaviors of extraction
+
+Not knowing the default extraction behaviors
+can cause unexpected decompression results.
+For example, when extracting the same archive twice,
+it overwrites files without asking.

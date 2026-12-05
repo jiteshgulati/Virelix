@@ -1,0 +1,176 @@
+Title: socket — Low-level networking interface · Creating sockets
+Author: Python Software Foundation and documentation contributors
+Category: Computer Networks
+Tags: Computer Networks, socket, library
+Source: https://docs.python.org/3.11/library/socket.html#creating-sockets
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+The following functions all create socket objects.
+
+class socket.socket(family=AF_INET, type=SOCK_STREAM, proto=0, fileno=None)
+
+Create a new socket using the given address family, socket type and protocol
+number.  The address family should be AF_INET (the default),
+AF_INET6, AF_UNIX, AF_CAN, AF_PACKET,
+or AF_RDS. The socket type should be SOCK_STREAM (the
+default), SOCK_DGRAM, SOCK_RAW or perhaps one of the other
+SOCK_ constants. The protocol number is usually zero and may be omitted
+or in the case where the address family is AF_CAN the protocol
+should be one of CAN_RAW, CAN_BCM, CAN_ISOTP or
+CAN_J1939.
+
+If fileno is specified, the values for family, type, and proto are
+auto-detected from the specified file descriptor.  Auto-detection can be
+overruled by calling the function with explicit family, type, or proto
+arguments.  This only affects how Python represents e.g. the return value
+of socket.getpeername() but not the actual OS resource.  Unlike
+socket.fromfd(), fileno will return the same socket and not a
+duplicate. This may help close a detached socket using
+socket.close().
+
+The newly created socket is non-inheritable.
+
+Raises an auditing event socket.__new__ with arguments self, family, type, protocol.
+
+Changed in version 3.3: The AF_CAN family was added.
+The AF_RDS family was added.
+
+Changed in version 3.4: The CAN_BCM protocol was added.
+
+Changed in version 3.4: The returned socket is now non-inheritable.
+
+Changed in version 3.7: The CAN_ISOTP protocol was added.
+
+Changed in version 3.7: When SOCK_NONBLOCK or SOCK_CLOEXEC
+bit flags are applied to type they are cleared, and
+socket.type will not reflect them.  They are still passed
+to the underlying system socket() call.  Therefore,
+
+sock = socket.socket(
+    socket.AF_INET,
+    socket.SOCK_STREAM | socket.SOCK_NONBLOCK)
+
+will still create a non-blocking socket on OSes that support
+SOCK_NONBLOCK, but sock.type will be set to
+socket.SOCK_STREAM.
+
+Changed in version 3.9: The CAN_J1939 protocol was added.
+
+Changed in version 3.10: The IPPROTO_MPTCP protocol was added.
+
+socket.socketpair([family[, type[, proto]]])
+
+Build a pair of connected socket objects using the given address family, socket
+type, and protocol number.  Address family, socket type, and protocol number are
+as for the socket() function above. The default family is AF_UNIX
+if defined on the platform; otherwise, the default is AF_INET.
+
+The newly created sockets are non-inheritable.
+
+Changed in version 3.2: The returned socket objects now support the whole socket API, rather
+than a subset.
+
+Changed in version 3.4: The returned sockets are now non-inheritable.
+
+Changed in version 3.5: Windows support added.
+
+socket.create_connection(address, timeout=GLOBAL_DEFAULT, source_address=None, *, all_errors=False)
+
+Connect to a TCP service listening on the internet address (a 2-tuple
+(host, port)), and return the socket object.  This is a higher-level
+function than socket.connect(): if host is a non-numeric hostname,
+it will try to resolve it for both AF_INET and AF_INET6,
+and then try to connect to all possible addresses in turn until a
+connection succeeds.  This makes it easy to write clients that are
+compatible to both IPv4 and IPv6.
+
+Passing the optional timeout parameter will set the timeout on the
+socket instance before attempting to connect.  If no timeout is
+supplied, the global default timeout setting returned by
+getdefaulttimeout() is used.
+
+If supplied, source_address must be a 2-tuple (host, port) for the
+socket to bind to as its source address before connecting.  If host or port
+are ‘’ or 0 respectively the OS default behavior will be used.
+
+When a connection cannot be created, an exception is raised. By default,
+it is the exception from the last address in the list. If all_errors
+is True, it is an ExceptionGroup containing the errors of all
+attempts.
+
+Changed in version 3.2: source_address was added.
+
+Changed in version 3.11: all_errors was added.
+
+socket.create_server(address, *, family=AF_INET, backlog=None, reuse_port=False, dualstack_ipv6=False)
+
+Convenience function which creates a TCP socket bound to address (a 2-tuple
+(host, port)) and return the socket object.
+
+family should be either AF_INET or AF_INET6.
+backlog is the queue size passed to socket.listen(); if not specified
+, a default reasonable value is chosen.
+reuse_port dictates whether to set the SO_REUSEPORT socket option.
+
+If dualstack_ipv6 is true and the platform supports it the socket will
+be able to accept both IPv4 and IPv6 connections, else it will raise
+ValueError. Most POSIX platforms and Windows are supposed to support
+this functionality.
+When this functionality is enabled the address returned by
+socket.getpeername() when an IPv4 connection occurs will be an IPv6
+address represented as an IPv4-mapped IPv6 address.
+If dualstack_ipv6 is false it will explicitly disable this functionality
+on platforms that enable it by default (e.g. Linux).
+This parameter can be used in conjunction with has_dualstack_ipv6():
+
+import socket
+
+addr = ("", 8080)  # all interfaces, port 8080
+if socket.has_dualstack_ipv6():
+    s = socket.create_server(addr, family=socket.AF_INET6, dualstack_ipv6=True)
+else:
+    s = socket.create_server(addr)
+
+Note
+
+On POSIX platforms the SO_REUSEADDR socket option is set in order to
+immediately reuse previous sockets which were bound on the same address
+and remained in TIME_WAIT state.
+
+New in version 3.8.
+
+socket.has_dualstack_ipv6()
+
+Return True if the platform supports creating a TCP socket which can
+handle both IPv4 and IPv6 connections.
+
+New in version 3.8.
+
+socket.fromfd(fd, family, type, proto=0)
+
+Duplicate the file descriptor fd (an integer as returned by a file object’s
+fileno() method) and build a socket object from the result.  Address
+family, socket type and protocol number are as for the socket() function
+above. The file descriptor should refer to a socket, but this is not checked —
+subsequent operations on the object may fail if the file descriptor is invalid.
+This function is rarely needed, but can be used to get or set socket options on
+a socket passed to a program as standard input or output (such as a server
+started by the Unix inet daemon).  The socket is assumed to be in blocking mode.
+
+The newly created socket is non-inheritable.
+
+Changed in version 3.4: The returned socket is now non-inheritable.
+
+socket.fromshare(data)
+
+Instantiate a socket from data obtained from the socket.share()
+method.  The socket is assumed to be in blocking mode.
+
+Availability: Windows.
+
+New in version 3.3.
+
+socket.SocketType
+
+This is a Python type object that represents the socket object type. It is the
+same as type(socket(...)).

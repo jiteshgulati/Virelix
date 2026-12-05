@@ -1,0 +1,31 @@
+Title: subprocess — Subprocess management · Exceptions
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, subprocess, library
+Source: https://docs.python.org/3.11/library/subprocess.html#exceptions
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Exceptions raised in the child process, before the new program has started to
+execute, will be re-raised in the parent.
+
+The most common exception raised is OSError.  This occurs, for example,
+when trying to execute a non-existent file.  Applications should prepare for
+OSError exceptions. Note that, when shell=True, OSError
+will be raised by the child only if the selected shell itself was not found.
+To determine if the shell failed to find the requested application, it is
+necessary to check the return code or output from the subprocess.
+
+A ValueError will be raised if Popen is called with invalid
+arguments.
+
+check_call() and check_output() will raise
+CalledProcessError if the called process returns a non-zero return
+code.
+
+All of the functions and methods that accept a timeout parameter, such as
+run() and Popen.communicate() will raise TimeoutExpired if
+the timeout expires before the process exits.
+
+Exceptions defined in this module all inherit from SubprocessError.
+
+New in version 3.3: The SubprocessError base class was added.

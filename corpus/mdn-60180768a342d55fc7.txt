@@ -1,0 +1,38 @@
+Title: CSS scrollbars styling
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scrollbars_styling
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS scrollbars styling module defines properties that you can use for visual styling of scrollbars. You can customize the scrollbar width as needed. You can also customize the scrollbar _track_ color (the background) and the scrollbar _thumb_ color (the draggable handle).
+
+Scrollbar styling in action
+
+This example defines a thin scrollbar with a teal thumb and lighter teal track. To see the thumb, scroll the text. After the scrollbar is visible, hover over it to see the track.
+
+Reference
+
+CSS properties
+
+- scrollbar-width
+- scrollbar-color
+
+Related concepts
+
+- overflow-block CSS property
+- overflow-inline CSS property
+- overflow-x CSS property
+- overflow-y CSS property
+- overflow CSS shorthand property
+- overflow-clip-margin CSS property
+- scrollbar-gutter CSS property
+- scroll-behavior CSS property
+- scroll-margin CSS shorthand property
+- scroll-padding CSS shorthand property
+- scroll-snap-align CSS property
+- scroll-snap-stop CSS property
+- scroll-snap-type CSS property
+- ::-webkit-scrollbar pseudo-element
+- scroll container glossary term
+- scrollbar ARIA role

@@ -1,0 +1,61 @@
+Title: constructor
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/constructor
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The constructor method is a special method of a class for creating and initializing an object instance of that class.
+
+Syntax
+
+There are some additional syntax restrictions:
+
+- A non-static class method with the non-computed name constructor cannot be a getter, setter, async, or generator.
+- A class cannot have more than one constructor method.
+
+Description
+
+A constructor enables you to provide any custom initialization that must be done before any other methods can be called on an instantiated object.
+
+If you don't provide your own constructor, then a default constructor will be supplied for you.
+If your class is a base class, the default constructor is empty:
+
+If your class is a derived class, the default constructor calls the parent constructor, passing along any arguments that were provided:
+
+That enables code like this to work:
+
+The ValidationError class doesn't need an explicit constructor, because it doesn't need to do any custom initialization.
+The default constructor then takes care of initializing the parent Error from the argument it is given.
+
+However, if you provide your own constructor, and your class derives from some parent class, then you must explicitly call the parent class constructor using super().
+For example:
+
+Using new on a class goes through the following steps:
+
+1. (If it's a derived class) The constructor body before the super() call is evaluated. This part should not access this because it's not yet initialized.
+2. (If it's a derived class) The super() call is evaluated, which initializes the parent class through the same process.
+3. The current class's fields are initialized.
+4. The constructor body after the super() call (or the entire body, if it's a base class) is evaluated.
+
+Within the constructor body, you can access the object being created through this and access the class that is called with new through new.target. Note that methods (including getters and setters) and the prototype chain are already initialized on this before the constructor is executed, so you can even access methods of the subclass from the constructor of the superclass. However, if those methods use this, the this will not have been fully initialized yet. This means reading public fields of the derived class will result in undefined, while reading private fields will result in a TypeError.
+
+The constructor method may have a return value. While the base class may return anything from its constructor, the derived class must return an object or undefined, or a TypeError will be thrown.
+
+If the parent class constructor returns an object, that object will be used as the this value on which class fields of the derived class will be defined. This trick is called "return overriding", which allows a derived class's fields (including private ones) to be defined on unrelated objects.
+
+The constructor follows normal method syntax, so parameter default values, rest parameters, etc. can all be used.
+
+The constructor must be a literal name. Computed properties cannot become constructors.
+
+Non-static async methods, generator methods, and accessors are forbidden from having the non-computed name constructor. Static and instance class fields also cannot have the non-computed name constructor. Private names cannot be called #constructor. Any non-static member with the non-computed name constructor must be a plain method.
+
+Examples
+
+Using the constructor
+
+This code snippet is taken from the classes sample (live demo).
+
+Calling super in a constructor bound to a different prototype
+
+super() calls the constructor that's the prototype of the current class. If you change the prototype of the current class itself, super() will call the constructor that's the new prototype. Changing the prototype of the current class's prototype property doesn't affect which constructor super() calls.

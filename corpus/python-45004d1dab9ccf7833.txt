@@ -1,0 +1,118 @@
+Title: time — Time access and conversions · Clock ID Constants
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, time, library
+Source: https://docs.python.org/3.11/library/time.html#clock-id-constants
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+These constants are used as parameters for clock_getres() and
+clock_gettime().
+
+time.CLOCK_BOOTTIME
+
+Identical to CLOCK_MONOTONIC, except it also includes any time that
+the system is suspended.
+
+This allows applications to get a suspend-aware monotonic  clock  without
+having to deal with the complications of CLOCK_REALTIME, which may
+have  discontinuities if the time is changed using settimeofday() or
+similar.
+
+Availability: Linux >= 2.6.39.
+
+New in version 3.7.
+
+time.CLOCK_HIGHRES
+
+The Solaris OS has a CLOCK_HIGHRES timer that attempts to use an optimal
+hardware source, and may give close to nanosecond resolution.
+CLOCK_HIGHRES is the nonadjustable, high-resolution clock.
+
+Availability: Solaris.
+
+New in version 3.3.
+
+time.CLOCK_MONOTONIC
+
+Clock that cannot be set and represents monotonic time since some unspecified
+starting point.
+
+Availability: Unix.
+
+New in version 3.3.
+
+time.CLOCK_MONOTONIC_RAW
+
+Similar to CLOCK_MONOTONIC, but provides access to a raw
+hardware-based time that is not subject to NTP adjustments.
+
+Availability: Linux >= 2.6.28, macOS >= 10.12.
+
+New in version 3.3.
+
+time.CLOCK_PROCESS_CPUTIME_ID
+
+High-resolution per-process timer from the CPU.
+
+Availability: Unix.
+
+New in version 3.3.
+
+time.CLOCK_PROF
+
+High-resolution per-process timer from the CPU.
+
+Availability: FreeBSD, NetBSD >= 7, OpenBSD.
+
+New in version 3.7.
+
+time.CLOCK_TAI
+
+International Atomic Time
+
+The system must have a current leap second table in order for this to give
+the correct answer.  PTP or NTP software can maintain a leap second table.
+
+Availability: Linux.
+
+New in version 3.9.
+
+time.CLOCK_THREAD_CPUTIME_ID
+
+Thread-specific CPU-time clock.
+
+Availability: Unix.
+
+New in version 3.3.
+
+time.CLOCK_UPTIME
+
+Time whose absolute value is the time the system has been running and not
+suspended, providing accurate uptime measurement, both absolute and
+interval.
+
+Availability: FreeBSD, OpenBSD >= 5.5.
+
+New in version 3.7.
+
+time.CLOCK_UPTIME_RAW
+
+Clock that increments monotonically, tracking the time since an arbitrary
+point, unaffected by frequency or time adjustments and not incremented while
+the system is asleep.
+
+Availability: macOS >= 10.12.
+
+New in version 3.8.
+
+The following constant is the only parameter that can be sent to
+clock_settime().
+
+time.CLOCK_REALTIME
+
+System-wide real-time clock.  Setting this clock requires appropriate
+privileges.
+
+Availability: Unix.
+
+New in version 3.3.

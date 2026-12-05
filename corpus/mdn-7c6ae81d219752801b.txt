@@ -1,0 +1,26 @@
+Title: Window: afterprint event
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Window/afterprint_event
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The afterprint event is fired after the associated document has started printing or the print preview has been closed.
+
+The Window.beforeprint_event and afterprint events allow pages to change their content before printing starts (perhaps to remove a banner, for example) and then revert those changes after printing has completed. In general, you should prefer the use of a @media print CSS at-rule, but it may be necessary to use these events in some cases.
+
+Syntax
+
+Use the event name in EventTarget/addEventListener:
+
+Alternatively, assign to the event handler property of the interface:
+
+Event type
+
+A generic Event.
+
+Examples
+
+Using addEventListener():
+
+Using the onafterprint event handler property (but note that this replaces other event listeners added using onafterprint, if any):

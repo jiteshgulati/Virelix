@@ -1,0 +1,11 @@
+Title: Mosaic effect
+Author: Wikipedia contributors
+Category: Artificial Intelligence
+Tags: Artificial Intelligence
+Source: https://en.wikipedia.org/wiki/Mosaic_effect
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-30
+---
+The mosaic effect, also called the mosaic theory, is the concept that aggregating multiple data sources can reveal sensitive or classified information that individual elements would not disclose. It originated in U.S. intelligence and national security law, where analysts warned that publicly available or unclassified fragments could, when combined, compromise operational secrecy or enable the identification of protected subjects. The concept has since shaped classification policy, especially through judicial deference in Freedom of Information Act (FOIA) cases and executive orders authorizing the withholding of information based on its cumulative impact.
+Beyond national security, the mosaic effect has become a foundational idea in privacy, scholarship and digital surveillance law. Courts, researchers, and civil liberties groups have documented how metadata, location trails, behavioral records, and seemingly anonymized datasets can be cross-referenced to re-identify individuals or infer sensitive characteristics. Legal analysts have cited the mosaic effect in challenges to government data retention, smart meter surveillance, and automatic license plate recognition systems. Related concerns appear in reproductive privacy, humanitarian aid, and religious profiling, where data recombination threatens vulnerable groups.
+In finance, the mosaic theory refers to a legal method of evaluating securities by synthesizing public and immaterial non-public information. It has also been adapted in other fields such as environmental monitoring, where satellite data mosaics can reveal patterns of deforestation or agricultural activity, and in healthcare, where complex traits like hypertension are modeled through interconnected causal factors. The term applies both to intentional analytic practices and to inadvertent data aggregation that leads to privacy breaches or security exposures.

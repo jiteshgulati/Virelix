@@ -1,0 +1,33 @@
+Title: ARIA: aria-grabbed attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-grabbed
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-grabbed state indicates an element's "grabbed" state in a drag-and-drop operation.
+
+Description
+
+Text selections, images, and links can be dragged by default. Setting the global draggable="true" attribute, part of HTML5's Drag and Drop API, with a dragstart event handler, means any DOM node can be made draggable as well.
+
+The aria-grabbed attribute was used to indicate if an element is in a "grabbed" state in a drag-and-drop operation with aria-grabbed="true" or if that the element is grabbable, but not currently grabbed with aria-grabbed="false".
+
+Setting aria-grabbed="true" indicated the element had been selected for dragging. Setting aria-grabbed="false" indicated that the element could be grabbed for a drag-and-drop operation, but is not currently grabbed.
+
+When aria-grabbed is set to true, the aria-dropeffect attribute of all potential drop targets should be updated with the type of function, or effect, will occur to the grabbed element when it is dropped. When no element is in a grabbed state, revert the aria-dropeffect attributes of all your drop targets.
+
+The aria-grabbed property is expected to be replaced by a new feature in a future version of WAI-ARIA and is considered deprecated.
+
+Values
+
+- true
+  - : The element has been selected for dragging.
+- false
+  - : The element is not currently selected for dragging, but can be made available for dragging by setting the property to true.
+- undefined (default)
+  - : The element does not support being dragged
+
+Associated roles
+
+Used in ALL roles

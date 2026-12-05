@@ -1,0 +1,31 @@
+Title: WebSocketStream: close() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/WebSocketStream/close
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The close() method of the
+WebSocketStream interface closes the WebSocket connection. The method optionally accepts an object containing a custom code and/or reason indicating why the connection was closed.
+
+Syntax
+
+Parameters
+
+- options
+  - : An options object containing the following properties:
+    - closeCode
+      - : A number representing the closing code (see the full list of CloseEvent status codes).
+    - reason
+      - : A string representing a human-readable description of the reason why the socket connection is closed. The maximum allowed length for a reason string is 123 bytes. The string is automatically encoded as UTF-8 when the function is invoked.
+
+Return value
+
+None (undefined).
+
+Exceptions
+
+- SyntaxError DOMException
+  - : Thrown if the provided reason is longer than the maximum allowed length of 123 bytes.
+
+Examples

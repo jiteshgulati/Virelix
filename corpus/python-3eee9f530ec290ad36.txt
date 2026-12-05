@@ -1,0 +1,96 @@
+Title: concurrent.futures — Launching parallel tasks · ProcessPoolExecutor
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, concurrent.futures, library
+Source: https://docs.python.org/3.11/library/concurrent.futures.html#processpoolexecutor
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+The ProcessPoolExecutor class is an Executor subclass that
+uses a pool of processes to execute calls asynchronously.
+ProcessPoolExecutor uses the multiprocessing module, which
+allows it to side-step the Global Interpreter Lock but also means that
+only picklable objects can be executed and returned.
+
+The __main__ module must be importable by worker subprocesses. This means
+that ProcessPoolExecutor will not work in the interactive interpreter.
+
+Calling Executor or Future methods from a callable submitted
+to a ProcessPoolExecutor will result in deadlock.
+
+class concurrent.futures.ProcessPoolExecutor(max_workers=None, mp_context=None, initializer=None, initargs=(), max_tasks_per_child=None)
+
+An Executor subclass that executes calls asynchronously using a pool
+of at most max_workers processes.  If max_workers is None or not
+given, it will default to the number of processors on the machine.
+If max_workers is less than or equal to 0, then a ValueError
+will be raised.
+On Windows, max_workers must be less than or equal to 61. If it is not
+then ValueError will be raised. If max_workers is None, then
+the default chosen will be at most 61, even if more processors are
+available.
+mp_context can be a multiprocessing context or None. It will be used to
+launch the workers. If mp_context is None or not given, the default
+multiprocessing context is used.
+
+initializer is an optional callable that is called at the start of
+each worker process; initargs is a tuple of arguments passed to the
+initializer.  Should initializer raise an exception, all currently
+pending jobs will raise a BrokenProcessPool,
+as well as any attempt to submit more jobs to the pool.
+
+max_tasks_per_child is an optional argument that specifies the maximum
+number of tasks a single process can execute before it will exit and be
+replaced with a fresh worker process. By default max_tasks_per_child is
+None which means worker processes will live as long as the pool. When
+a max is specified, the “spawn” multiprocessing start method will be used by
+default in absence of a mp_context parameter. This feature is incompatible
+with the “fork” start method.
+
+Changed in version 3.3: When one of the worker processes terminates abruptly, a
+BrokenProcessPool error is now raised.
+Previously, behaviour
+was undefined but operations on the executor or its futures would often
+freeze or deadlock.
+
+Changed in version 3.7: The mp_context argument was added to allow users to control the
+start_method for worker processes created by the pool.
+
+Added the initializer and initargs arguments.
+
+Changed in version 3.11: The max_tasks_per_child argument was added to allow users to
+control the lifetime of workers in the pool.
+
+ProcessPoolExecutor Example
+
+import concurrent.futures
+import math
+
+PRIMES = [
+    112272535095293,
+    112582705942171,
+    112272535095293,
+    115280095190773,
+    115797848077099,
+    1099726899285419]
+
+def is_prime(n):
+    if n < 2:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+
+    sqrt_n = int(math.floor(math.sqrt(n)))
+    for i in range(3, sqrt_n + 1, 2):
+        if n % i == 0:
+            return False
+    return True
+
+def main():
+    with concurrent.futures.ProcessPoolExecutor() as executor:
+        for number, prime in zip(PRIMES, executor.map(is_prime, PRIMES)):
+            print('%d is prime: %s' % (number, prime))
+
+if __name__ == '__main__':
+    main()

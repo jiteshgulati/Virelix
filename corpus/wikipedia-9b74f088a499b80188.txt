@@ -1,0 +1,10 @@
+Title: Burroughs B6x00-7x00 instruction set
+Author: Wikipedia contributors
+Category: Computer Architecture
+Tags: Computer Architecture
+Source: https://en.wikipedia.org/wiki/Burroughs_B6x00-7x00_instruction_set
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-31
+---
+The Burroughs B6x00-7x00 instruction set includes the set of valid operations for the Burroughs B6500,
+B7500 and later Burroughs Large Systems, including the current (as of 2006) Unisys Clearpath/MCP systems; it does not include the instruction for other Burroughs Large Systems including the B5000, B5500, B5700 and the B8500. These unique machines have a distinctive design and instruction set. Each word of data is associated with a type, and the effect of an operation on that word can depend on the type. Further, the machines are stack based to the point that they had no user-addressable registers.

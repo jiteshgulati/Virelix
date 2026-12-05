@@ -1,0 +1,25 @@
+Title: 205 Reset Content
+Author: Mozilla Contributors
+Category: HTTP
+Tags: HTTP, http
+Source: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/205
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The HTTP 205 Reset Content successful response status code indicates that the request has been successfully processed and the client should reset the document view.
+
+This response is intended to support use cases where the user receives content that supports data entry, submits user-edited data in a request, and the content needs to be reset for the next entry.
+The instruction to "reset content" can mean clearing the contents of a form, resetting a canvas state, or refreshing a UI; the implementation depends on the client.
+
+Note that the response must not include any content, and browsers may reject responses that do so.
+The response should not include the Content-Length header either, but if it does the value must be 0.
+The empty response may also be indicated using the Transfer-Encoding header with an empty chunk.
+
+Status
+
+Examples
+
+Resetting a form after receiving a 205 Reset Content
+
+The client in this example sends a POST request to submit a form with the comment Hello!:
+
+After successfully processing the form submission, the server responds with the following 205 response, indicating that the client should reset the form.

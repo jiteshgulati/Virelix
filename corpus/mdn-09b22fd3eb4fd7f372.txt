@@ -1,0 +1,32 @@
+Title: CSSStyleRule
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleRule
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSSStyleRule interface represents a single CSS style rule.
+
+Instance properties
+
+_Inherits properties from its ancestors CSSGroupingRule and CSSRule._
+
+- CSSStyleRule.selectorText
+  - : Returns the textual representation of the selector for this rule, e.g., "h1, h2".
+- CSSStyleRule.style
+  - : Returns the CSSStyleProperties object for the rule, which represents its styles.
+- CSSStyleRule.styleMap
+  - : Returns a  object which provides access to the rule's property-value pairs.
+
+Instance methods
+
+_Inherits methods from its ancestors CSSGroupingRule and CSSRule._
+
+Examples
+
+Getting a style rule
+
+The CSS below defines the style rule for the h1 selector, which is represented in code by a CSSStyleRule instance.
+
+Assuming the above style rule is the first rule in the document, it will be the first CSSRule returned by document.styleSheets[0].cssRules.
+myRules[0].style returns a CSSStyleProperties object representing the declarations defined for h1.

@@ -1,0 +1,63 @@
+Title: Addition (+)
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The addition (+) operator produces the sum of numeric operands or string concatenation.
+
+Syntax
+
+Parameters
+
+- x
+  - : An expression with precedence 11 (addition) or above. Its value is coerced to either a string, a BigInt, or a number.
+- y
+  - : An expression with precedence 12 (multiplication) or above. Its value is coerced to either a string, a BigInt, or a number.
+
+Return value
+
+A string, a BigInt, or a number, representing either the string concatenation or numeric sum of x and y.
+
+Description
+
+The + operator is overloaded for two distinct operations: numeric addition and string concatenation. When evaluating, it first coerces both operands to primitives. Then, the two operands' types are tested:
+
+- If one side is a string, the other operand is also converted to a string and they are concatenated.
+- If they are both BigInts, BigInt addition is performed. If one side is a BigInt but the other is not, a TypeError is thrown.
+- Otherwise, both sides are converted to numbers, and numeric addition is performed.
+
+When numeric addition is performed, the results are generally consistent with mathematics (save for rounding errors), including interactions with Infinity (e.g., Infinity plus any finite number is still Infinity). Some edge cases:
+
+- If either operand is NaN, the result is NaN
+- Infinity + -Infinity is NaN
+- When the mathematical result is 0, 0 is returned unless both operands are -0, in which case -0 is returned.
+
+String concatenation is often thought to be equivalent with template literals or String.prototype.concat(), but they are not. Addition coerces the expression to a _primitive_, which calls valueOf() in priority; on the other hand, template literals and concat() coerce the expression to a _string_, which calls toString() in priority. If the expression has a [Symbol.toPrimitive](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive) method, string concatenation calls it with "default" as hint, while template literals use "string". This is important for objects that have different string and primitive representations — such as Temporal, whose objects' valueOf() methods all throw.
+
+You are advised to not use "" + x to perform string coercion.
+
+Examples
+
+Addition using numbers
+
+Other non-string, non-BigInt values are coerced to numbers:
+
+Addition using BigInts
+
+You cannot mix BigInt and number operands in addition. null, undefined, and boolean values are coerced to numbers and are forbidden as well.
+
+Strings have priority over other types, so adding a string to a BigInt produces string concatenation rather than a TypeError.
+
+To do addition with a BigInt and a non-BigInt, convert either operand:
+
+Addition using strings
+
+If one of the operands is a string, the other is converted to a string and they are concatenated:
+
+Non-associativity
+
+Be careful with operation order. Unlike in mathematics, addition in JavaScript isn't always associative due to how intermediate results are rounded. For example, a + (b + c) !== (a + b) + c:
+
+Math.sumPrecise() can alleviate the issue here:

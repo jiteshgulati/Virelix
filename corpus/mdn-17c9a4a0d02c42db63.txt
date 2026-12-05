@@ -1,0 +1,35 @@
+Title: Cache: addAll() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Cache/addAll
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The addAll() method of the Cache interface takes an array of URLs, retrieves them, and adds the resulting response objects to the given cache. The request objects created during retrieval become keys to the stored response operations.
+
+Syntax
+
+Parameters
+
+- requests
+  - : An array of requests for the resources you want to add to the cache. These can be Request objects or URLs.
+
+    These requests are used as parameters to the Request.Request() constructor, so URLs follow the same rules as for that constructor. In particular, URLs may be relative to the base URL, which is the document's Node.baseURI in a window context, or WorkerGlobalScope.location in a worker context.
+
+Return value
+
+A Promise that resolves with undefined.
+
+Exceptions
+
+- TypeError
+  - : The URL scheme is not http or https.
+
+    The Response status is not in the 200 range (i.e., not a successful response.) This occurs if the request does not return successfully, but also if the request is a _cross-origin no-cors_ request (in which case the reported status is always 0.)
+
+Examples
+
+This code block waits for an InstallEvent to fire, then runs
+ExtendableEvent.waitUntil to handle the install process for
+the app. This consists of calling CacheStorage.open to create a new
+cache, then using addAll() to add a series of assets to it.

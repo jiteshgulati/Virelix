@@ -1,0 +1,28 @@
+Title: WindowSharedStorage
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/WindowSharedStorage
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The WindowSharedStorage interface of the Shared Storage API represents the shared storage for a particular origin within a standard browsing context.
+
+WindowSharedStorage is accessed via Window.sharedStorage.
+
+Instance properties
+
+- WindowSharedStorage.worklet
+  - : Contains the SharedStorageWorklet instance representing the shared storage worklet for the current origin. SharedStorageWorklet includes the Worklet.addModule method, which is used to add a module to the shared storage worklet.
+
+Instance methods
+
+_WindowSharedStorage inherits properties from its parent interface, SharedStorage._
+
+- WindowSharedStorage.run
+  - : Executes a Run output gate operation that has been registered in a module added to the SharedStorageWorklet of the current origin.
+- WindowSharedStorage.selectURL
+  - : Executes a URL Selection output gate operation that has been registered in a module added to the SharedStorageWorklet of the current origin.
+
+Examples
+
+See the Shared Storage API landing page for a walkthrough of this example and links to other examples.

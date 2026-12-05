@@ -1,0 +1,24 @@
+Title: arguments.length
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments/length
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The arguments.length data property contains the number of arguments passed to the function.
+
+Value
+
+A non-negative integer.
+
+Description
+
+The arguments.length property provides the number of arguments actually passed to a function. This can be more or less than the number of defined parameters (see Function.prototype.length). For example, for the function below:
+
+func1.length returns 3, because func1 declares three formal parameters. However, func1(1, 2, 3, 4, 5) logs 5, because func1 was called with five arguments. Similarly, func1(1) logs 1, because func1 was called with one argument.
+
+Examples
+
+Using arguments.length
+
+In this example, we define a function that can add two or more numbers together.

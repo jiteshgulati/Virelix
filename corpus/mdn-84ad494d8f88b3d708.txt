@@ -1,0 +1,67 @@
+Title: ARIA: aria-haspopup attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-haspopup
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-haspopup attribute indicates the availability and type of interactive popup element that can be triggered by the element on which the attribute is set.
+
+Description
+
+In ARIA, interactive menus, listboxes, trees, grids, and dialogs that appear on top of other content when triggered to appear are considered "popups". These popups are triggered by one or more interactive elements on the page. The availability and type of popup the interactive element will trigger should be identified with the aria-haspopup state.
+
+The presence of the aria-haspopup, with one of six enumerated values - menu, listbox, tree, grid, dialog, or true - indicates the element can trigger a popup and what kind of popup will be displayed. In turn, the element that pops up must be of the role indicated. The value true is the same as menu. Any other value, including an empty string or other role, is treated as if false were set.
+
+A tooltip is not considered to be a popup in this context, as it is not interactive.
+
+The aria-haspopup state informs assistive technology users that there is a popup and the type of popup it is, but provides no interactivity. For the popup to be keyboard accessible, make sure the element with aria-haspopup is focusable and can trigger the popup, that there is a keyboard mechanism for opening the popup, and that the popup element manages focus of all its descendants.
+
+When creating a menubar, a parent menuitem should have aria-haspopup="menu" (or true) set. Any button that open a menu should have a role of button or, preferably, be a , and also have aria-haspopup="menu" (or true) set. Tab elements with popup menus should also have aria-haspopup="menu" set. Note that menubars should not be used to create website navigation.
+
+Values
+
+- false (default)
+  - : The element does not have a popup.
+- true
+  - : The popup is a menu.
+- menu
+  - : The popup is a menu.
+- listbox
+  - : The popup is a listbox.
+- tree
+  - : The popup is a tree.
+- grid
+  - : The popup is a grid.
+- dialog
+  - : The popup is a dialog.
+
+Associated interfaces
+
+- Element.ariaHasPopup
+  - : The ariaHasPopup property, part of the Element interface, reflects the value of the aria-haspopup attribute, which indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.
+- ElementInternals.ariaHasPopup
+  - : The ariaHasPopup property of the ElementInternals interface reflects the value of the aria-haspopup attribute.
+
+Associated roles
+
+Used in roles:
+
+- application
+- button
+- combobox
+- gridcell
+- link
+- menuitem
+- slider
+- tab
+- textbox
+- treeitem
+
+Inherited into roles:
+
+- columnheader
+- menuitemcheckbox
+- menuitemradio
+- rowheader
+- searchbox

@@ -1,0 +1,54 @@
+Title: typing — Support for type hints
+Author: Python Software Foundation and documentation contributors
+Category: Python
+Tags: Python, typing, library
+Source: https://docs.python.org/3.11/library/typing.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+New in version 3.5.
+
+Source code: Lib/typing.py
+
+Note
+
+The Python runtime does not enforce function and variable type annotations.
+They can be used by third party tools such as type checkers,
+IDEs, linters, etc.
+
+This module provides runtime support for type hints. For the original
+specification of the typing system, see PEP 484. For a simplified
+introduction to type hints, see PEP 483.
+
+The function below takes and returns a string and is annotated as follows:
+
+def greeting(name: str) -> str:
+    return 'Hello ' + name
+
+In the function greeting, the argument name is expected to be of type
+str and the return type str. Subtypes are accepted as
+arguments.
+
+New features are frequently added to the typing module.
+The typing_extensions package
+provides backports of these new features to older versions of Python.
+
+For a summary of deprecated features and a deprecation timeline, please see
+Deprecation Timeline of Major Features.
+
+See also
+
+“Typing cheat sheet”
+
+A quick overview of type hints (hosted at the mypy docs)
+
+“Type System Reference” section of the mypy docs
+
+The Python typing system is standardised via PEPs, so this reference
+should broadly apply to most Python type checkers. (Some parts may still
+be specific to mypy.)
+
+“Static Typing with Python”
+
+Type-checker-agnostic documentation written by the community detailing
+type system features, useful typing related tools and typing best
+practices.

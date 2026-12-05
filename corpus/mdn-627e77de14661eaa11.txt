@@ -1,0 +1,34 @@
+Title: PaymentManager: enableDelegations() method
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PaymentManager/enableDelegations
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The enableDelegations() method of the PaymentManager interface delegates responsibility for providing various parts of the required payment information to the payment app rather than collecting it from the browser (for example, via autofill).
+
+For example, if the requestShipping option is set to true in the options object when invoking the PaymentRequest.PaymentRequest constructor, a shipping address will be returned.
+
+- If enableDelegations() was used to delegate shippingAddress, that address will come from the payment app.
+- If not, it will come from the browser autofill.
+
+Syntax
+
+Parameters
+
+- delegations
+  - : An array containing one or more enumerated values that specify the payment information you want to delegate to the payment app. Possible values can be:
+    - payerEmail
+      - : The payment app will provide the payer's email whenever it is needed.
+    - payerName
+      - : The payment app will provide the payer's name whenever it is needed.
+    - payerPhone
+      - : The payment app will provide the payer's phone number whenever it is needed.
+    - shippingAddress
+      - : The payment app will provide the shipping address whenever it is needed.
+
+Return value
+
+A Promise that resolves with a value of undefined.
+
+Examples

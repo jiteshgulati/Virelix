@@ -1,0 +1,212 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · Cursor objects
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#cursor-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+class sqlite3.Cursor
+
+A Cursor instance has the following attributes and methods.
+
+execute(sql, parameters=(), /)
+
+Execute a single SQL statement,
+optionally binding Python values using
+placeholders.
+
+Parameters:
+
+-
+
+sql (str) – A single SQL statement.
+
+-
+
+parameters (dict | sequence) – Python values to bind to placeholders in sql.
+A dict if named placeholders are used.
+A sequence if unnamed placeholders are used.
+See How to use placeholders to bind values in SQL queries.
+
+Raises:
+
+ProgrammingError – If sql contains more than one SQL statement.
+
+If isolation_level is not None,
+sql is an INSERT, UPDATE, DELETE, or REPLACE statement,
+and there is no open transaction,
+a transaction is implicitly opened before executing sql.
+
+Use executescript() to execute multiple SQL statements.
+
+executemany(sql, parameters, /)
+
+For every item in parameters,
+repeatedly execute the parameterized
+DML SQL statement sql.
+
+Uses the same implicit transaction handling as execute().
+
+Parameters:
+
+-
+
+sql (str) – A single SQL DML statement.
+
+-
+
+parameters (iterable) – An iterable of parameters to bind with
+the placeholders in sql.
+See How to use placeholders to bind values in SQL queries.
+
+Raises:
+
+ProgrammingError – If sql contains more than one SQL statement,
+or is not a DML statement.
+
+Example:
+
+rows = [
+    ("row1",),
+    ("row2",),
+]
+# cur is an sqlite3.Cursor object
+cur.executemany("INSERT INTO data VALUES(?)", rows)
+
+Note
+
+Any resulting rows are discarded,
+including DML statements with RETURNING clauses.
+
+executescript(sql_script, /)
+
+Execute the SQL statements in sql_script.
+If there is a pending transaction,
+an implicit COMMIT statement is executed first.
+No other implicit transaction control is performed;
+any transaction control must be added to sql_script.
+
+sql_script must be a string.
+
+Example:
+
+# cur is an sqlite3.Cursor object
+cur.executescript("""
+    BEGIN;
+    CREATE TABLE person(firstname, lastname, age);
+    CREATE TABLE book(title, author, published);
+    CREATE TABLE publisher(name, address);
+    COMMIT;
+""")
+
+fetchone()
+
+If row_factory is None,
+return the next row query result set as a tuple.
+Else, pass it to the row factory and return its result.
+Return None if no more data is available.
+
+fetchmany(size=cursor.arraysize)
+
+Return the next set of rows of a query result as a list.
+Return an empty list if no more rows are available.
+
+The number of rows to fetch per call is specified by the size parameter.
+If size is not given, arraysize determines the number of rows
+to be fetched.
+If fewer than size rows are available,
+as many rows as are available are returned.
+
+Note there are performance considerations involved with the size parameter.
+For optimal performance, it is usually best to use the arraysize attribute.
+If the size parameter is used, then it is best for it to retain the same
+value from one fetchmany() call to the next.
+
+fetchall()
+
+Return all (remaining) rows of a query result as a list.
+Return an empty list if no rows are available.
+Note that the arraysize attribute can affect the performance of
+this operation.
+
+close()
+
+Close the cursor now (rather than whenever __del__ is called).
+
+The cursor will be unusable from this point forward; a ProgrammingError
+exception will be raised if any operation is attempted with the cursor.
+
+setinputsizes(sizes, /)
+
+Required by the DB-API. Does nothing in sqlite3.
+
+setoutputsize(size, column=None, /)
+
+Required by the DB-API. Does nothing in sqlite3.
+
+arraysize
+
+Read/write attribute that controls the number of rows returned by fetchmany().
+The default value is 1 which means a single row would be fetched per call.
+
+connection
+
+Read-only attribute that provides the SQLite database Connection
+belonging to the cursor.  A Cursor object created by
+calling con.cursor() will have a
+connection attribute that refers to con:
+
+>>> con = sqlite3.connect(":memory:")
+>>> cur = con.cursor()
+>>> cur.connection == con
+True
+
+description
+
+Read-only attribute that provides the column names of the last query. To
+remain compatible with the Python DB API, it returns a 7-tuple for each
+column where the last six items of each tuple are None.
+
+It is set for SELECT statements without any matching rows as well.
+
+lastrowid
+
+Read-only attribute that provides the row id of the last inserted row. It
+is only updated after successful INSERT or REPLACE statements
+using the execute() method.  For other statements, after
+executemany() or executescript(), or if the insertion failed,
+the value of lastrowid is left unchanged.  The initial value of
+lastrowid is None.
+
+Note
+
+Inserts into WITHOUT ROWID tables are not recorded.
+
+Changed in version 3.6: Added support for the REPLACE statement.
+
+rowcount
+
+Read-only attribute that provides the number of modified rows for
+INSERT, UPDATE, DELETE, and REPLACE statements;
+is -1 for other statements,
+including CTE queries.
+It is only updated by the execute() and executemany() methods,
+after the statement has run to completion.
+This means that any resulting rows must be fetched in order for
+rowcount to be updated.
+
+row_factory
+
+Control how a row fetched from this Cursor is represented.
+If None, a row is represented as a tuple.
+Can be set to the included sqlite3.Row;
+or a callable that accepts two arguments,
+a Cursor object and the tuple of row values,
+and returns a custom object representing an SQLite row.
+
+Defaults to what Connection.row_factory was set to
+when the Cursor was created.
+Assigning to this attribute does not affect
+Connection.row_factory of the parent connection.
+
+See How to create and use row factories for more details.

@@ -1,0 +1,57 @@
+Title: traceback — Print or retrieve a stack traceback · StackSummary Objects
+Author: Python Software Foundation and documentation contributors
+Category: Software Engineering
+Tags: Software Engineering, traceback, library
+Source: https://docs.python.org/3.11/library/traceback.html#stacksummary-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+New in version 3.5.
+
+StackSummary objects represent a call stack ready for formatting.
+
+class traceback.StackSummary
+
+classmethod extract(frame_gen, *, limit=None, lookup_lines=True, capture_locals=False)
+
+Construct a StackSummary object from a frame generator (such as
+is returned by walk_stack() or
+walk_tb()).
+
+If limit is supplied, only this many frames are taken from frame_gen.
+If lookup_lines is False, the returned FrameSummary
+objects will not have read their lines in yet, making the cost of
+creating the StackSummary cheaper (which may be valuable if it
+may not actually get formatted). If capture_locals is True the
+local variables in each FrameSummary are captured as object
+representations.
+
+classmethod from_list(a_list)
+
+Construct a StackSummary object from a supplied list of
+FrameSummary objects or old-style list of tuples.  Each tuple
+should be a 4-tuple with filename, lineno, name, line as the
+elements.
+
+format()
+
+Returns a list of strings ready for printing.  Each string in the
+resulting list corresponds to a single frame from
+the stack.
+Each string ends in a newline; the strings may contain internal
+newlines as well, for those items with source text lines.
+
+For long sequences of the same frame and line, the first few
+repetitions are shown, followed by a summary line stating the exact
+number of further repetitions.
+
+Changed in version 3.6: Long sequences of repeated frames are now abbreviated.
+
+format_frame_summary(frame_summary)
+
+Returns a string for printing one of the frames
+involved in the stack.
+This method is called for each FrameSummary object to be
+printed by StackSummary.format(). If it returns None, the
+frame is omitted from the output.
+
+New in version 3.11.

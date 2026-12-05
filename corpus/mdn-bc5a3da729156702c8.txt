@@ -1,0 +1,45 @@
+Title: Custom properties (--*): CSS variables
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/--%2A
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Property names that are prefixed with --, like --example-name, represent _custom properties_ that contain a value that can be used in other declarations using the var() function.
+
+Custom properties are scoped to the element(s) they are declared on, and participate in the cascade: the value of such a custom property is that from the declaration decided by the cascading algorithm.
+
+Syntax
+
+- <declaration-value>
+  - : This value matches any sequence of one or more tokens, so long as the sequence does not contain any disallowed token. It represents the entirety of what a valid declaration can have as its value.
+
+Example
+
+Basic example
+
+HTML
+
+CSS
+
+Result
+
+Registering custom properties with @property
+
+In this example, we use the @property at-rule to register a custom property.
+
+HTML
+
+Our HTML includes an ordered list (ol) containing three list items (li).
+
+CSS
+
+We use the @property at-rule to register two custom properties.
+
+We try to override the custom property values. The values set on .two are valid while the values set on .three are invalid.
+
+We use the two custom properties to style the items, setting the border and width for all the items at once:
+
+Results
+
+The --itemSize property is inheritable; the --borderWidth is not. The properties are set on the ol parent, overriding the default values defined in their registration. Item one inherits the size but not the border width from the OL. The global keywords, declared for .two, are valid for <length>, so are used. The values in .three are invalid ("large" is not a <length-percentage> and 3% is not a <length>). See

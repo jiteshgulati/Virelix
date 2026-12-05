@@ -1,0 +1,14 @@
+Title: Micro T-Kernel
+Author: Wikipedia contributors
+Category: Operating Systems
+Tags: Operating Systems
+Source: https://en.wikipedia.org/wiki/Micro_T-Kernel
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2025-11-04
+---
+μT-Kernel is an open source real-time operating system (RTOS) designed for 16- and 8-bit microcontrollers. "μ” in the name stands for "micro" and pronounced as such. It is not pronounced as "mu".  It is freely available under T-License.
+Supported CPU list is available.
+The latest version, μT-Kernel 3.0, is available from GitHub.
+μT-Kernel was standardized by T-Engine Forum (now merged into TRON Forum) and later it became the basis of IEEE Standard 2050-2018, "IEEE Standard for a Real-Time Operating System (RTOS) for Small-Scale Embedded Systems"  published  by the Institute of Electrical and Electronics Engineers (IEEE) Standards Association (IEEE SA).
+Its specification is available both in English and Japanese. [1] The source code is available from the TRON Forum website and GitHub.
+An article comparing nine RTOSs in which μT-Kernel was evaluated and given favorable remarks appeared in IEEE publication.

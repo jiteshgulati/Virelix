@@ -1,0 +1,29 @@
+Title: ContentIndexEvent: ContentIndexEvent() constructor
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/ContentIndexEvent/ContentIndexEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The ContentIndexEvent() constructor creates a new ContentIndexEvent object
+whose type and other options are configured as specified.
+
+Syntax
+
+Parameters
+
+- type
+  - : A string with the name of the event.
+    It is case-sensitive and browsers always set it to contentdelete.
+- options
+  - : An object that, _in addition of the properties defined in ExtendableEvent/ExtendableEvent_, has the following properties:
+    - id
+      - : The id of the indexed content you want the ContentIndex object to remove.
+
+Return value
+
+A new ContentIndexEvent object configured using the given options.
+
+Examples
+
+This examples constructs a new  with the relevant id.

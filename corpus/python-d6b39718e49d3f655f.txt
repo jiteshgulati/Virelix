@@ -1,0 +1,107 @@
+Title: datetime — Basic date and time types · Available Types
+Author: Python Software Foundation and documentation contributors
+Category: Data Formats
+Tags: Data Formats, datetime, library
+Source: https://docs.python.org/3.11/library/datetime.html#available-types
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+class datetime.date
+
+An idealized naive date, assuming the current Gregorian calendar always was, and
+always will be, in effect. Attributes: year, month, and
+day.
+
+class datetime.time
+
+An idealized time, independent of any particular day, assuming that every day
+has exactly 24*60*60 seconds.  (There is no notion of “leap seconds” here.)
+Attributes: hour, minute, second, microsecond,
+and tzinfo.
+
+class datetime.datetime
+
+A combination of a date and a time. Attributes: year, month,
+day, hour, minute, second, microsecond,
+and tzinfo.
+
+class datetime.timedelta
+
+A duration expressing the difference between two datetime
+or date instances to microsecond resolution.
+
+class datetime.tzinfo
+
+An abstract base class for time zone information objects. These are used by the
+datetime and time classes to provide a customizable notion of
+time adjustment (for example, to account for time zone and/or daylight saving
+time).
+
+class datetime.timezone
+
+A class that implements the tzinfo abstract base class as a
+fixed offset from the UTC.
+
+New in version 3.2.
+
+Objects of these types are immutable.
+
+Subclass relationships:
+
+object
+    timedelta
+    tzinfo
+        timezone
+    time
+    date
+        datetime
+
+Common Properties
+
+The date, datetime, time, and timezone types
+share these common features:
+
+-
+
+Objects of these types are immutable.
+
+-
+
+Objects of these types are hashable, meaning that they can be used as
+dictionary keys.
+
+-
+
+Objects of these types support efficient pickling via the pickle module.
+
+Determining if an Object is Aware or Naive
+
+Objects of the date type are always naive.
+
+An object of type time or datetime may be aware or naive.
+
+A datetime object d is aware if both of the following hold:
+
+-
+
+d.tzinfo is not None
+
+-
+
+d.tzinfo.utcoffset(d) does not return None
+
+Otherwise, d is naive.
+
+A time object t is aware if both of the following hold:
+
+-
+
+t.tzinfo is not None
+
+-
+
+t.tzinfo.utcoffset(None) does not return None.
+
+Otherwise, t is naive.
+
+The distinction between aware and naive doesn’t apply to timedelta
+objects.

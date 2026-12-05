@@ -1,0 +1,161 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · Module functions
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#module-functions
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+sqlite3.connect(database, timeout=5.0, detect_types=0, isolation_level='DEFERRED', check_same_thread=True, factory=sqlite3.Connection, cached_statements=128, uri=False)
+
+Open a connection to an SQLite database.
+
+Parameters:
+
+-
+
+database (path-like object) – The path to the database file to be opened.
+You can pass ":memory:" to create an SQLite database existing only
+in memory, and open a connection
+to it.
+
+-
+
+timeout (float) – How many seconds the connection should wait before raising
+an OperationalError when a table is locked.
+If another connection opens a transaction to modify a table,
+that table will be locked until the transaction is committed.
+Default five seconds.
+
+-
+
+detect_types (int) – Control whether and how data types not
+natively supported by SQLite
+are looked up to be converted to Python types,
+using the converters registered with register_converter().
+Set it to any combination (using |, bitwise or) of
+PARSE_DECLTYPES and PARSE_COLNAMES
+to enable this.
+Column names takes precedence over declared types if both flags are set.
+Types cannot be detected for generated fields (for example max(data)),
+even when the detect_types parameter is set; str will be
+returned instead.
+By default (0), type detection is disabled.
+
+-
+
+isolation_level (str | None) – The isolation_level of the connection,
+controlling whether and how transactions are implicitly opened.
+Can be "DEFERRED" (default), "EXCLUSIVE" or "IMMEDIATE";
+or None to disable opening transactions implicitly.
+See Transaction control for more.
+
+-
+
+check_same_thread (bool) – If True (default), ProgrammingError will be raised
+if the database connection is used by a thread
+other than the one that created it.
+If False, the connection may be accessed in multiple threads;
+write operations may need to be serialized by the user
+to avoid data corruption.
+See threadsafety for more information.
+
+-
+
+factory (Connection) – A custom subclass of Connection to create the connection with,
+if not the default Connection class.
+
+-
+
+cached_statements (int) – The number of statements that sqlite3
+should internally cache for this connection, to avoid parsing overhead.
+By default, 128 statements.
+
+-
+
+uri (bool) – If set to True, database is interpreted as a
+URI with a file path
+and an optional query string.
+The scheme part must be "file:",
+and the path can be relative or absolute.
+The query string allows passing parameters to SQLite,
+enabling various How to work with SQLite URIs.
+
+Return type:
+
+Connection
+
+Raises an auditing event sqlite3.connect with argument database.
+
+Raises an auditing event sqlite3.connect/handle with argument connection_handle.
+
+Changed in version 3.4: Added the uri parameter.
+
+Changed in version 3.7: database can now also be a path-like object, not only a string.
+
+Changed in version 3.10: Added the sqlite3.connect/handle auditing event.
+
+sqlite3.complete_statement(statement)
+
+Return True if the string statement appears to contain
+one or more complete SQL statements.
+No syntactic verification or parsing of any kind is performed,
+other than checking that there are no unclosed string literals
+and the statement is terminated by a semicolon.
+
+For example:
+
+>>> sqlite3.complete_statement("SELECT foo FROM bar;")
+True
+>>> sqlite3.complete_statement("SELECT foo")
+False
+
+This function may be useful during command-line input
+to determine if the entered text seems to form a complete SQL statement,
+or if additional input is needed before calling execute().
+
+sqlite3.enable_callback_tracebacks(flag, /)
+
+Enable or disable callback tracebacks.
+By default you will not get any tracebacks in user-defined functions,
+aggregates, converters, authorizer callbacks etc. If you want to debug them,
+you can call this function with flag set to True. Afterwards, you
+will get tracebacks from callbacks on sys.stderr. Use False
+to disable the feature again.
+
+Register an unraisable hook handler for an
+improved debug experience:
+
+>>> sqlite3.enable_callback_tracebacks(True)
+>>> con = sqlite3.connect(":memory:")
+>>> def evil_trace(stmt):
+...     5/0
+>>> con.set_trace_callback(evil_trace)
+>>> def debug(unraisable):
+...     print(f"{unraisable.exc_value!r} in callback {unraisable.object.__name__}")
+...     print(f"Error message: {unraisable.err_msg}")
+>>> import sys
+>>> sys.unraisablehook = debug
+>>> cur = con.execute("SELECT 1")
+ZeroDivisionError('division by zero') in callback evil_trace
+Error message: None
+
+sqlite3.register_adapter(type, adapter, /)
+
+Register an adapter callable to adapt the Python type type
+into an SQLite type.
+The adapter is called with a Python object of type type as its sole
+argument, and must return a value of a
+type that SQLite natively understands.
+
+sqlite3.register_converter(typename, converter, /)
+
+Register the converter callable to convert SQLite objects of type
+typename into a Python object of a specific type.
+The converter is invoked for all SQLite values of type typename;
+it is passed a bytes object and should return an object of the
+desired Python type.
+Consult the parameter detect_types of
+connect() for information regarding how type detection works.
+
+Note: typename and the name of the type in your query are matched
+case-insensitively.

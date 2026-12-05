@@ -1,0 +1,33 @@
+Title: AbstractModuleSource
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AbstractModuleSource
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+An _AbstractModuleSource_ object represents the compiled source of a module obtained with import source or import.source(). There is no directly visible AbstractModuleSource constructor.
+
+Description
+
+The AbstractModuleSource constructor (often referred to as %AbstractModuleSource% to indicate its "intrinsicness", since it does not correspond to any global exposed to a JavaScript program) serves as the superclass of all module source subclasses, providing a common interface of utility methods. This constructor is not directly exposed: there is no global AbstractModuleSource property. It is only accessible through Object.getPrototypeOf(moduleSourceObject.constructor) and similar.
+
+AbstractModuleSource objects
+
+- WebAssembly.Module
+
+JavaScript module source objects will be added by the ECMAScript Module Phase Imports proposal.
+
+Constructor
+
+This object cannot be instantiated directly — attempting to construct it with new throws a TypeError.
+
+Instead, obtain a module source object using import source, import.source(), or a concrete module type's API, such as WebAssembly.Module(). These mechanisms do not call the abstract constructor.
+
+Instance properties
+
+These properties are defined on AbstractModuleSource.prototype and shared by all AbstractModuleSource subclass instances.
+
+- Object/constructor
+  - : The constructor function that created the instance object. AbstractModuleSource.prototype.constructor is the hidden AbstractModuleSource constructor function, but each module source subclass also defines its own constructor property.
+- AbstractModuleSource.prototype[Symbol.toStringTag]
+  - : The initial value of the [AbstractModuleSource.prototype[Symbol.toStringTag]](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag) property is a getter that returns a string based on the constructor's identity, such as "WebAssembly.Module" or "ModuleSource". It returns undefined if the this value is not an instance of one of the module source subclasses. This property is used in Object.prototype.toString().

@@ -1,0 +1,162 @@
+[
+  {
+    "filename": "01-inverted-index-fundamentals.txt",
+    "doc_id": "doc-a32a84dde8",
+    "sha256": "f52838a230dd989ade8711db5d0a8322319e9f046952e4e2b586e07ffce49f30"
+  },
+  {
+    "filename": "02-tokenization-and-normalization.txt",
+    "doc_id": "doc-2017f9339e",
+    "sha256": "29a6bfee5564b46158625e218597f325bea6531421852c801534c77b1bac1592"
+  },
+  {
+    "filename": "03-term-frequency-weighting.txt",
+    "doc_id": "doc-071e684797",
+    "sha256": "b58dc066987c05727077d34a9648309be94b32931a0fe296973cd3f32ea834db"
+  },
+  {
+    "filename": "04-boolean-retrieval.txt",
+    "doc_id": "doc-7f8df302f3",
+    "sha256": "8db99f3ce4cbd59c20114e4fb6197e5f0074b906527ff42d5bd97f40dc4b4e5f"
+  },
+  {
+    "filename": "05-stop-words.txt",
+    "doc_id": "doc-5e329f5763",
+    "sha256": "0cb2bc244633039fd6b56ca0c9854bdd7b8e31acfe708571d2e5d6cd4b8ea7c1"
+  },
+  {
+    "filename": "06-stemming-and-lemmatization.txt",
+    "doc_id": "doc-0ba2e6533d",
+    "sha256": "9da8c4740eaa1972b35480e3912cf72494b05348b1c20b7a0bb545a89675ae29"
+  },
+  {
+    "filename": "07-hash-tables.txt",
+    "doc_id": "doc-ab043a060f",
+    "sha256": "6df0b3ac9cc101e08746e319c9070ce6fad6f4ad2857fb29aac7b3c320a62d33"
+  },
+  {
+    "filename": "08-tries-and-prefix-search.txt",
+    "doc_id": "doc-00c2fac661",
+    "sha256": "b2dca6cd67575d27af3c6c692afe4e465ee41af8d2f9b386f81bdfe16ce3b5dc"
+  },
+  {
+    "filename": "09-sorting-algorithms.txt",
+    "doc_id": "doc-9992ad8fdf",
+    "sha256": "537d3c4e63134e2a7d87cc3226aa383bfdf23c6d89fa0245e7776cfd70b4e6cc"
+  },
+  {
+    "filename": "10-binary-search.txt",
+    "doc_id": "doc-d08a547784",
+    "sha256": "16dc475ee1fe180e1e0a374cb848e83fdfc975e21fd8e9ace12c530fc9d6ceb6"
+  },
+  {
+    "filename": "11-relational-databases.txt",
+    "doc_id": "doc-7b5817c507",
+    "sha256": "4bcbc95d7115f030bd952f6f3f571e16ee492b4c4a02e4fb6fee7a1b235e170f"
+  },
+  {
+    "filename": "12-acid-transactions.txt",
+    "doc_id": "doc-a08d2cf9f4",
+    "sha256": "00fca7b30fbf8b712231ad30b03bd0e6f29e8bee3ece9eb2418fcc8e6ff07775"
+  },
+  {
+    "filename": "13-nosql-data-models.txt",
+    "doc_id": "doc-20a302dbe8",
+    "sha256": "0f8e8d6c51e111fe5c70225f817adffdc9354f445f87ed5c42396b78bccc5c6e"
+  },
+  {
+    "filename": "14-distributed-systems-basics.txt",
+    "doc_id": "doc-6cceafa930",
+    "sha256": "ca7bd698879a37694ee6430129922db56cf3de92fb2d60a2465ff8034e8e7e60"
+  },
+  {
+    "filename": "15-cap-theorem.txt",
+    "doc_id": "doc-53a4300108",
+    "sha256": "fbc7ebbed22727a3131ba71ca7c033cefbc07cf9c5c977e29934e0aadec8b4e2"
+  },
+  {
+    "filename": "16-http-protocol.txt",
+    "doc_id": "doc-d50a5a383f",
+    "sha256": "a8cd025526df1c798dddfd8763942b765151813508508c822d4c70b4b840c48d"
+  },
+  {
+    "filename": "17-rest-api-design.txt",
+    "doc_id": "doc-9c908fb04d",
+    "sha256": "e55630f35da72ea733d0bf10036027dbcf6a7b176334c71f0740bf51e08950cb"
+  },
+  {
+    "filename": "18-web-accessibility.txt",
+    "doc_id": "doc-ceec5f90f9",
+    "sha256": "8e963c7119cd04a84ebcab3cdeb805b57d36b3a4fdb285df83a5ff30ce5cce3e"
+  },
+  {
+    "filename": "19-password-hashing.txt",
+    "doc_id": "doc-40c3a23d55",
+    "sha256": "1c9aed925874558edbab438fabd82a489f991af3bee1662e58f5de0f2092dbb6"
+  },
+  {
+    "filename": "20-session-security-and-csrf.txt",
+    "doc_id": "doc-e23d8b452a",
+    "sha256": "da77495c7b21981b456c14cccbcdd12104f430304918f012c5abbcb488e9f5ff"
+  },
+  {
+    "filename": "21-access-control-models.txt",
+    "doc_id": "doc-94079805c5",
+    "sha256": "8f7301b40d4268744d5ad2dea705fec88a637d9c3e65f7b3a40208b477b1ad0d"
+  },
+  {
+    "filename": "22-machine-learning-overview.txt",
+    "doc_id": "doc-ed46878e25",
+    "sha256": "6e2631f325d6f75e6d426d8d85b5c377cbe64d8208af3c87bd03682c5dea5768"
+  },
+  {
+    "filename": "23-evaluation-metrics-for-search.txt",
+    "doc_id": "doc-59ea5fa974",
+    "sha256": "aea4b1ba43020571ed5f88a80d1b0dd7e1c0cfc64b9e79fdce2a4f666a185e13"
+  },
+  {
+    "filename": "24-zipfs-law.txt",
+    "doc_id": "doc-bcef24d2bc",
+    "sha256": "d547d29fb5dd73e841e290b858a3a2b98f12b2ea8fa975bd4919a681eb94694d"
+  },
+  {
+    "filename": "25-version-control-with-git.txt",
+    "doc_id": "doc-cd20bdef3d",
+    "sha256": "ca6b433ccf73030d0aaa4ed4664b00c7442995059a12577e1601184d7b5d2c3a"
+  },
+  {
+    "filename": "26-software-testing.txt",
+    "doc_id": "doc-f84c15cff0",
+    "sha256": "c5ae6b24f4c01a5bea21b685c495dd86d33eb564a4c8d2a01b2e5cdb610bf6da"
+  },
+  {
+    "filename": "27-agile-and-scrum.txt",
+    "doc_id": "doc-2ae8eb4e4f",
+    "sha256": "e458b6383c13b92076058161370962079ae98d5a5f6bd22c1678202bbefde1f7"
+  },
+  {
+    "filename": "28-caching-strategies.txt",
+    "doc_id": "doc-11790a73d6",
+    "sha256": "0489dcfec7ac00991d5dd900beba3155a5b7b4f12b5120d224fe08becb8313d6"
+  },
+  {
+    "filename": "29-operating-system-processes.txt",
+    "doc_id": "doc-92580dd89c",
+    "sha256": "db7ddbe520fa62230b75615518a7b985889a3bb0544873c0d96011f93c1020ef"
+  },
+  {
+    "filename": "30-information-retrieval-history.txt",
+    "doc_id": "doc-9150e1b0da",
+    "sha256": "926eb56611f4ea0838d0df5c1e35669f6ac5e2be19f5226fdf954efa021c37b9"
+  },
+  {
+    "filename": "31-python-for-data-analysis.txt",
+    "doc_id": "doc-9a1dcb0797",
+    "sha256": "94be73f47d4986b2730c06cd5d80f698b5532077126c1254ab003db85fdce610"
+  },
+  {
+    "filename": "Frontend_MCP_Toolkit_Guide.txt",
+    "doc_id": "doc-15ee43a51a",
+    "sha256": "e29313f44bd6a5b1be2841ad4bb2adb940993672768bb2bad358655ea66ad6bb"
+  }
+]

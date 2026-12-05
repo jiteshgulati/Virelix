@@ -1,0 +1,21 @@
+Title: CSS framework
+Author: Wikipedia contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI
+Source: https://en.wikipedia.org/wiki/CSS_framework
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-09-14
+---
+A CSS framework is a software library allowing for easier, more standards-compliant web design using Cascading Style Sheets. Most of these frameworks contain at least a grid. More functional frameworks also come with more features and additional JavaScript based functions, but are mostly design oriented and focused around interactive UI patterns. This detail differentiates CSS frameworks from other JavaScript frameworks.
+Two notable and widely used examples are Bootstrap and Foundation.
+Modules and tools offered by CSS frameworks include:
+
+reset style sheet
+grid, especially for responsive web design
+web typography
+set of icons in sprites or icon fonts
+styling for tooltips, buttons, elements of forms
+parts of graphical user interfaces such as accordion, tabs, slideshow or modal windows (Lightbox)
+equalizer to create equal height content
+often-used CSS helper classes (left, hide)
+Bigger frameworks use a CSS interpreter such as Less or Sass.

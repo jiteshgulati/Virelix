@@ -1,0 +1,67 @@
+Title: optparse — Parser for command line options
+Author: Python Software Foundation and documentation contributors
+Category: Python
+Tags: Python, optparse, library
+Source: https://docs.python.org/3.11/library/optparse.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/optparse.py
+
+Deprecated since version 3.2: The optparse module is deprecated and will not be developed further;
+development will continue with the argparse module.
+
+optparse is a more convenient, flexible, and powerful library for parsing
+command-line options than the old getopt module.  optparse uses a
+more declarative style of command-line parsing: you create an instance of
+OptionParser, populate it with options, and parse the command
+line. optparse allows users to specify options in the conventional
+GNU/POSIX syntax, and additionally generates usage and help messages for you.
+
+Here’s an example of using optparse in a simple script:
+
+from optparse import OptionParser
+...
+parser = OptionParser()
+parser.add_option("-f", "--file", dest="filename",
+                  help="write report to FILE", metavar="FILE")
+parser.add_option("-q", "--quiet",
+                  action="store_false", dest="verbose", default=True,
+                  help="don't print status messages to stdout")
+
+(options, args) = parser.parse_args()
+
+With these few lines of code, users of your script can now do the “usual thing”
+on the command-line, for example:
+
+<yourscript> --file=outfile -q
+
+As it parses the command line, optparse sets attributes of the
+options object returned by parse_args() based on user-supplied
+command-line values.  When parse_args() returns from parsing this command
+line, options.filename will be "outfile" and options.verbose will be
+False.  optparse supports both long and short options, allows short
+options to be merged together, and allows options to be associated with their
+arguments in a variety of ways.  Thus, the following command lines are all
+equivalent to the above example:
+
+<yourscript> -f outfile --quiet
+<yourscript> --quiet --file outfile
+<yourscript> -q -foutfile
+<yourscript> -qfoutfile
+
+Additionally, users can run one of the following
+
+<yourscript> -h
+<yourscript> --help
+
+and optparse will print out a brief summary of your script’s options:
+
+Usage: <yourscript> [options]
+
+Options:
+  -h, --help            show this help message and exit
+  -f FILE, --file=FILE  write report to FILE
+  -q, --quiet           don't print status messages to stdout
+
+where the value of yourscript is determined at runtime (normally from
+sys.argv[0]).

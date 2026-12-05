@@ -1,0 +1,13 @@
+Title: Apptainer
+Author: Wikipedia contributors
+Category: Operating Systems
+Tags: Operating Systems
+Source: https://en.wikipedia.org/wiki/Apptainer
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-28
+---
+Apptainer (formerly Singularity) is a free and open-source computer program that performs operating system-level virtualization also known as containerization.
+One of the main uses of Apptainer is to bring containers and reproducibility to scientific computing and the high-performance computing (HPC) world.
+The need for reproducibility requires the ability to use containers to move applications from system to system.
+Using Apptainer containers, developers can work in reproducible environments of their choosing and design, and these complete environments can easily be copied and executed on other platforms.
+In 2021, the company Sylabs forked the original Singularity project and released SingularityCE.  Later that year the community of the Singularity open source project voted to rename itself to Apptainer and also came under the umbrella of the Linux Foundation.  In October 2026 the SingularityCE project announced that it was shutting down.

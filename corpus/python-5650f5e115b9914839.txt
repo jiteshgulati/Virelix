@@ -1,0 +1,52 @@
+Title: decimal — Decimal fixed point and floating point arithmetic · Constants
+Author: Python Software Foundation and documentation contributors
+Category: Data Formats
+Tags: Data Formats, decimal, library
+Source: https://docs.python.org/3.11/library/decimal.html#constants
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+The constants in this section are only relevant for the C module. They
+are also included in the pure Python version for compatibility.
+
+32-bit
+
+64-bit
+
+decimal.MAX_PREC
+
+425000000
+
+999999999999999999
+
+decimal.MAX_EMAX
+
+425000000
+
+999999999999999999
+
+decimal.MIN_EMIN
+
+-425000000
+
+-999999999999999999
+
+decimal.MIN_ETINY
+
+-849999999
+
+-1999999999999999997
+
+decimal.HAVE_THREADS
+
+The value is True.  Deprecated, because Python now always has threads.
+
+Deprecated since version 3.9.
+
+decimal.HAVE_CONTEXTVAR
+
+The default value is True. If Python is configured using
+the --without-decimal-contextvar option,
+the C version uses a thread-local rather than a coroutine-local context and the value
+is False.  This is slightly faster in some nested context scenarios.
+
+New in version 3.8.3.

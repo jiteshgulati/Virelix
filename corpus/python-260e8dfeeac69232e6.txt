@@ -1,0 +1,37 @@
+Title: html.entities — Definitions of HTML general entities
+Author: Python Software Foundation and documentation contributors
+Category: Python
+Tags: Python, html.entities, library
+Source: https://docs.python.org/3.11/library/html.entities.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/html/entities.py
+
+This module defines four dictionaries, html5,
+name2codepoint, codepoint2name, and entitydefs.
+
+html.entities.html5
+
+A dictionary that maps HTML5 named character references [1] to the
+equivalent Unicode character(s), e.g. html5['gt;'] == '>'.
+Note that the trailing semicolon is included in the name (e.g. 'gt;'),
+however some of the names are accepted by the standard even without the
+semicolon: in this case the name is present with and without the ';'.
+See also html.unescape().
+
+New in version 3.3.
+
+html.entities.entitydefs
+
+A dictionary mapping XHTML 1.0 entity definitions to their replacement text in
+ISO Latin-1.
+
+html.entities.name2codepoint
+
+A dictionary that maps HTML entity names to the Unicode code points.
+
+html.entities.codepoint2name
+
+A dictionary that maps Unicode code points to HTML entity names.
+
+Footnotes

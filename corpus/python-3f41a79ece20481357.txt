@@ -1,0 +1,296 @@
+Title: multiprocessing — Process-based parallelism · Introduction
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, multiprocessing, library
+Source: https://docs.python.org/3.11/library/multiprocessing.html#introduction
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+multiprocessing is a package that supports spawning processes using an
+API similar to the threading module.  The multiprocessing package
+offers both local and remote concurrency, effectively side-stepping the
+Global Interpreter Lock by using
+subprocesses instead of threads.  Due
+to this, the multiprocessing module allows the programmer to fully
+leverage multiple processors on a given machine.  It runs on both Unix and
+Windows.
+
+The multiprocessing module also introduces APIs which do not have
+analogs in the threading module.  A prime example of this is the
+Pool object which offers a convenient means of
+parallelizing the execution of a function across multiple input values,
+distributing the input data across processes (data parallelism).  The following
+example demonstrates the common practice of defining such functions in a module
+so that child processes can successfully import that module.  This basic example
+of data parallelism using Pool,
+
+from multiprocessing import Pool
+
+def f(x):
+    return x*x
+
+if __name__ == '__main__':
+    with Pool(5) as p:
+        print(p.map(f, [1, 2, 3]))
+
+will print to standard output
+
+[1, 4, 9]
+
+See also
+
+concurrent.futures.ProcessPoolExecutor offers a higher level interface
+to push tasks to a background process without blocking execution of the
+calling process. Compared to using the Pool
+interface directly, the concurrent.futures API more readily allows
+the submission of work to the underlying process pool to be separated from
+waiting for the results.
+
+The Process class
+
+In multiprocessing, processes are spawned by creating a Process
+object and then calling its start() method.  Process
+follows the API of threading.Thread.  A trivial example of a
+multiprocess program is
+
+from multiprocessing import Process
+
+def f(name):
+    print('hello', name)
+
+if __name__ == '__main__':
+    p = Process(target=f, args=('bob',))
+    p.start()
+    p.join()
+
+To show the individual process IDs involved, here is an expanded example:
+
+from multiprocessing import Process
+import os
+
+def info(title):
+    print(title)
+    print('module name:', __name__)
+    print('parent process:', os.getppid())
+    print('process id:', os.getpid())
+
+def f(name):
+    info('function f')
+    print('hello', name)
+
+if __name__ == '__main__':
+    info('main line')
+    p = Process(target=f, args=('bob',))
+    p.start()
+    p.join()
+
+For an explanation of why the if __name__ == '__main__' part is
+necessary, see Programming guidelines.
+
+Contexts and start methods
+
+Depending on the platform, multiprocessing supports three ways
+to start a process.  These start methods are
+
+Changed in version 3.4: spawn added on all Unix platforms, and forkserver added for
+some Unix platforms.
+Child processes no longer inherit all of the parents inheritable
+handles on Windows.
+
+Changed in version 3.8: On macOS, the spawn start method is now the default.  The fork start
+method should be considered unsafe as it can lead to crashes of the
+subprocess as macOS system libraries may start threads. See bpo-33725.
+
+On POSIX using the spawn or forkserver start methods will also
+start a resource tracker process which tracks the unlinked named
+system resources (such as named semaphores or
+SharedMemory objects) created
+by processes of the program.  When all processes
+have exited the resource tracker unlinks any remaining tracked object.
+Usually there should be none, but if a process was killed by a signal
+there may be some “leaked” resources.  (Neither leaked semaphores nor shared
+memory segments will be automatically unlinked until the next reboot. This is
+problematic for both objects because the system allows only a limited number of
+named semaphores, and shared memory segments occupy some space in the main
+memory.)
+
+To select a start method you use the set_start_method() in
+the if __name__ == '__main__' clause of the main module.  For
+example:
+
+import multiprocessing as mp
+
+def foo(q):
+    q.put('hello')
+
+if __name__ == '__main__':
+    mp.set_start_method('spawn')
+    q = mp.Queue()
+    p = mp.Process(target=foo, args=(q,))
+    p.start()
+    print(q.get())
+    p.join()
+
+set_start_method() should not be used more than once in the
+program.
+
+Alternatively, you can use get_context() to obtain a context
+object.  Context objects have the same API as the multiprocessing
+module, and allow one to use multiple start methods in the same
+program.
+
+import multiprocessing as mp
+
+def foo(q):
+    q.put('hello')
+
+if __name__ == '__main__':
+    ctx = mp.get_context('spawn')
+    q = ctx.Queue()
+    p = ctx.Process(target=foo, args=(q,))
+    p.start()
+    print(q.get())
+    p.join()
+
+Note that objects related to one context may not be compatible with
+processes for a different context.  In particular, locks created using
+the fork context cannot be passed to processes started using the
+spawn or forkserver start methods.
+
+A library which wants to use a particular start method should probably
+use get_context() to avoid interfering with the choice of the
+library user.
+
+Warning
+
+The 'spawn' and 'forkserver' start methods cannot currently
+be used with “frozen” executables (i.e., binaries produced by
+packages like PyInstaller and cx_Freeze) on Unix.
+The 'fork' start method does work.
+
+Exchanging objects between processes
+
+multiprocessing supports two types of communication channel between
+processes:
+
+Queues
+
+Pipes
+
+Synchronization between processes
+
+multiprocessing contains equivalents of all the synchronization
+primitives from threading.  For instance one can use a lock to ensure
+that only one process prints to standard output at a time:
+
+from multiprocessing import Process, Lock
+
+def f(l, i):
+    l.acquire()
+    try:
+        print('hello world', i)
+    finally:
+        l.release()
+
+if __name__ == '__main__':
+    lock = Lock()
+
+    for num in range(10):
+        Process(target=f, args=(lock, num)).start()
+
+Without using the lock output from the different processes is liable to get all
+mixed up.
+
+Sharing state between processes
+
+As mentioned above, when doing concurrent programming it is usually best to
+avoid using shared state as far as possible.  This is particularly true when
+using multiple processes.
+
+However, if you really do need to use some shared data then
+multiprocessing provides a couple of ways of doing so.
+
+Shared memory
+
+Server process
+
+Using a pool of workers
+
+The Pool class represents a pool of worker
+processes.  It has methods which allows tasks to be offloaded to the worker
+processes in a few different ways.
+
+For example:
+
+from multiprocessing import Pool, TimeoutError
+import time
+import os
+
+def f(x):
+    return x*x
+
+if __name__ == '__main__':
+    # start 4 worker processes
+    with Pool(processes=4) as pool:
+
+        # print "[0, 1, 4,..., 81]"
+        print(pool.map(f, range(10)))
+
+        # print same numbers in arbitrary order
+        for i in pool.imap_unordered(f, range(10)):
+            print(i)
+
+        # evaluate "f(20)" asynchronously
+        res = pool.apply_async(f, (20,))      # runs in *only* one process
+        print(res.get(timeout=1))             # prints "400"
+
+        # evaluate "os.getpid()" asynchronously
+        res = pool.apply_async(os.getpid, ()) # runs in *only* one process
+        print(res.get(timeout=1))             # prints the PID of that process
+
+        # launching multiple evaluations asynchronously *may* use more processes
+        multiple_results = [pool.apply_async(os.getpid, ()) for i in range(4)]
+        print([res.get(timeout=1) for res in multiple_results])
+
+        # make a single worker sleep for 10 seconds
+        res = pool.apply_async(time.sleep, (10,))
+        try:
+            print(res.get(timeout=1))
+        except TimeoutError:
+            print("We lacked patience and got a multiprocessing.TimeoutError")
+
+        print("For the moment, the pool remains available for more work")
+
+    # exiting the 'with'-block has stopped the pool
+    print("Now the pool is closed and no longer available")
+
+Note that the methods of a pool should only ever be used by the
+process which created it.
+
+Note
+
+Functionality within this package requires that the __main__ module be
+importable by the children. This is covered in Programming guidelines
+however it is worth pointing out here. This means that some examples, such
+as the multiprocessing.pool.Pool examples will not work in the
+interactive interpreter. For example:
+
+>>> from multiprocessing import Pool
+>>> p = Pool(5)
+>>> def f(x):
+...     return x*x
+...
+>>> with p:
+...     p.map(f, [1,2,3])
+Process PoolWorker-1:
+Process PoolWorker-2:
+Process PoolWorker-3:
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+AttributeError: Can't get attribute 'f' on <module '__main__' (built-in)>
+AttributeError: Can't get attribute 'f' on <module '__main__' (built-in)>
+AttributeError: Can't get attribute 'f' on <module '__main__' (built-in)>
+
+(If you try this it will actually output three full tracebacks
+interleaved in a semi-random fashion, and then you may have to
+stop the parent process somehow.)

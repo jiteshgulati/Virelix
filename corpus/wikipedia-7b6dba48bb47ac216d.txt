@@ -1,0 +1,14 @@
+Title: Cover tree
+Author: Wikipedia contributors
+Category: Data Structures
+Tags: Data Structures
+Source: https://en.wikipedia.org/wiki/Cover_tree
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2023-10-31
+---
+The cover tree is a type of data structure in computer science that is specifically designed to facilitate the speed-up of a nearest neighbor search. It is a refinement of the Navigating Net data structure, and related to a variety of other data structures developed for indexing intrinsically low-dimensional data.
+The tree can be thought of as a hierarchy of levels with the top level containing the root point and the bottom level containing every point in the metric space.  Each level C is associated with an integer value i that decrements by one as the tree is descended. Each level C in the cover tree has three important properties:
+
+Nesting: Ci⊆Ci−1
+Covering: For every point p∈Ci−1, there exists a point q∈Ci such that the distance from p to q is less than or equal to 2i and exactly one such q is a parent of p.
+Separation: For all points p,q∈Ci, the distance from p to q is greater than 2i.

@@ -1,0 +1,11 @@
+Title: Cassowary (software)
+Author: Wikipedia contributors
+Category: Artificial Intelligence
+Tags: Artificial Intelligence
+Source: https://en.wikipedia.org/wiki/Cassowary_(software)
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-12
+---
+Cassowary is an incremental constraint-solving toolkit that efficiently solves systems of linear equalities and inequalities. Constraints may be either requirements or preferences. Client code specifies the constraints to be maintained, and the solver updates the constrained variables to have values that satisfy the constraints.
+Cassowary was developed by Greg J. Badros, Alan Borning, and Peter J. Stuckey, and was optimized for user interface applications. Badros used Cassowary amongst others for implementing Constraint Cascading Style Sheets (CCSS), an extension to Cascading Style Sheets (CSS). CCSS adds support for layout constraints. These allow designers to describe the layout of a web page in a more flexible manner. Cassowary is used to solve these constraints and calculate the final layout.
+The original distribution, unmaintained since 2000, included Smalltalk, C++ and Java implementations, along with bindings for GNU Guile, Python, and STk. Third-party implementations exist for JavaScript, Dart, Squeak, Python, the .NET Framework, and Rust.

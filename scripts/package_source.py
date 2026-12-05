@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path("scripts/release-files.txt")
 SOURCE_DIRECTORIES = {".github", "analysis", "backend", "corpus", "docs", "evaluation", "frontend", "scripts", "tests"}
-ROOT_FILES = {".env.example", ".gitignore", "CONTRIBUTING.md", "README.md", "THIRD_PARTY_NOTICES.md",
+ROOT_FILES = {".env.example", ".gitattributes", ".gitignore", "CONTRIBUTING.md", "README.md", "THIRD_PARTY_NOTICES.md",
               "requirements.txt", "requirements-auth.txt", "run.py"}
 EXCLUDED = {".git", ".auth", ".cache", ".pytest_cache", ".ruff_cache", ".venv", "__pycache__",
             "data", "design-reference", "dist", "node_modules", "playwright-report", "blob-report"}

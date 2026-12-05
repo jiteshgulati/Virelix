@@ -1,0 +1,10 @@
+Title: Immediately invoked function expression
+Author: Wikipedia contributors
+Category: Programming Languages
+Tags: Programming Languages
+Source: https://en.wikipedia.org/wiki/Immediately_invoked_function_expression
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-19
+---
+An immediately invoked function expression (or IIFE, pronounced "iffy" ) is a programming language idiom which produces a lexical scope using function scoping. It was popular in JavaScript as a method of supporting modular programming before the introduction of more standardized solutions such as CommonJS and ES modules.
+Immediately invoked function expressions can be used to avoid variable hoisting from within blocks, protecting against polluting the global environment and simultaneously allowing public access to methods while retaining privacy for variables defined within the function. In other words, it wraps functions and variables, keeping them out of the global scope and giving them a local scope.

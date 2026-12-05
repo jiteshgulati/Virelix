@@ -1,0 +1,28 @@
+Title: BackgroundFetchUpdateUIEvent
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/BackgroundFetchUpdateUIEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The BackgroundFetchUpdateUIEvent interface of the  is an event type for the ServiceWorkerGlobalScope.backgroundfetchsuccess_event and ServiceWorkerGlobalScope.backgroundfetchfail_event events, and provides a method for updating the title and icon of the app to inform a user of the success or failure of a background fetch.
+
+Constructor
+
+- BackgroundFetchUpdateUIEvent.BackgroundFetchUpdateUIEvent()
+  - : Creates a new BackgroundFetchUIEvent object. This constructor is not typically used, as the browser creates these objects itself for the ServiceWorkerGlobalScope.backgroundfetchsuccess_event and ServiceWorkerGlobalScope.backgroundfetchfail_event events.
+
+Instance properties
+
+_Also inherits properties from its parent, BackgroundFetchEvent._
+
+Instance methods
+
+_Also inherits methods from its parent, BackgroundFetchEvent._
+
+- BackgroundFetchUpdateUIEvent.updateUI()
+  - : Updates the title and icon in the user interface to show the status of a background fetch. Resolves with a Promise.
+
+Examples
+
+In this example, the backgroundfetchsuccess event is listened for, indicating that a fetch has completed successfully. The BackgroundFetchUpdateUIEvent.updateUI() method is then called, with a message to let the user know the episode they downloaded is ready.

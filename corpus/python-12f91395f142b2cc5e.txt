@@ -1,0 +1,167 @@
+Title: xml.sax.handler — Base classes for SAX handlers
+Author: Python Software Foundation and documentation contributors
+Category: Python
+Tags: Python, xml.sax.handler, library
+Source: https://docs.python.org/3.11/library/xml.sax.handler.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/xml/sax/handler.py
+
+The SAX API defines five kinds of handlers: content handlers, DTD handlers,
+error handlers, entity resolvers and lexical handlers. Applications normally
+only need to implement those interfaces whose events they are interested in;
+they can implement the interfaces in a single object or in multiple objects.
+Handler implementations should inherit from the base classes provided in the
+module xml.sax.handler, so that all methods get default implementations.
+
+class xml.sax.handler.ContentHandler
+
+This is the main callback interface in SAX, and the one most important to
+applications. The order of events in this interface mirrors the order of the
+information in the document.
+
+class xml.sax.handler.DTDHandler
+
+Handle DTD events.
+
+This interface specifies only those DTD events required for basic parsing
+(unparsed entities and attributes).
+
+class xml.sax.handler.EntityResolver
+
+Basic interface for resolving entities. If you create an object implementing
+this interface, then register the object with your Parser, the parser will call
+the method in your object to resolve all external entities.
+
+class xml.sax.handler.ErrorHandler
+
+Interface used by the parser to present error and warning messages to the
+application.  The methods of this object control whether errors are immediately
+converted to exceptions or are handled in some other way.
+
+class xml.sax.handler.LexicalHandler
+
+Interface used by the parser to represent low frequency events which may not
+be of interest to many applications.
+
+In addition to these classes, xml.sax.handler provides symbolic constants
+for the feature and property names.
+
+xml.sax.handler.feature_namespaces
+
+value: "http://xml.org/sax/features/namespaces"
+
+true: Perform Namespace processing.
+
+false: Optionally do not perform Namespace processing (implies
+namespace-prefixes; default).
+
+access: (parsing) read-only; (not parsing) read/write
+
+xml.sax.handler.feature_namespace_prefixes
+
+value: "http://xml.org/sax/features/namespace-prefixes"
+
+true: Report the original prefixed names and attributes used for Namespace
+declarations.
+
+false: Do not report attributes used for Namespace declarations, and
+optionally do not report original prefixed names (default).
+
+access: (parsing) read-only; (not parsing) read/write
+
+xml.sax.handler.feature_string_interning
+
+value: "http://xml.org/sax/features/string-interning"
+
+true: All element names, prefixes, attribute names, Namespace URIs, and
+local names are interned using the built-in intern function.
+
+false: Names are not necessarily interned, although they may be (default).
+
+access: (parsing) read-only; (not parsing) read/write
+
+xml.sax.handler.feature_validation
+
+value: "http://xml.org/sax/features/validation"
+
+true: Report all validation errors (implies external-general-entities and
+external-parameter-entities).
+
+false: Do not report validation errors.
+
+access: (parsing) read-only; (not parsing) read/write
+
+xml.sax.handler.feature_external_ges
+
+value: "http://xml.org/sax/features/external-general-entities"
+
+true: Include all external general (text) entities.
+
+false: Do not include external general entities.
+
+access: (parsing) read-only; (not parsing) read/write
+
+xml.sax.handler.feature_external_pes
+
+value: "http://xml.org/sax/features/external-parameter-entities"
+
+true: Include all external parameter entities, including the external DTD
+subset.
+
+false: Do not include any external parameter entities, even the external
+DTD subset.
+
+access: (parsing) read-only; (not parsing) read/write
+
+xml.sax.handler.all_features
+
+List of all features.
+
+xml.sax.handler.property_lexical_handler
+
+value: "http://xml.org/sax/properties/lexical-handler"
+
+data type: xml.sax.handler.LexicalHandler (not supported in Python 2)
+
+description: An optional extension handler for lexical events like
+comments.
+
+access: read/write
+
+xml.sax.handler.property_declaration_handler
+
+value: "http://xml.org/sax/properties/declaration-handler"
+
+data type: xml.sax.sax2lib.DeclHandler (not supported in Python 2)
+
+description: An optional extension handler for DTD-related events other
+than notations and unparsed entities.
+
+access: read/write
+
+xml.sax.handler.property_dom_node
+
+value: "http://xml.org/sax/properties/dom-node"
+
+data type: org.w3c.dom.Node (not supported in Python 2)
+
+description: When parsing, the current DOM node being visited if this is
+a DOM iterator; when not parsing, the root DOM node for iteration.
+
+access: (parsing) read-only; (not parsing) read/write
+
+xml.sax.handler.property_xml_string
+
+value: "http://xml.org/sax/properties/xml-string"
+
+data type: Bytes
+
+description: The literal string of characters that was the source for the
+current event.
+
+access: read-only
+
+xml.sax.handler.all_properties
+
+List of all known property names.

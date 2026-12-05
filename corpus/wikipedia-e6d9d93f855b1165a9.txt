@@ -1,0 +1,11 @@
+Title: Decentralized autonomous organization
+Author: Wikipedia contributors
+Category: Distributed Systems
+Tags: Distributed Systems
+Source: https://en.wikipedia.org/wiki/Decentralized_autonomous_organization
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-12-04
+---
+A decentralized autonomous organization (DAO) is a software system for organization of other computer programs handled through a decentralized ledger technology like a blockchain. These systems are used most commonly to handle voting and finances, among other processes. The precise legal status of this type of organization system is unclear.
+DAOs are closely associated with cryptocurrency and Web3. The name and concept originated with the 2016 launch of The DAO, a system built to manage an Ethereum-based venture capital fund amassing 3.6 million in ether cryptocurrency.
+The governance of DAOs is subject to controversy. As these often allocate and distribute tokens that grant voting rights, their accumulation may lead to concentration of power. In fact, the first DAO, was hacked and drained of approximately US$50 million, 3.6 million Ether,  just weeks after its launch..

@@ -1,0 +1,48 @@
+Title: ARIA: aria-valuemin attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-valuemin
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-valuemin attribute defines the minimum allowed value for a range widget.
+
+Description
+
+The aria-valuemin attribute defines the minimum value allowed for range widgets. It is similar to the min attribute of , , and  of type range, number and all the date-time types.
+
+When creating a range type role, including meter, scrollbar, slider, and spinbutton on a non-semantic element, the aria-valuemin enables defining a minimum that is less than the maximum value and is a required attribute of slider, scrollbar and spinbutton.
+
+Declaring the minimum and maximum values allows assistive technologies to convey the size of the range to users.
+
+The maximum value is defined with aria-valuemax.
+
+Values
+
+- <number>
+  - : A decimal number, below the maximum value.
+
+Associated interfaces
+
+- Element.ariaValueMin
+  - : The ariaValueMin property, part of the Element interface, reflects the value of the aria-valuemin attribute.
+- ElementInternals.ariaValueMin
+  - : The ariaValueMin property, part of the ElementInternals interface, reflects the value of the aria-valuemin attribute.
+
+Associated roles
+
+Used in roles:
+
+- meter
+- scrollbar
+- separator
+- slider
+- spinbutton
+
+Inherited into roles:
+
+- meter
+- progressbar
+- scrollbar
+- slider
+- spinbutton

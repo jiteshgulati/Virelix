@@ -1,0 +1,16 @@
+Title: Borůvka's algorithm
+Author: Wikipedia contributors
+Category: Algorithms
+Tags: Algorithms
+Source: https://en.wikipedia.org/wiki/Bor%C5%AFvka's_algorithm
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-10-07
+---
+Borůvka's algorithm is a greedy algorithm for finding a minimum spanning tree in a graph,
+or a minimum spanning forest in the case of a graph that is not connected.
+It was first published in 1926 by Otakar Borůvka as a method of constructing an efficient electricity network for Moravia.
+The algorithm was rediscovered by Choquet in 1938; again by Florek,  Łukasiewicz, Perkal, Steinhaus, and Zubrzycki in 1951; and again by Georges Sollin in 1965. This algorithm is frequently called Sollin's algorithm, especially in the parallel computing literature.
+The algorithm begins by finding the minimum-weight edge incident to each vertex of the graph, and adding all of those edges to the forest.
+Then, it repeats a similar process of finding the minimum-weight edge from each tree constructed so far to a different tree, and adding all of those edges to the forest.
+Each repetition of this process reduces the number of trees, within each connected component of the graph, to at most half of this former value,
+so after logarithmically many repetitions the process finishes. When it does, the set of edges it has added forms the minimum spanning forest.

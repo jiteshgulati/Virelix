@@ -1,0 +1,43 @@
+Title: ARIA: aria-rowcount attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowcount
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-rowcount attribute defines the total number of rows in a table, grid, or treegrid.
+
+Description
+
+Some tables have hundreds, even millions, of rows. Even for tables with fewer rows, loading only a subsection of rows may be a design requirement, improve performance, or improve user experience. When only a subset of rows are loaded, you do need to let all users know that only a subset of the data is being displayed. The aria-rowcount attribute is used to define the total number of rows in a table, grid, or treegrid.
+
+Included on the  element or on an element with a role of table, the value is the number of rows in the full table, as an integer. If the total number of rows is not known, include aria-rowcount="-1", which tells the browser to not count the total number of rows.
+
+If all of the rows are loaded and in the DOM, you don't need to include aria-rowcount as browsers automatically count the total number of rows. However, if the rows aren't all present in the DOM at any time, this attribute is needed to provide the number of rows when the full table size is known and to tell the browser to not automatically count the rows when the total number of rows is not known.
+
+Values
+
+- <integer>
+  - : The number of rows in the full table or -1 is the table size is not known.
+
+Associated interfaces
+
+- Element.ariaRowCount
+  - : The ariaRowCount property, part of the Element interface, reflects the value of the aria-rowcount attribute.
+- ElementInternals.ariaRowCount
+  - : The ariaRowCount property, part of the ElementInternals interface, reflects the value of the aria-rowcount attribute.
+
+Associated roles
+
+Used in roles:
+
+- table
+
+Inherited into roles:
+
+- grid
+- treegrid
+
+Example
+
+The following example shows a grid with 24 rows, of which the first row and rows 7 through 9 are displayed to the user.

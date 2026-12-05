@@ -1,0 +1,36 @@
+Title: FileSystemSyncAccessHandle: flush() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemSyncAccessHandle/flush
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The flush() method of the
+FileSystemSyncAccessHandle interface persists any changes made to the file associated with the handle via the  method to disk.
+
+Bear in mind that you only need to call this method if you need the changes committed to disk at a specific time, otherwise you can leave the underlying operating system to handle this when it sees fit, which should be OK in most cases.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+None ().
+
+Exceptions
+
+- InvalidStateError DOMException
+  - : Thrown if the associated access handle is already closed.
+
+Examples
+
+The following asynchronous event handler function is contained inside a Web Worker. On receiving a message from the main thread it:
+
+- Creates a synchronous file access handle.
+- Gets the size of the file and creates an ArrayBuffer to contain it.
+- Reads the file contents into the buffer.
+- Encodes the message and writes it to the end of the file.
+- Persists the changes to disk and closes the access handle.

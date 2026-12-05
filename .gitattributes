@@ -1,0 +1,2 @@
+# Preserve byte-level corpus checksums across Windows and Unix checkouts.
+/corpus/*.txt -text

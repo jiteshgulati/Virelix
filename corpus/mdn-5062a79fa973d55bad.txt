@@ -1,0 +1,56 @@
+Title: MediaSession
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/MediaSession
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The MediaSession interface of the Media Session API allows a web page to provide custom behaviors for standard media playback interactions, and to report metadata that can be sent by the user agent to the device or operating system for presentation in standardized user interface elements.
+
+For example, a smartphone might have a standard panel in its lock screen that provides controls for media playback and information display. A browser on the device can use MediaSession to make browser playback controllable from that standard/global user interface.
+
+Instance properties
+
+- MediaSession.metadata
+  - : Returns an instance of MediaMetadata, which contains rich media metadata for display in a platform UI.
+- MediaSession.playbackState
+  - : Indicates whether the current media session is playing. Valid values are none, paused, or playing.
+
+Instance methods
+
+- MediaSession.setActionHandler
+  - : Sets an action handler for a media session action, such as play or pause.
+- MediaSession.setCameraActive
+  - : Indicates to the user agent whether the user's camera is considered to be active.
+- MediaSession.setMicrophoneActive
+  - : Indicates to the user agent whether the user's microphone is considered to be currently muted.
+- MediaSession.setPositionState
+  - : Sets the current playback position and speed of the media currently being presented.
+- MediaSession.setScreenshareActive
+  - : Indicates to the user agent the screenshare capture state desired by the page.
+
+Examples
+
+Setting up action handlers for a music player
+
+The following example creates a new media session and assigns action handlers to it:
+
+Playing and pausing audio
+
+The following example sets up two functions for playing and pausing, then uses them as callbacks with the relevant action handlers.
+
+HTML
+
+JavaScript
+
+The action handlers update the output element when they run.
+
+Result
+
+Start playback using the audio controls, then use your device's media keys or browser or operating system media controls to play or pause the audio. The available controls depend on your browser and device. The output element shows which media session action handler ran.
+
+Using action handlers to control a slide presentation
+
+The "previousslide" and "nextslide" action handlers can be used to handle moving forward and backward through a slide presentation, for example when the user puts their presentation into a Picture-in-Picture API window, and presses the browser-supplied controls for navigating through slides.
+
+See Presenting Slides / Media Session Sample for a working example.

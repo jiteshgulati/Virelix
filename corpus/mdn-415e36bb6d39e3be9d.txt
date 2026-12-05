@@ -1,0 +1,28 @@
+Title: Warning: -file- is being assigned a //# sourceMappingURL, but already has one
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Already_has_pragma
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The JavaScript warning "-file- is being assigned a //# sourceMappingURL, but already has one." occurs when a source map has been specified more than once for a given JavaScript source.
+
+Message
+
+Error type
+
+A warning. JavaScript execution won't be halted.
+
+What went wrong?
+
+A source map has been specified more than once for a given JavaScript source.
+
+JavaScript sources are often combined and minified to make delivering them from the server more efficient. With source maps, the debugger can map the code being executed to the original source files. There are two ways to assign a source map, either by using a comment or by setting a header to the JavaScript file.
+
+Examples
+
+Setting source maps
+
+Setting a source map by using a comment in the file:
+
+Or, alternatively, you can set a header to your JavaScript file:

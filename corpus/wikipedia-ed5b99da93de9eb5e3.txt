@@ -1,0 +1,12 @@
+Title: Open Virtualization Alliance
+Author: Wikipedia contributors
+Category: Cloud Computing
+Tags: Cloud Computing
+Source: https://en.wikipedia.org/wiki/Open_Virtualization_Alliance
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-03
+---
+The Open Virtualization Alliance (OVA) was a Linux Foundation Collaborative Project committed to foster the adoption of free and open-source software virtualization solutions including KVM, but also software to manage such, e.g. oVirt. The consortium promoted examples of customer successes, encouraged interoperability and accelerated the expansion of the ecosystem of third party solutions around KVM.
+The OVA provided education, best practices and technical advice to help businesses understand and evaluate their virtualization options. The consortium complemented the existing open source communities managing the development of the KVM hypervisor and associated management capabilities, which are rapidly driving technology innovations for customers virtualizing both Linux and Windows® applications. The OVA was not a formal standards body and did not influence upstream development, but encouraged interoperability and the development of common interfaces and application programming interfaces (APIs) to ease the adoption of KVM for users.
+On 21 October 2013, it was announced that the Open Virtualization Alliance will become a Linux Foundation Collaborative Project.
+Having achieved its original purpose, on 1 December 2016, the OVA was officially dissolved.

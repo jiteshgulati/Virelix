@@ -1,0 +1,29 @@
+Title: signal — Set handlers for asynchronous events · Examples
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, signal, library
+Source: https://docs.python.org/3.11/library/signal.html#examples
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Here is a minimal example program. It uses the alarm() function to limit
+the time spent waiting to open a file; this is useful if the file is for a
+serial device that may not be turned on, which would normally cause the
+os.open() to hang indefinitely.  The solution is to set a 5-second alarm
+before opening the file; if the operation takes too long, the alarm signal will
+be sent, and the handler raises an exception.
+
+import signal, os
+
+def handler(signum, frame):
+    signame = signal.Signals(signum).name
+    print(f'Signal handler called with signal {signame} ({signum})')
+    raise OSError("Couldn't open device!")
+
+# Set the signal handler and a 5-second alarm
+signal.signal(signal.SIGALRM, handler)
+signal.alarm(5)
+
+# This open() may hang indefinitely
+fd = os.open('/dev/ttyS0', os.O_RDWR)
+
+signal.alarm(0)          # Disable the alarm

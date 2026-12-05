@@ -1,0 +1,40 @@
+Title: ARIA: aria-placeholder attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-placeholder
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-placeholder attribute defines a short hint (a word or short phrase) intended to help the user with data entry when a form control has no value. The hint can be a sample value or a brief description of the expected format.
+
+Description
+
+A placeholder is text that appears in the form control when it has no value set. The HTML placeholder attribute enables providing a sample value or a brief description of the expected format for several HTML  types and .
+
+If you are creating a textbox using any other element, placeholder is not supported. That is where aria-placeholder comes into play. The aria-placeholder attribute can be used to defines a short hint to help the user understand what type of data is expected when a non-semantic form control has no value.
+
+The placeholder hint should be shown to the user whenever the control's value is empty, including when a value is deleted.
+
+The aria-placeholder is used in addition to, not instead of, a label. They have different purposes and different functionality. A label explains what kind of information is expected. Placeholder text provides a hint about the expected value.
+
+Values
+
+- <string>
+  - : The word or short phrase to display in a control when the control has no value.
+
+Associated interfaces
+
+- Element.ariaPlaceholder
+  - : The ariaPlaceholder property, part of the Element interface, reflects the value of the aria-placeholder attribute.
+- ElementInternals.ariaPlaceholder
+  - : The ariaPlaceholder property, part of the ElementInternals interface, reflects the value of the aria-placeholder attribute.
+
+Associated roles
+
+Used in roles:
+
+- textbox
+
+Inherited into roles:
+
+- searchbox

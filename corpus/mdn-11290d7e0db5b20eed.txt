@@ -1,0 +1,44 @@
+Title: TransformStream
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/TransformStream
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The TransformStream interface of the Streams API represents a concrete implementation of the pipe chain _transform stream_ concept.
+
+It may be passed to the ReadableStream.pipeThrough() method in order to transform a stream of data from one format into another.
+For example, it might be used to decode (or encode) video frames, decompress data, or convert the stream from XML to JSON.
+
+A transformation algorithm may be provided as an optional argument to the object constructor.
+If not supplied, data is not modified when piped through the stream.
+
+TransformStream is a transferable object.
+
+Constructor
+
+- TransformStream.TransformStream
+  - : Creates and returns a transform stream object, optionally specifying a transformation object and queuing strategies for the streams.
+
+Instance properties
+
+- TransformStream.readable
+  - : The readable end of a TransformStream.
+- TransformStream.writable
+  - : The writable end of a TransformStream.
+
+Instance methods
+
+None
+
+Examples
+
+Anything-to-uint8array stream
+
+In the following example, a transform stream passes through all chunks it receives as Uint8Array values.
+
+Chaining multiple ReadableStreams together
+
+This is a useful one, where multiple streams can be conjoined. Examples include building a PWA with progressive loading and progressive streaming.
+
+Note that this is not resilient to other influences.

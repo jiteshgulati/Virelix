@@ -1,0 +1,14 @@
+Title: Sorting algorithm
+Author: Wikipedia contributors
+Category: Algorithms
+Tags: Algorithms
+Source: https://en.wikipedia.org/wiki/Sorting_algorithm
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-29
+---
+In computer science, a sorting algorithm is an algorithm that puts elements of a list into an order. The most frequently used orders are numerical order and lexicographical order, and either ascending order or descending order. Efficient sorting is important for optimizing the efficiency of other algorithms (such as search and merge algorithms) that require input data to be in sorted lists. Sorting is also often useful for canonicalizing data and for producing human-readable output.
+Formally, the output of any sorting algorithm must satisfy two conditions:
+
+The output is in monotonic order (each element is no smaller/larger than the previous element, according to the required order).
+The output is a permutation (a reordering, yet retaining all of the original elements) of the input.
+Although some algorithms are designed for sequential access, the highest-performing algorithms assume data is stored in a data structure which allows random access.

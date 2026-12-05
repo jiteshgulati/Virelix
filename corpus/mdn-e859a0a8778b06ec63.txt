@@ -1,0 +1,53 @@
+Title: MediaRecorderErrorEvent: error property
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorderErrorEvent/error
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The error read-only property of the
+MediaRecorderErrorEvent interface is a
+DOMException object providing details about the exception that was thrown
+by a MediaRecorder instance.
+
+When a MediaRecorderErrorEvent occurs, you can determine to some extent
+what went wrong by examining the error property within the
+MediaRecorderErrorEvent received by the MediaRecorder's
+MediaRecorder/error_event event handler, MediaRecorder/error_event.
+
+Value
+
+A DOMException describing the error represented by the event. The
+error's DOMException.name property's value may be any exception
+that makes sense during the handling of media recording, including these specifically
+identified by the specification. The descriptions here are generic ones; you'll find
+more specific ones to various scenarios in which they may occur in the corresponding
+method references.
+
+- InvalidStateError
+  - : An operation was attempted in a context in which it isn't allowed, or a request has
+    been made on an object that's deleted or removed.
+- NotSupportedError
+  - : A MediaRecorder couldn't be created because the specified options
+    weren't valid. The message attribute should provide additional
+    information, if it exists.
+- SecurityError
+  - : The MediaStream is configured to disallow recording. This may be the
+    case, for example, with sources obtained using MediaDevices.getUserMedia when the user denies permission to use an input device.
+- InvalidModificationError
+  - : The number of tracks on the stream being recorded has changed. You can't add or
+    remove tracks while recording media.
+- UnknownError
+  - : A non-security related error occurred that cannot otherwise be categorized.
+    Recording stops, the MediaRecorder's MediaRecorder.state becomes inactive,
+    one last MediaRecorder.dataavailable_event event is
+    sent to the MediaRecorder with the remaining received data, and finally a
+    MediaRecorder/stop_event event is sent.
+
+Examples
+
+Basic error-handling example
+
+This function creates and returns a MediaRecorder for a given
+MediaStream, configured to buffer data into an array and to watch for
+errors.

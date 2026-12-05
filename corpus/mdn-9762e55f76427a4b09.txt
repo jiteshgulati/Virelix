@@ -1,0 +1,30 @@
+Title: Reason: expected 'true' in CORS header 'Access-Control-Allow-Credentials
+Author: Mozilla Contributors
+Category: HTTP
+Tags: HTTP, http
+Source: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSMissingAllowCredentials
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Reason
+
+What went wrong?
+
+The CORS request requires that the server permit the use of
+credentials, but the server's Access-Control-Allow-Credentials
+header's value isn't set to true to enable their use.
+
+To fix this problem on the client side, revise the code to not request the use of
+credentials.
+
+- If using the Fetch API, make sure
+  Request.credentials is "omit".
+- If the request is being issued using XMLHttpRequest, make sure you're
+  not setting XMLHttpRequest.withCredentials to
+  true.
+- If using Server-sent events,
+  make sure EventSource.withCredentials is false (it's the
+  default value).
+
+To eliminate this error by changing the server's configuration, adjust the server's
+configuration to set the Access-Control-Allow-Credentials header's value to
+true.

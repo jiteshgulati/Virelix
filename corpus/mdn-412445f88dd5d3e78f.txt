@@ -1,0 +1,33 @@
+Title: FileSystemDirectoryHandle: entries() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryHandle/entries
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The entries() method of the
+FileSystemDirectoryHandle interface returns a new asynchronous iterator
+for the iteration of the key-value pairs of the entries within the FileSystemDirectoryHandle
+on which this method is called. The key-value pairs are
+in the form of an array like [key, value].
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+A new asynchronous iterator containing the key-value pairs of each entry within the FileSystemDirectoryHandle.
+
+Exceptions
+
+- NotAllowedError DOMException
+  - : Thrown if the  for the handle is not 'granted' in read mode.
+- NotFoundError DOMException
+  - : Thrown if the current entry is not found.
+
+Examples
+
+Use the for await...of loop can simplify the iteration process.

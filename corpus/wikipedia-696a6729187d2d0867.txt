@@ -1,0 +1,11 @@
+Title: K-sorted sequence
+Author: Wikipedia contributors
+Category: Algorithms
+Tags: Algorithms
+Source: https://en.wikipedia.org/wiki/K-sorted_sequence
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-06-28
+---
+In computer science, a nearly-sorted sequence, also known as roughly-sorted sequence and as k-sorted sequence is a sequence which is almost ordered. By almost ordered, it is meant that no element of the sequence is very far away from where it would be if the sequence were perfectly ordered. It is still possible that no element of the sequence is at the place where it should be if the sequence were perfectly ordered.
+k-sorting is the operation of reordering the elements of a sequence so that it becomes k-sorted. k-sorting is generally more efficient than sorting. Similarly, sorting a sequence is easier if it is known that the sequence is k-sorted.  So if a program needs only to consider k-sorted sequences as input or output, considering k-sorted sequences may save time.
+The radius of a sequence is a measure of presortedness, that is, its value indicate how much the elements in the list has to be moved to get a totally sorted value. In the above example of tweets which are sorted up to the second, the radius is bounded by the number of tweets in a second.

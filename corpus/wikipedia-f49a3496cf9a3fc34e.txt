@@ -1,0 +1,11 @@
+Title: High-water mark (computer security)
+Author: Wikipedia contributors
+Category: Security
+Tags: Security
+Source: https://en.wikipedia.org/wiki/High-water_mark_(computer_security)
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-09-05
+---
+In the fields of physical security and information security, the high-water mark for access control was introduced by Clark Weissman in 1969. It pre-dates the Bell–LaPadula security model, whose first volume appeared in 1972.
+Under high-water mark, any object less than the user's security level can be opened, but the object is relabeled to reflect the highest security level currently open, hence the name.
+The practical effect of the high-water mark was a gradual movement of all objects towards the highest security level in the system.  If user A is writing a CONFIDENTIAL document, and checks the unclassified dictionary, the dictionary becomes CONFIDENTIAL.  Then, when user B is writing a SECRET report and checks the spelling of a word, the dictionary becomes SECRET. Finally, if user C is assigned to assemble the daily intelligence briefing at the TOP SECRET level, reference to the dictionary makes the dictionary TOP SECRET, too.

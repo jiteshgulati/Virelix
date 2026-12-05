@@ -1,0 +1,45 @@
+Title: PerformanceContainerTiming: firstRenderTime property
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceContainerTiming/firstRenderTime
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The firstRenderTime read-only property of the PerformanceContainerTiming interface returns the time at which the rendering update ended for the first paint that contributed content to this container.
+
+This remains fixed at the time of the container's very first paint after registration, across every entry reported for that container.
+This differs from PerformanceContainerTiming.paintTime and PerformanceEntry.startTime, which reflect the paint that generated a particular entry.
+
+Value
+
+A DOMHighResTimeStamp measured relative to the time origin.
+
+Examples
+
+Observing that firstRenderTime stays fixed
+
+This example demonstrates that firstRenderTime stays fixed at the container's very first paint (while startTime and paintTime change with every entry).
+
+HTML
+
+First define a section element that is marked as a container root identified as "hero" by its containertiming attribute, along with a button to reset the example.
+
+Note that there is also hidden HTML (and code) for displaying log information.
+New log entries are added at the top of the log.
+
+JavaScript
+
+The following code first checks whether the browser supports "container" entries: if not, it logs that the feature is not supported.
+It then creates a PerformanceObserver that logs each entry's PerformanceContainerTiming.lastPaintedElement, and its firstRenderTime, PerformanceContainerTiming.paintTime, and PerformanceEntry.startTime.
+
+We then use Window.setInterval() to add a new paragraph to the container every second, stopping after five paragraphs.
+Each paragraph triggers a new paint and timing entry.
+Note that we add content on a timer rather than when the user clicks a button, because no entries are reported after the user interacts with the page (see Reporting stops after scrolling or user input).
+
+Last of all we add a click event handler to reset the example by reloading the page.
+
+Result
+
+A new paragraph is added every second.
+Each paragraph should trigger a new log where the firstRenderTime stays the same but the other properties change value.
+Click the Reset button to restart the example.

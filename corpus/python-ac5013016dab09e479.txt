@@ -1,0 +1,112 @@
+Title: enum — Support for enumerations · Utilities and Decorators
+Author: Python Software Foundation and documentation contributors
+Category: Data Structures
+Tags: Data Structures, enum, library
+Source: https://docs.python.org/3.11/library/enum.html#utilities-and-decorators
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+class enum.auto
+
+auto can be used in place of a value.  If used, the Enum machinery will
+call an Enum’s _generate_next_value_() to get an appropriate value.
+For Enum and IntEnum that appropriate value will be the last value plus
+one; for Flag and IntFlag it will be the first power-of-two greater
+than the highest value; for StrEnum it will be the lower-cased version of
+the member’s name.  Care must be taken if mixing auto() with manually
+specified values.
+
+auto instances are only resolved when at the top level of an assignment:
+
+-
+
+FIRST = auto() will work (auto() is replaced with 1);
+
+-
+
+SECOND = auto(), -2 will work (auto is replaced with 2, so 2, -2 is
+used to create the SECOND enum member;
+
+-
+
+THREE = [auto(), -3] will not work (<auto instance>, -3 is used to
+create the THREE enum member)
+
+Changed in version 3.11.1: In prior versions, auto() had to be the only thing
+on the assignment line to work properly.
+
+_generate_next_value_ can be overridden to customize the values used by
+auto.
+
+Note
+
+in 3.13 the default _generate_next_value_ will always return
+the highest member value incremented by 1, and will fail if any
+member is an incompatible type.
+
+@enum.property
+
+A decorator similar to the built-in property, but specifically for
+enumerations.  It allows member attributes to have the same names as members
+themselves.
+
+Note
+
+the property and the member must be defined in separate classes;
+for example, the value and name attributes are defined in the
+Enum class, and Enum subclasses can define members with the
+names value and name.
+
+New in version 3.11.
+
+@enum.unique
+
+A class decorator specifically for enumerations.  It searches an
+enumeration’s __members__, gathering any aliases it finds; if any are
+found ValueError is raised with the details:
+
+>>> from enum import Enum, unique
+>>> @unique
+... class Mistake(Enum):
+...     ONE = 1
+...     TWO = 2
+...     THREE = 3
+...     FOUR = 3
+...
+Traceback (most recent call last):
+...
+ValueError: duplicate values found in <enum 'Mistake'>: FOUR -> THREE
+
+@enum.verify
+
+A class decorator specifically for enumerations.  Members from
+EnumCheck are used to specify which constraints should be checked
+on the decorated enumeration.
+
+New in version 3.11.
+
+@enum.member
+
+A decorator for use in enums: its target will become a member.
+
+New in version 3.11.
+
+@enum.nonmember
+
+A decorator for use in enums: its target will not become a member.
+
+New in version 3.11.
+
+@enum.global_enum
+
+A decorator to change the str() and repr() of an enum
+to show its members as belonging to the module instead of its class.
+Should only be used when the enum members are exported
+to the module global namespace (see re.RegexFlag for an example).
+
+New in version 3.11.
+
+enum.show_flag_values(value)
+
+Return a list of all power-of-two integers contained in a flag value.
+
+New in version 3.11.

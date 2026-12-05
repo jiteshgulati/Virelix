@@ -1,0 +1,50 @@
+Title: dis — Disassembler for Python bytecode
+Author: Python Software Foundation and documentation contributors
+Category: Python
+Tags: Python, dis, library
+Source: https://docs.python.org/3.11/library/dis.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/dis.py
+
+The dis module supports the analysis of CPython bytecode by
+disassembling it. The CPython bytecode which this module takes as an input is
+defined in the file Include/opcode.h and used by the compiler and the
+interpreter.
+
+CPython implementation detail: Bytecode is an implementation detail of the CPython interpreter.  No
+guarantees are made that bytecode will not be added, removed, or changed
+between versions of Python.  Use of this module should not be considered to
+work across Python VMs or Python releases.
+
+Changed in version 3.6: Use 2 bytes for each instruction. Previously the number of bytes varied
+by instruction.
+
+Changed in version 3.10: The argument of jump, exception handling and loop instructions is now
+the instruction offset rather than the byte offset.
+
+Changed in version 3.11: Some instructions are accompanied by one or more inline cache entries,
+which take the form of CACHE instructions. These instructions
+are hidden by default, but can be shown by passing show_caches=True to
+any dis utility. Furthermore, the interpreter now adapts the
+bytecode to specialize it for different runtime conditions. The
+adaptive bytecode can be shown by passing adaptive=True.
+
+Example: Given the function myfunc():
+
+def myfunc(alist):
+    return len(alist)
+
+the following command can be used to display the disassembly of
+myfunc():
+
+>>> dis.dis(myfunc)
+  2           0 RESUME                   0
+
+  3           2 LOAD_GLOBAL              1 (NULL + len)
+             14 LOAD_FAST                0 (alist)
+             16 PRECALL                  1
+             20 CALL                     1
+             30 RETURN_VALUE
+
+(The “2” is a line number).

@@ -1,0 +1,13 @@
+Title: Learned sparse retrieval
+Author: Wikipedia contributors
+Category: Information Retrieval
+Tags: Information Retrieval
+Source: https://en.wikipedia.org/wiki/Learned_sparse_retrieval
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-01-14
+---
+Learned sparse retrieval (LSR) or sparse neural search is an approach to Information Retrieval which uses a sparse vector representation of queries and documents. It borrows techniques both from lexical bag-of-words  and vector embedding algorithms, and is claimed to perform better than either alone. The best-known sparse neural search systems are SPLADE and its successor SPLADE v2. Others include DeepCT, uniCOIL, EPIC, DeepImpact, TILDE and TILDEv2, Sparta, SPLADE-max, and DistilSPLADE-max.
+Multimodal Learned Sparse Retrieval. LSR approaches have also been extended to the vision-language domain, where they are applied to multimodal data, such as the combination of text and images. This expansion enables the retrieval of relevant content across different modalities, such as finding images based on text queries or vice versa.
+Some implementations of SPLADE have similar latency to Okapi BM25 lexical search while giving as good results as state-of-the-art neural rankers on in-domain data.
+The Official SPLADE model weights and training code is released under a Creative Commons NonCommercial license. But there are other independent implementations of SPLADE++ (a variant of SPLADE models) that are released under permissive licenses.
+SPRINT is a toolkit for evaluating neural sparse retrieval systems.

@@ -1,0 +1,14 @@
+Title: Abstraction inversion
+Author: Wikipedia contributors
+Category: Software Engineering
+Tags: Software Engineering
+Source: https://en.wikipedia.org/wiki/Abstraction_inversion
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-26
+---
+In computer programming, abstraction inversion is an anti-pattern arising when users of a construct need functions implemented within it but not exposed by its interface. The result is that the users re-implement the required functions in terms of the interface, which in its turn uses the internal implementation of the same functions. This may result in implementing lower-level features in terms of higher-level ones, thus the term 'abstraction inversion'.
+Possible ill-effects are:
+
+The user of such a re-implemented function may seriously underestimate its running-costs.
+The user of the construct is forced to obscure their implementation with complex mechanical details.
+Many users attempt to solve the same problem, increasing the risk of error.

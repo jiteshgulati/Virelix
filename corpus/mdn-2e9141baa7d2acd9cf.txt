@@ -1,0 +1,30 @@
+Title: AuthenticatorResponse
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/AuthenticatorResponse
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The AuthenticatorResponse interface of the Web Authentication API is the base interface for interfaces that provide a cryptographic root of trust for a key pair. The child interfaces include information from the browser such as the challenge origin and either may be returned from PublicKeyCredential.response.
+
+Interfaces based on AuthenticatorResponse
+
+Below is a list of interfaces based on the AuthenticatorResponse interface.
+
+- AuthenticatorAssertionResponse
+- AuthenticatorAttestationResponse
+
+Instance properties
+
+- AuthenticatorResponse.clientDataJSON
+  - : A JSON string in an ArrayBuffer, representing the client data that was passed to CredentialsContainer.create() or CredentialsContainer.get().
+
+Instance methods
+
+None.
+
+Examples
+
+Getting an AuthenticatorAssertionResponse
+
+Getting an AuthenticatorAttestationResponse

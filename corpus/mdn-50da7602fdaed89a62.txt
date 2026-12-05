@@ -1,0 +1,21 @@
+Title: SharedStorageSelectURLOperation
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SharedStorageSelectURLOperation
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The SharedStorageSelectURLOperation interface of the Shared Storage API represents a URL Selection output gate operation.
+
+Instance methods
+
+- SharedStorageSelectURLOperation.run
+  - : Defines the structure to which the run() method defined inside a URL Selection output gate operation should conform.
+
+Examples
+
+In this example, a class called SelectURLOperation is defined in a worklet and is registered using SharedStorageWorkletGlobalScope.register() with the name ab-testing. SharedStorageSelectURLOperation defines the structure to which this class needs to conform, essentially defining the parameters required for the run() method. Other than this requirement, the functionality of the class can be defined flexibly.
+
+In the main browsing context, the ab-testing operation is invoked using the WindowSharedStorage.selectURL() method:
+
+For more details about this example and links to other examples, see the Shared Storage API landing page.

@@ -1,0 +1,43 @@
+Title: AggregateError
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The AggregateError object represents an error when several errors need to be wrapped in a single error. It is thrown when multiple errors need to be reported by an operation, for example by Promise.any(), when all promises passed to it reject.
+
+Compared to SuppressedError, AggregateError represents a list of unrelated errors, while SuppressedError represents an error that happened during the handling of another error.
+
+AggregateError is a subclass of Error.
+
+Constructor
+
+- AggregateError/AggregateError
+  - : Creates a new AggregateError object.
+
+Instance properties
+
+_Also inherits instance properties from its parent Error_.
+
+These properties are defined on AggregateError.prototype and shared by all AggregateError instances.
+
+- Object/constructor
+  - : The constructor function that created the instance object. For AggregateError instances, the initial value is the AggregateError/AggregateError constructor.
+- Error/name
+  - : Represents the name for the type of error. For AggregateError.prototype.name, the initial value is "AggregateError".
+
+These properties are own properties of each AggregateError instance.
+
+- AggregateError/errors
+  - : An array representing the errors that were aggregated.
+
+Instance methods
+
+_Inherits instance methods from its parent Error_.
+
+Examples
+
+Catching an AggregateError
+
+Creating an AggregateError

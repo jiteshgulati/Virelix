@@ -1,0 +1,25 @@
+Title: CSSMediaRule
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/CSSMediaRule
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSSMediaRule interface represents a single CSS @media rule.
+
+Instance properties
+
+_Inherits properties from its ancestors CSSConditionRule, CSSGroupingRule, and CSSRule._
+
+- CSSMediaRule.media
+  - : Returns a MediaList representing the intended destination medium for style information.
+
+Instance methods
+
+_No specific methods; inherits methods from its ancestors CSSConditionRule, CSSGroupingRule, and CSSRule._
+
+Examples
+
+The CSS below includes a media query with one style rule.
+The MDN live sample infrastructure combines all the CSS blocks in the example into a single inline style with the id css-output, so we first use document.getElementById() to find that sheet.
+myRules[0] returns a CSSMediaRule object, from which we can get the mediaText.

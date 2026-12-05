@@ -1,0 +1,31 @@
+Title: GPURenderPassEncoder: beginOcclusionQuery() method
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/beginOcclusionQuery
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The beginOcclusionQuery() method of the
+GPURenderPassEncoder interface begins an occlusion query at the specified index of the relevant GPUQuerySet (provided as the value of the occlusionQuerySet descriptor property when invoking GPUCommandEncoder.beginRenderPass() to run the render pass).
+
+Syntax
+
+Parameters
+
+- queryIndex
+  - : The index in the GPUQuerySet to begin the occlusion query at.
+
+Return value
+
+None (undefined).
+
+Validation
+
+The following criteria must be met when calling beginOcclusionQuery(), otherwise a GPUValidationError is generated and the GPURenderPassEncoder becomes invalid:
+
+- A GPUQuerySet was specified in the occlusionQuerySet descriptor property when invoking the originating GPUCommandEncoder.beginRenderPass().
+- queryIndex is smaller than GPUQuerySet.count.
+- The queryIndex has not already been written to in the same render pass.
+- An occlusion query is not already active for this render pass (i.e., via a previous beginOcclusionQuery() call).
+
+Examples

@@ -1,0 +1,10 @@
+Title: Computer accessibility
+Author: Wikipedia contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI
+Source: https://en.wikipedia.org/wiki/Computer_accessibility
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-05-13
+---
+Computer accessibility refers to the accessibility of a computer system to all people, regardless of disability type, English literacy  or  digital fluency.  The term accessibility is most often used in reference to specialized hardware or software, or a combination of both, designed to enable the use of a computer by a person with a disability or impairment.
+Accessibility is often abbreviated as the numeronym a11y, where the number 11 refers to the number of letters omitted.  This parallels the abbreviations of internationalization and localization as i18n and l10n, respectively.  Moreover, a11y is also listed on the USPTO Supplemental Register under Accessibility Now, Inc.

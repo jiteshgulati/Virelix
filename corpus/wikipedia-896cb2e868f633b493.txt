@@ -1,0 +1,11 @@
+Title: Agent harness
+Author: Wikipedia contributors
+Category: Artificial Intelligence
+Tags: Artificial Intelligence
+Source: https://en.wikipedia.org/wiki/Agent_harness
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-12-02
+---
+An agent harness, also known as agent scaffolding, is the software infrastructure surrounding a large language model (LLM) that enables it to operate as an AI agent. It manages tool use, prompts, memory, state persistence, permissions, error handling, execution environments and feedback loops, as opposed to the model's internal reasoning. In 2023, the UK's AI Security Institute described an AI agent as being formed by the model plus the scaffolding. The relationship can be expressed as agent = model + harness. The term came into common use in 2026 to describe middleware between an AI agent and its output, though defining exactly what is and isn't a harness can be difficult. The harness can help with understanding otherwise opaque models by seeing how they behave so that AI safety can be improved.
+Because a "base model" LLM is a stateless probabilistic function that maps input token sequences to output token sequences, the harness is what makes an agent out of a model, i.e. a thing that interfaces with external tools, inputs and outputs non-token data (such as images), and interacts with a task-environment coherently over many rounds. Rather than repeatedly re-reading an ever-growing transcript inside the context window, a harness can offload record-keeping into a structured software environment that manages the agent's state. A minimal harness is unnecessary for a single prompt-and-response exchange, but becomes more useful as tasks grow multi-step, tool-oriented, or long-running.
+Popular agent harnesses are focused on AI-assisted software development, including Anthropic's Claude Code, OpenAI's Codex, Google DeepMind's Antigravity, AWS's open-source Strands, OpenCode, Microsoft's MDASH, DeepSeek Harness, Cursor, and oh-my-pi.

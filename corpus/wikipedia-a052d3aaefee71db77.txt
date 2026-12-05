@@ -1,0 +1,12 @@
+Title: Bitonic sorter
+Author: Wikipedia contributors
+Category: Algorithms
+Tags: Algorithms
+Source: https://en.wikipedia.org/wiki/Bitonic_sorter
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-12-04
+---
+Bitonic mergesort is a parallel algorithm for sorting. It is also used as a construction method for building a sorting network. The algorithm was devised by Ken Batcher. The resulting sorting networks consist of 𝒪(n(log⁡n)2) comparators and have a delay of 𝒪((log⁡n)2), where n is the number of items to be sorted. This makes it a popular choice for sorting large numbers of elements on an architecture which itself contains a large number of parallel execution units running in lockstep, such as a typical GPU.
+A sorted sequence is a monotone sequence—that is, a sequence which is either non-decreasing or non-increasing. A sequence is bitonic when it consists of a non-decreasing sequence followed by a non-increasing sequence, i.e. when there exists an index m for which x0≤⋯≤xm≥⋯≥xn−1.
+A bitonic sorter can only sort inputs that are bitonic. Bitonic sorters can be used to build a bitonic sort network that can sort arbitrary sequences by using the bitonic sorter with a sort-by-merge scheme, in which partial solutions are merged using bigger sorters.
+The following sections present the algorithm in its original formulation, which requires an input sequence whose length n is a perfect power of two. We will therefore let k=log2(n) be the integer for which n=2k, meaning that the bitonic sorters may be enumerated in order of increasing size by considering the successive values k=1,2,3,….

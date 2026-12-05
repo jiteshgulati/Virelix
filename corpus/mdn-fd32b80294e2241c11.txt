@@ -1,0 +1,37 @@
+Title: ReadableStreamBYOBRequest: respond() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBRequest/respond
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The respond() method of the ReadableStreamBYOBRequest interface is used to signal to the associated readable byte stream that the specified number of bytes were written into the ReadableStreamBYOBRequest.view.
+
+After this method is called, the ReadableStreamBYOBRequest/view will be transferred and no longer modifiable.
+
+Syntax
+
+Parameters
+
+- bytesWritten
+  - : The number of bytes written into ReadableStreamBYOBRequest.view.
+
+Return value
+
+None (undefined).
+
+Exceptions
+
+- TypeError
+  - : The request does not have an associated ReadableByteStreamController or the view buffer is not detached/cannot be transferred into.
+
+Examples
+
+The code below is taken from the live examples in Using readable byte stream.
+
+The method is called by an underlying byte source as part of making a zero-copy transfer of data to fulfill a pending read request from a consumer.
+The underlying source first writes data into the ReadableStreamBYOBRequest.view and then calls this respond() method to indicate _how_ much data was copied into the buffer, and cause the data to be transferred to the reader.
+
+The code below shows this case using a hypothetical readInto() method to copy data into the view:
+
+After the operation the byobRequest.view is detached and the request should be discarded.

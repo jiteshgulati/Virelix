@@ -1,0 +1,32 @@
+Title: XMLHttpRequestUpload
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequestUpload
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The XMLHttpRequestUpload interface represents the upload process for a specific XMLHttpRequest. It is an _opaque_ object that represents the underlying, browser-dependent, upload process. It is an XMLHttpRequestEventTarget and can be obtained by calling XMLHttpRequest.upload.
+
+Instance properties
+
+_This interface has no specific property, but inherits the properties of XMLHttpRequestEventTarget and of EventTarget._
+
+Instance methods
+
+_This interface has no specific method, but inherits the methods of XMLHttpRequestEventTarget and of EventTarget._
+
+Events
+
+_This interface has no specific event, but inherits the events of XMLHttpRequestEventTarget._
+
+Examples
+
+Uploading a file with a timeout
+
+This allows you to upload a file to a server; it displays a progress bar while the upload is happening as well as a message with the progress and the results, success or failure. An abort button allows you to stop an upload.
+
+HTML
+
+CSS
+
+JavaScript

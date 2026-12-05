@@ -1,0 +1,37 @@
+Title: FileSystemDirectoryReader: readEntries() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryReader/readEntries
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The FileSystemDirectoryReader interface's readEntries() method retrieves the directory entries
+within the directory being read and delivers them in an array to a provided callback function.
+
+The objects in the array are all based upon FileSystemEntry.
+Generally, they are either FileSystemFileEntry objects, which represent standard files, or FileSystemDirectoryEntry objects, which represent directories.
+
+Syntax
+
+Parameters
+
+- successCallback
+  - : A function which is called when the directory's contents have been retrieved. The
+    function receives a single input parameter: an array of file system entry objects,
+    each based on FileSystemEntry. Generally, they are either
+    FileSystemFileEntry objects, which represent standard files, or
+    FileSystemDirectoryEntry objects, which represent directories. If there
+    are no files left, or you've already called readEntries() on this
+    FileSystemDirectoryReader, the array is empty.
+- errorCallback
+  - : A callback function which is called if an error occurs while reading from the
+    directory. It receives one input parameter: a DOMException object
+    describing the error which occurred.
+
+Return value
+
+None (undefined).
+
+Examples
+
+See DataTransferItem.webkitGetAsEntry() for example code that uses this method.

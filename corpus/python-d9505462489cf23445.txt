@@ -1,0 +1,112 @@
+Title: zipfile — Work with ZIP archives · Path Objects
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, zipfile, library
+Source: https://docs.python.org/3.11/library/zipfile.html#path-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+class zipfile.Path(root, at='')
+
+Construct a Path object from a root zipfile (which may be a
+ZipFile instance or file suitable for passing to
+the ZipFile constructor).
+
+at specifies the location of this Path within the zipfile,
+e.g. ‘dir/file.txt’, ‘dir/’, or ‘’. Defaults to the empty string,
+indicating the root.
+
+Path objects expose the following features of pathlib.Path
+objects:
+
+Path objects are traversable using the / operator or joinpath.
+
+Path.name
+
+The final path component.
+
+Path.open(mode='r', *, pwd, **)
+
+Invoke ZipFile.open() on the current path.
+Allows opening for read or write, text or binary
+through supported modes: ‘r’, ‘w’, ‘rb’, ‘wb’.
+Positional and keyword arguments are passed through to
+io.TextIOWrapper when opened as text and
+ignored otherwise.
+pwd is the pwd parameter to
+ZipFile.open().
+
+Changed in version 3.9: Added support for text and binary modes for open. Default
+mode is now text.
+
+Changed in version 3.11.2: The encoding parameter can be supplied as a positional argument
+without causing a TypeError. As it could in 3.9. Code needing to
+be compatible with unpatched 3.10 and 3.11 versions must pass all
+io.TextIOWrapper arguments, encoding included, as keywords.
+
+Path.iterdir()
+
+Enumerate the children of the current directory.
+
+Path.is_dir()
+
+Return True if the current context references a directory.
+
+Path.is_file()
+
+Return True if the current context references a file.
+
+Path.exists()
+
+Return True if the current context references a file or
+directory in the zip file.
+
+Path.suffix
+
+The file extension of the final component.
+
+New in version 3.11: Added Path.suffix property.
+
+Path.stem
+
+The final path component, without its suffix.
+
+New in version 3.11: Added Path.stem property.
+
+Path.suffixes
+
+A list of the path’s file extensions.
+
+New in version 3.11: Added Path.suffixes property.
+
+Path.read_text(*, **)
+
+Read the current file as unicode text. Positional and
+keyword arguments are passed through to
+io.TextIOWrapper (except buffer, which is
+implied by the context).
+
+Changed in version 3.11.2: The encoding parameter can be supplied as a positional argument
+without causing a TypeError. As it could in 3.9. Code needing to
+be compatible with unpatched 3.10 and 3.11 versions must pass all
+io.TextIOWrapper arguments, encoding included, as keywords.
+
+Path.read_bytes()
+
+Read the current file as bytes.
+
+Path.joinpath(*other)
+
+Return a new Path object with each of the other arguments
+joined. The following are equivalent:
+
+>>> Path(...).joinpath('child').joinpath('grandchild')
+>>> Path(...).joinpath('child', 'grandchild')
+>>> Path(...) / 'child' / 'grandchild'
+
+Changed in version 3.10: Prior to 3.10, joinpath was undocumented and accepted
+exactly one parameter.
+
+The zipp project provides backports
+of the latest path object functionality to older Pythons. Use
+zipp.Path in place of zipfile.Path for early access to
+changes.

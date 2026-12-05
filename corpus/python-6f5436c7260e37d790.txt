@@ -1,0 +1,46 @@
+Title: os — Miscellaneous operating system interfaces · Inheritance of File Descriptors
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, os, library
+Source: https://docs.python.org/3.11/library/os.html#inheritance-of-file-descriptors
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+New in version 3.4.
+
+A file descriptor has an “inheritable” flag which indicates if the file descriptor
+can be inherited by child processes.  Since Python 3.4, file descriptors
+created by Python are non-inheritable by default.
+
+On UNIX, non-inheritable file descriptors are closed in child processes at the
+execution of a new program, other file descriptors are inherited.
+
+On Windows, non-inheritable handles and file descriptors are closed in child
+processes, except for standard streams (file descriptors 0, 1 and 2: stdin, stdout
+and stderr), which are always inherited.  Using spawn* functions,
+all inheritable handles and all inheritable file descriptors are inherited.
+Using the subprocess module, all file descriptors except standard
+streams are closed, and inheritable handles are only inherited if the
+close_fds parameter is False.
+
+On WebAssembly platforms wasm32-emscripten and wasm32-wasi, the file
+descriptor cannot be modified.
+
+os.get_inheritable(fd, /)
+
+Get the “inheritable” flag of the specified file descriptor (a boolean).
+
+os.set_inheritable(fd, inheritable, /)
+
+Set the “inheritable” flag of the specified file descriptor.
+
+os.get_handle_inheritable(handle, /)
+
+Get the “inheritable” flag of the specified handle (a boolean).
+
+Availability: Windows.
+
+os.set_handle_inheritable(handle, inheritable, /)
+
+Set the “inheritable” flag of the specified handle.
+
+Availability: Windows.

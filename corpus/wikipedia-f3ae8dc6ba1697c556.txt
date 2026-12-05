@@ -1,0 +1,14 @@
+Title: Characteristic samples
+Author: Wikipedia contributors
+Category: Machine Learning
+Tags: Machine Learning
+Source: https://en.wikipedia.org/wiki/Characteristic_samples
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-21
+---
+Characteristic samples is a concept in the field of grammatical inference, related to passive learning. In passive learning, an inference algorithm I is given a set of pairs of strings and labels S, and returns a representation R that is consistent with S. Characteristic samples consider the scenario when the goal is not only finding a representation consistent with S, but finding a representation that recognizes a specific target language.
+A characteristic sample of language L is a set of pairs of the form (s,l(s)) where:
+
+l(s)=1 if and only if s∈L
+l(s)=−1 if and only if s∉L
+Given the characteristic sample S, I's output on it is a representation R, e.g. an automaton, that recognizes L.

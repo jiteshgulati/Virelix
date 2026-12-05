@@ -1,0 +1,35 @@
+Title: Addition assignment (+=)
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand.
+
+Syntax
+
+Parameters
+
+- x
+  - : A valid assignment target, such as an identifier or a property accessor. Its current value is coerced to a string, a BigInt, or a number.
+- y
+  - : An expression with precedence 2 (assignment) or above. Its value is coerced to a string, a BigInt, or a number.
+
+Return value
+
+The string, BigInt, or number produced by x + y using the original value of x.
+
+Description
+
+x += y is equivalent to x = x + y, except that the expression x is only evaluated once.
+
+Examples
+
+Addition assignment using numbers
+
+Other non-string, non-BigInt values are coerced to numbers:
+
+Addition assignment using BigInts
+
+Addition assignment using strings

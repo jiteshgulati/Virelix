@@ -1,0 +1,120 @@
+Title: Adding captions and subtitles to HTML video
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, media
+Source: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adding_captions_and_subtitles_to_HTML5_video
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+In other articles we looked at how to build a cross-browser video player using the HTMLMediaElement and Window.fullScreen APIs, and also at how to style the player. This article will take the same player and show how to add captions and subtitles to it, using the WebVTT format and the track element.
+
+In this article, our example uses an excerpt from the Sintel open movie, created by the Blender Foundation.
+
+HTML and video captions
+
+Before diving into how to add captions to the video player, there are a number of things that we will first mention, which you should be aware of before we start.
+
+Captions versus subtitles
+
+Captions and subtitles are not the same thing: they have significantly different audiences, and convey different information, and it is recommended that you read up on the differences if you are not sure what they are. They are however implemented in the same way technically, so the material in this article will apply to both.
+
+For this article we will refer to the text tracks displayed as subtitles, as their content is aimed at hearing people who have difficulty understanding the language of the film, rather than deaf or hard-of-hearing people.
+
+The <track> element
+
+HTML allows us to specify subtitles for a video using the track element. The various attributes of this element allow us to specify such things as the type of content that we're adding, the language it's in, and of course a reference to the text file that contains the actual subtitle information.
+
+WebVTT
+
+The files that contain the actual subtitle data are text files that follow a specified format, in this case the Web Video Text Tracks (WebVTT) format.
+
+Video providers (such as the Blender Foundation) provide captions and subtitles in a text format with their videos, but they're usually in the SubRip Text (SRT) format. These can be easily converted to WebVTT using an online converter.
+
+Modifications to the HTML and CSS
+
+This section summarizes the modifications made to the previous article's code in order to facilitate the addition of subtitles to the video. If you are not interested in this, and just want to get straight into the JavaScript and more relevant CSS, skip to the Subtitle implementation section.
+
+In this example we are using a different video, Sintel, as it actually has some speech in it and therefore is better for illustrating how subtitles work!
+
+HTML markup
+
+As mentioned above, we need to make use of the new HTML <track> element to add our subtitle files to the HTML video. We actually have our subtitles in three different languages — English, German, and Spanish — so we will reference all three of the relevant VTT files by adding <track> elements inside our HTML <video> element:
+
+As you can see, each <track> element has the following attributes set:
+
+- kind is given a value of subtitles, indicating the type of content the files contain
+- label is given a value indicating which language that subtitle set is for — for example English or Deutsch — these labels will appear in the user interface to allow the user to easily select which subtitle language they want to see.
+- src is assigned a valid URL pointing to the relevant WebVTT subtitle file in each case.
+- srclang indicates what language each subtitle files' contents are in.
+- The default attribute is set on the English <track> element, indicating to the browser that this is the default subtitle file definition to use when subtitles have been turned on and the user has not made a specific selection.
+
+In addition to adding the <track> elements, we have also added a new button to control the subtitles menu that we will build. As a consequence, the video controls now look as follows:
+
+CSS changes
+
+There's almost no change to the CSS from the previous version, except one place where we replace width: calc(100% / 6) with width: calc(100% / 7) to account for the new button. We also set position: relative on the figure, so the subtitle menu popup could be positioned relative to it.
+
+No image is used for the captions button, so it is styled as:
+
+There are also other CSS changes that are specific to some extra JavaScript implementation, but these will be mentioned at the appropriate place below.
+
+Subtitle implementation
+
+A lot of what we do to access the video subtitles revolves around JavaScript. Similar to the video controls, if a browser supports HTML video subtitles, there will be a button provided within the native control set to access them. However, since we have defined our own video controls, this button is hidden, and we need to define our own.
+
+Browsers do vary as to what they support, so we will be attempting to bring a more unified UI to each browser where possible. There's more on browser compatibility issues later on.
+
+Initial setup
+
+As with all the other buttons, one of the first things we need to do is store a handle to the subtitles' button:
+
+We also initially turn off all subtitles, in case the browser turns any of them on by default:
+
+The video.textTracks property contains an array of all the text tracks attached to the video. We loop through each one and set its mode to hidden.
+
+Note: The WebVTT API gives us access to all the text tracks that are defined for an HTML video using the <track> element.
+
+Building a caption menu
+
+Our aim is to use the subtitles button we added earlier to display a menu that allows users to choose which language they want the subtitles displayed in, or to turn them off entirely.
+
+We have added the button, but before we make it do anything, we need to build the menu that goes with it. This menu is built dynamically, so that languages can be added or removed later by editing the <track> elements within the video's markup.
+
+All we need to do is to go through the video's textTracks, reading their properties and building the menu up from there:
+
+This code creates a documentFragment, which is used to hold an unordered list containing our subtitles menu. First of all an option is added to allow the user to switch all subtitles off, and then buttons are added for each text track, reading the language and label from each one.
+
+The creation of each list item and button is done by the createMenuItem() function, which is defined as follows:
+
+This function builds the required li and button elements, and returns them so they can be added to the subtitles menu list. It also sets up the required event listeners on the button to toggle the relevant subtitle set on or off. This is done by setting the required subtitle's mode attribute to showing, and setting the others to hidden.
+
+Once the menu is built, it is then inserted into the DOM at the bottom of the videoContainer.
+
+Initially the menu is hidden by default, so an event listener needs to be added to our subtitles button to toggle it:
+
+Subtitle menu CSS
+
+We also added some rudimentary styling for the newly created subtitles menu:
+
+Styling the displayed subtitles
+
+One of the less well known about and supported features of WebVTT is the ability to style the individual subtitles (something called text cues) via CSS.
+
+The ::cue pseudo-element is the key to targeting individual text track cues for styling, as it matches any defined cue. There are only a handful of CSS properties that can be applied to a text cue:
+
+- color
+- opacity
+- visibility
+- text-decoration
+- text-shadow
+- background shorthand properties
+- outline shorthand properties
+- font shorthand properties, including line-height
+- white-space
+
+For example, to change the text color of the text track cues you can write:
+
+If the WebVTT file uses voice spans, which allow cues to be defined as having a particular "voice":
+
+Then this specific 'voice' will be stylable like so:
+
+Result

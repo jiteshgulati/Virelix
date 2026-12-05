@@ -1,0 +1,50 @@
+Title: io — Core tools for working with streams · Text Encoding
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, io, library
+Source: https://docs.python.org/3.11/library/io.html#text-encoding
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+The default encoding of TextIOWrapper and open() is
+locale-specific (locale.getencoding()).
+
+However, many developers forget to specify the encoding when opening text files
+encoded in UTF-8 (e.g. JSON, TOML, Markdown, etc…) since most Unix
+platforms use UTF-8 locale by default. This causes bugs because the locale
+encoding is not UTF-8 for most Windows users. For example:
+
+# May not work on Windows when non-ASCII characters in the file.
+with open("README.md") as f:
+    long_description = f.read()
+
+Accordingly, it is highly recommended that you specify the encoding
+explicitly when opening text files. If you want to use UTF-8, pass
+encoding="utf-8". To use the current locale encoding,
+encoding="locale" is supported since Python 3.10.
+
+See also
+
+Python UTF-8 Mode
+
+Python UTF-8 Mode can be used to change the default encoding to
+UTF-8 from locale-specific encoding.
+
+PEP 686
+
+Python 3.15 will make Python UTF-8 Mode default.
+
+Opt-in EncodingWarning
+
+New in version 3.10: See PEP 597 for more details.
+
+To find where the default locale encoding is used, you can enable
+the -X warn_default_encoding command line option or set the
+PYTHONWARNDEFAULTENCODING environment variable, which will
+emit an EncodingWarning when the default encoding is used.
+
+If you are providing an API that uses open() or
+TextIOWrapper and passes encoding=None as a parameter, you
+can use text_encoding() so that callers of the API will emit an
+EncodingWarning if they don’t pass an encoding. However,
+please consider using UTF-8 by default (i.e. encoding="utf-8") for
+new APIs.

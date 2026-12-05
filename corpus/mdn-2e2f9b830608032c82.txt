@@ -1,0 +1,50 @@
+Title: ARIA: aria-valuemax attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-valuemax
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-valuemax attribute defines the maximum allowed value for a range widget.
+
+Description
+
+The aria-valuemax attribute defines the maximum value allowed for range widgets. It is similar to the max attribute of , , and  of type range, number and all the date-time types.
+
+When creating a range type role, including meter, scrollbar, slider, and spinbutton on a non-semantic element, the aria-valuemax enables defining a maximum that is more than the minimum value and is a required attribute of slider, scrollbar and spinbutton.
+
+Declaring the minimum and maximum values allows assistive technologies to convey the size of the range to users. The minimum value is defined with aria-valuemin.
+
+Values
+
+- <number>
+  - : An integer or decimal number that is greater than the minimum value.
+
+Associated interfaces
+
+- Element.ariaValueMax
+  - : The ariaValueMax property, part of the Element interface, reflects the value of the aria-valuemax attribute.
+- ElementInternals.ariaValueMax
+  - : The ariaValueMax property, part of the ElementInternals interface, reflects the value of the aria-valuemax attribute.
+
+Associated roles
+
+Used in roles:
+
+- meter
+- scrollbar (required)
+- separator
+- slider (required)
+- spinbutton (required)
+
+Inherited into roles:
+
+- meter
+- progressbar
+- scrollbar
+- slider
+- spinbutton
+
+Example
+
+The code below shows a slider with a maximum value of 9.

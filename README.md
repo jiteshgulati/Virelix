@@ -49,7 +49,7 @@ Password verification and recovery use SMTP when configured. Google sign-in is o
 | Layer | Technology |
 |---|---|
 | Backend | Python 3.11+ standard library (`http.server`, `hashlib.scrypt`, `json`, `threading`) |
-| Storage | JSON files with atomic writes and per-store locks; the sample corpus as `.txt` files |
+| Storage | JSON files with atomic writes and per-store locks; the shared corpus as `.txt` files |
 | Search engine | Custom loader, preprocessing pipeline and inverted index (`dict[term, dict[doc_id, Posting]]`) |
 | Frontend | HTML5, CSS3, Bootstrap 5.3 (vendored), vanilla JavaScript ES modules, no bundler |
 | Analysis | pandas and matplotlib for Search Analytics and Search Quality charts (see `requirements.txt`) |
@@ -152,6 +152,16 @@ One shared installation has exactly one Owner; ownership never transfers automat
 5. **Ranking.** `Score(d, q) = Σ tf(t, d)` over the query's distinct words, so a document mentioning "python" three times and "programming" twice scores 5 for `python programming`. Repeating a query word doesn't change any score. Equal scores are ordered by title, then document ID. Sorting and filters apply to the full result set before pagination.
 6. **Snippets.** For each result on the page, the 160–240 character passage containing the most distinct query words is shown, cut at sentence or word boundaries with the words highlighted. When the words only occur in the title, the document's opening is shown instead.
 
+## Shared corpus
+
+The application ships with 1,500 searchable technical TXT documents. The
+collection combines 32 originals, 560 MDN Web Docs articles, 330 official
+Python 3.11.18 documentation sections and 578 English Wikipedia articles.
+The documents are available to offline search after installation.
+[Corpus inventory](docs/corpus-inventory.md) ·
+[Attribution and licensing](corpus/licenses/README.md) ·
+[Preparation and validation](docs/search-quality.md#real-corpus-expansion)
+
 ## Search Quality
 
 Administrators and the Owner can run a controlled evaluation or retrieval benchmark in **Search
@@ -162,8 +172,9 @@ dataset, measured results, report downloads and independent review workflow.
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/search_quality.py validate
-python scripts/search_quality.py all
+python scripts/prepare_corpus.py freeze --destination analysis/output/original-corpus
+python scripts/search_quality.py validate --corpus analysis/output/original-corpus
+python scripts/search_quality.py all --corpus analysis/output/original-corpus
 ```
 
 ## Search analytics
@@ -225,12 +236,12 @@ Node.js and Playwright are development tools only. Latest verified results: [doc
 run.py                    entry point
 backend/                  server, routing, security, storage, services, search engine, telemetry
 frontend/                 index.html, CSS, ES-module JavaScript, brand assets, vendored Bootstrap and fonts
-corpus/                   31 sample .txt documents + inventory.json
+corpus/                   Shared technical TXT corpus, inventory and import licenses
 evaluation/               frozen relevance datasets for Search Quality (38 queries, natural questions, robustness cases)
 data/                     runtime data (git-ignored)
 analysis/                 query-log analysis (pandas) and figures (matplotlib); python -m analysis
 scripts/                  smoke_test.py · search_quality.py · benchmark_trace.py · package_source.py ·
-                          corpus_inventory.py · owner_recovery.py · smoke_ai.py · release-files.txt
+                          prepare_corpus.py · benchmark_corpus.py · corpus_inventory.py · owner_recovery.py · smoke_ai.py · release-files.txt
 tests/backend/  tests/e2e/
 docs/                     technical documentation, curated benchmark output and screenshots (see Documentation)
 ```
@@ -249,7 +260,7 @@ docs/                     technical documentation, curated benchmark output and 
 | Roles, permissions and onboarding | [roles-and-onboarding.md](docs/roles-and-onboarding.md) |
 | Optional AI, voice and external research | [ai-integration.md](docs/ai-integration.md) |
 | Design system | [design-system.md](docs/design-system.md) |
-| Sample corpus inventory | [corpus-inventory.md](docs/corpus-inventory.md) |
+| Shared corpus inventory and subject distribution | [corpus-inventory.md](docs/corpus-inventory.md) |
 | Source packaging and deployment status | [release-readiness.md](docs/release-readiness.md) |
 | Verified test results | [test-results.md](docs/test-results.md) |
 | Engineering decisions, performance measurements and verification evidence | [engineering-audit.md](docs/engineering-audit.md) |

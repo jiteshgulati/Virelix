@@ -1,0 +1,49 @@
+Title: ARIA: aria-checked attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-checked
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-checked attribute indicates the current "checked" state of checkboxes, radio buttons, and other widgets.
+
+Description
+
+The aria-checked attribute indicates whether the element is checked (true), unchecked (false), or if the checked status is indeterminate (mixed), meaning it is neither checked nor unchecked. The mixed value is supported by the tri-state input roles of checkbox and menuitemcheckbox.
+
+The mixed value is not supported on radio, menuitemradio, or switch and elements that inherits from these. The value will be false if mixed is set when not supported.
+
+The tabindex attribute is required to enable focus. JavaScript is required to toggle the aria-checked state. And, if this checkbox is part of a submittable form, more JavaScript is required to set a name and a value.
+
+The above could have been written as:
+
+By using the input element with type="checkbox" instead of ARIA, there is no need for any JavaScript.
+
+Values
+
+- false
+  - : The element supports being checked but is not currently checked.
+- true
+  - : The element is checked.
+- mixed
+  - : for checkbox and menuitemcheckbox only, equivalent to indeterminate, indicating a mixed mode value of neither checked nor unchecked.
+- undefined (default)
+  - : The element does not support being checked.
+
+Associated interfaces
+
+- Element.ariaChecked
+  - : The ariaChecked property, part of the Element interface, reflects the value of the aria-checked attribute.
+- ElementInternals.ariaChecked
+  - : The ariaChecked property, part of the ElementInternals interface, reflects the value of the aria-checked attribute.
+
+Associated roles
+
+Used in roles:
+
+- checkbox
+- menuitemcheckbox
+- menuitemradio
+- option
+- radio
+- switch

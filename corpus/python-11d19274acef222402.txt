@@ -1,0 +1,33 @@
+Title: cgi — Common Gateway Interface support
+Author: Python Software Foundation and documentation contributors
+Category: Python
+Tags: Python, cgi, library
+Source: https://docs.python.org/3.11/library/cgi.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/cgi.py
+
+Deprecated since version 3.11, will be removed in version 3.13: The cgi module is deprecated
+(see PEP 594 for details and alternatives).
+
+The FieldStorage class can typically be replaced with
+urllib.parse.parse_qsl() for GET and HEAD requests,
+and the email.message module or
+multipart for POST and PUT.
+Most utility functions have replacements.
+
+Support module for Common Gateway Interface (CGI) scripts.
+
+This module defines a number of utilities for use by CGI scripts written in
+Python.
+
+The global variable maxlen can be set to an integer indicating the maximum
+size of a POST request. POST requests larger than this size will result in a
+ValueError being raised during parsing. The default value of this
+variable is 0, meaning the request size is unlimited.
+
+Availability: not Emscripten, not WASI.
+
+This module does not work or is not available on WebAssembly platforms
+wasm32-emscripten and wasm32-wasi. See
+WebAssembly platforms for more information.

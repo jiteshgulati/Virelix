@@ -1,0 +1,39 @@
+Title: SecurePaymentConfirmationRequest
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SecurePaymentConfirmationRequest
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The SecurePaymentConfirmationRequest dictionary describes input to the Payment Request API when used to authenticate a user during an e-commerce transaction using SPC with Payment Request API.
+
+An instance of this dictionary must be passed into the PaymentRequest.PaymentRequest() constructor as the value of the data field corresponding to a supportedMethods value of "secure-payment-confirmation".
+
+Instance properties
+
+- challenge
+  - : An ArrayBuffer, TypedArray, or DataView provided by the relying party's server and used as a cryptographic challenge. This value will be signed by the authenticator and the signature will be sent back as part of AuthenticatorAttestationResponse.attestationObject. This helps prevent replay attacks.
+- credentialIds
+  - : A list of ArrayBuffer, TypedArray, or DataView. These Credential IDs represent Web Authentication credentials that have been registered with the relying party for authenticating during a payment with the associated instrument.
+- extensions
+  - : Any WebAuthn extensions that should be used for the passed credential(s). The caller does not need to specify the payment extension; this is added automatically.
+- instrument
+  - : The description of the instrument name and icon to display during registration and to be signed along with the transaction details. This is an object with the following properties:
+    - displayName
+      - : A string containing the payment instrument's name, which will be displayed to the user.
+    - icon
+      - : A string containing the URL of the payment instrument's icon.
+    - iconMustBeShown
+      - : A boolean value indicating whether the icon must be successfully fetched and shown for the request to succeed. Defaults to true.
+- locale
+  - : An optional list of well-formed BCP 47 language tag, in descending order of priority, that identify the local preferences of the website. That is, this represents a language priority list , which the user agent can use to perform language negotiation and locale-affected formatting with the caller.
+- payeeName
+  - : A string that serves as the display name of the payee that this SPC call is for (e.g., the merchant). Optional, may be provided alongside or instead of payeeOrigin.
+- payeeOrigin
+  - : A string that is the origin of the payee that this SPC call is for (e.g., the merchant). Optional, may be provided alongside or instead of payeeName.
+- rpId
+  - : A string that specifies the relying party's identifier (for example "login.example.org").
+- showOptOut
+  - : A boolean indicating whether the user should be given a chance to opt-out during the transaction dialog UX. Defaults to false.
+- timeout
+  - : The number of milliseconds before the request to sign the transaction details times out. At most 1 hour.

@@ -1,0 +1,21 @@
+Title: SharedStorageWorklet
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SharedStorageWorklet
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The SharedStorageWorklet interface of the Shared Storage API represents the shared storage worklet for the current origin.
+
+SharedStorageWorklet does not have its own properties or methods. Rather, it inherits the Worklet.addModule method from the Worklet interface. This method is used for adding a module.
+
+Unlike a regular Worklet:
+
+- If the calling site has not included the Shared Storage API in a privacy sandbox enrollment process, calls to sharedStorageWorklet.addModule() will be rejected.
+- SharedStorageWorklet allows only a single module to be added, for privacy reasons. Even with a successful enrollment, repeated calls to addModule() on the same shared storage worklet will be rejected.
+
+SharedStorageWorklet is accessed via WindowSharedStorage.worklet.
+
+Examples
+
+See the Shared Storage API landing page for a walkthrough of this example and links to other examples.

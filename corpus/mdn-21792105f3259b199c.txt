@@ -1,0 +1,25 @@
+Title: Reason: Did not find method in CORS header 'Access-Control-Allow-Methods
+Author: Mozilla Contributors
+Category: HTTP
+Tags: HTTP, http
+Source: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSMethodNotFound
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Reason
+
+What went wrong?
+
+The HTTP method being used by the CORS request is not included in the
+list of methods specified by the response's
+Access-Control-Allow-Methods header. This header specifies a
+comma-delimited list of the HTTP methods which may be used when using CORS to access
+the URL specified in the request; if the request is using any other method, this error
+occurs.
+
+For example, if the response includes:
+
+Trying to use a PUT request will fail with this error.
+
+Make sure your code only uses the permitted HTTP methods when accessing the service.
+
+If the server is not under your control, see Client-side considerations for alternative approaches.

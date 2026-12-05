@@ -1,0 +1,57 @@
+Title: CSSNumericValue: add() method
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/CSSNumericValue/add
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The add() method of the CSSNumericValue interface returns a new value that is the sum of the CSSNumericValue and the supplied values.
+
+Syntax
+
+Parameters
+
+- number1, …, numberN
+  - : Either a number or a .
+    A number is converted to a CSSUnitValue whose unit is "number", so 2 is treated as CSS.number(2).
+
+Return value
+
+A  if the CSSNumericValue and every supplied value have the same unit.
+Otherwise, a .
+
+Exceptions
+
+- TypeError
+  - : Thrown if the values have incompatible types, such as a length and a time.
+
+Description
+
+If the CSSNumericValue and all the supplied values have exactly the same unit, they're added together and returned as a single CSSUnitValue.
+For example, CSS.px(10).add(CSS.px(5)) returns 15px.
+
+Otherwise, the method returns a CSSMathSum that keeps each value as a separate term.
+Units aren't converted, so adding px, cm, and in lengths gives a sum with three terms, even though they could all be written in px.
+To combine terms like these, use CSSNumericValue.to() or CSSNumericValue.toSum().
+
+If the CSSNumericValue is already a CSSMathSum, the supplied values are added as extra terms of that sum, rather than the existing sum becoming one term inside a new sum.
+For example, CSS.px(1).add(CSS.percent(2)).add(CSS.em(3)) returns a sum with three terms: 1px, 2%, and 3em.
+The terms of the result are in order: first the CSSNumericValue (or, if it's already a CSSMathSum, its terms), then the supplied values in the order they were passed.
+
+The values must have types that can be added, such as two lengths, or a length and a percentage.
+Adding a length to a time, or to a plain number, throws a TypeError.
+
+Examples
+
+Adding values with the same unit
+
+When every value has the same unit, the result is a single CSSUnitValue:
+
+Adding values with different units
+
+Values with different units are kept as separate terms of a CSSMathSum.
+Each add() call adds its value to the existing sum, so the chained calls below produce a single sum with four terms:
+
+Adding values that can't be added
+
+Adding a length to a time throws a TypeError, and so does adding a length to a plain number:

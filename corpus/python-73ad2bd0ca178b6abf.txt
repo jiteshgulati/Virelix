@@ -1,0 +1,48 @@
+Title: collections — Container datatypes
+Author: Python Software Foundation and documentation contributors
+Category: Data Structures
+Tags: Data Structures, collections, library
+Source: https://docs.python.org/3.11/library/collections.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/collections/__init__.py
+
+This module implements specialized container datatypes providing alternatives to
+Python’s general purpose built-in containers, dict, list,
+set, and tuple.
+
+namedtuple()
+
+factory function for creating tuple subclasses with named fields
+
+deque
+
+list-like container with fast appends and pops on either end
+
+ChainMap
+
+dict-like class for creating a single view of multiple mappings
+
+Counter
+
+dict subclass for counting hashable objects
+
+OrderedDict
+
+dict subclass that remembers the order entries were added
+
+defaultdict
+
+dict subclass that calls a factory function to supply missing values
+
+UserDict
+
+wrapper around dictionary objects for easier dict subclassing
+
+UserList
+
+wrapper around list objects for easier list subclassing
+
+UserString
+
+wrapper around string objects for easier string subclassing

@@ -1,0 +1,98 @@
+Title: Audio and video manipulation
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, media
+Source: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_manipulation
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The beauty of the web is that you can combine technologies to create new forms. Having native audio and video in the browser means we can use these data streams with technologies such as canvas, WebGL or Web Audio API to modify audio and video directly, for example adding reverb/compression effects to audio, or grayscale/sepia filters to video. This article provides a reference to explain what you need to do.
+
+Video manipulation
+
+The ability to read the pixel values from each frame of a video can be very useful.
+
+Video and canvas
+
+The canvas element provides a surface for drawing graphics onto web pages; it is very powerful and can be coupled tightly with video.
+
+The general technique is to:
+
+1. Write a frame from the video element to the canvas element.
+2. Read the data from the <canvas> element and manipulate it.
+3. Write the manipulated data to your "display" <canvas> (which effectively can be the same element).
+4. Pause and repeat.
+
+For example, let's process a video to display it in greyscale. In this case, we'll show both the source video and the output greyscale frames. Ordinarily, if you were implementing a "play video in greyscale" feature, you'd probably add display: none to the style for the <video> element, to keep the source video from being drawn to the screen while showing only the canvas showing the altered frames.
+
+HTML
+
+We can set up our video player and <canvas> element like this:
+
+JavaScript
+
+This code handles altering the frames.
+
+Once the page has loaded you can call
+
+Result
+
+This is an example showing how to manipulate video frames using a canvas. For efficiency, you should consider using Window.requestAnimationFrame instead of setTimeout() when running on browsers that support it.
+
+You can achieve the same result by applying the filter-function/grayscale CSS function to the source <video> element.
+
+Video and WebGL
+
+WebGL is a powerful API that uses canvas to draw hardware-accelerated 3D or 2D scenes. You can combine WebGL and the video element to create video textures, which means you can put video inside 3D scenes.
+
+Playback rate
+
+We can also adjust the rate that audio and video plays at using an attribute of the audio and video element called HTMLMediaElement.playbackRate. playbackRate is a number that represents a multiple to be applied to the rate of playback, for example 0.5 represents half speed while 2 represents double speed.
+
+Note that the playbackRate property works with both <audio> and <video>, but in both cases, it changes the playback speed but _not_ the pitch. To manipulate the audio's pitch you need to use the Web Audio API. See the AudioBufferSourceNode.playbackRate property.
+
+Start the video, then adjust the slider to change the playback rate of the media:
+
+Audio manipulation
+
+playbackRate aside, to manipulate audio you'll typically use the Web Audio API.
+
+Selecting an audio source
+
+The Web Audio API can receive audio from a variety of sources, then process it and send it back out to an AudioDestinationNode representing the output device to which the sound is sent after processing.
+
+Audio filters
+
+The Web Audio API has a lot of different filter/effects that can be applied to audio using the BiquadFilterNode, for example.
+
+Common audio filters
+
+These are some common types of audio filter you can apply:
+
+- Low Pass: Allows frequencies below the cutoff frequency to pass through and attenuates frequencies above the cutoff.
+- High Pass: Allows frequencies above the cutoff frequency to pass through and attenuates frequencies below the cutoff.
+- Band Pass: Allows a range of frequencies to pass through and attenuates the frequencies below and above this frequency range.
+- Low Shelf: Allows all frequencies through, but adds a boost (or attenuation) to the lower frequencies.
+- High Shelf: Allows all frequencies through, but adds a boost (or attenuation) to the higher frequencies.
+- Peaking: Allows all frequencies through, but adds a boost (or attenuation) to a range of frequencies.
+- Notch: Allows all frequencies through, except for a set of frequencies.
+- All Pass: Allows all frequencies through, but changes the phase relationship between the various frequencies.
+
+Convolutions and impulses
+
+It's also possible to apply impulse responses to audio using the ConvolverNode. An impulse response is the sound created after a brief impulse of sound (like a hand clap). An impulse response will signify the environment in which the impulse was created (for example, an echo created by clapping your hands in a tunnel).
+
+Example
+
+See our HolySpaceCow example for an applied (but very, very silly) example.
+
+Spatial audio
+
+We can also position audio using a panner node. A panner node—PannerNode—lets us define a source cone as well as positional and directional elements, all in 3D space as defined using 3D cartesian coordinates.
+
+Example
+
+Examples
+
+- Various Web Audio API (and other) examples
+- THREE.js Video Cube example
+- Convolution Effects in Real-Time

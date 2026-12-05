@@ -1,0 +1,18 @@
+{
+  "review": "Provisional content-based judgments by the corpus preparation agent, recorded from direct document inspection before opening expanded rankings. No independent human adjudication or complete negative judgments.",
+  "queries": {
+    "api-natural": {"doc-407de88a5c": "The article defines an API and explains interfaces between programs."},
+    "api-phrase": {"doc-407de88a5c": "The introduction explicitly uses the complete phrase and explains the acronym."},
+    "binary-natural": {"doc-575e46138f": "The lead explains the midpoint comparison and iterative reduction of the sorted search interval."},
+    "inverted-natural": {"doc-89e5c43111": "The introduction defines the mapping from terms to positions or documents."},
+    "file-handling": {"doc-4a2b2e4eca": "The official example demonstrates open, context management, CSV reading and writing."},
+    "transactions": {"doc-5afa9eb802": "The lead defines a database transaction as a reliable unit of work.", "doc-284397a347": "The introductory example connects the ACID properties to a transfer."},
+    "processes": {"doc-e12d96fe7b": "The lead describes running programs and the relationship of a process to threads."},
+    "sql-null": {"doc-e50c86605d": "The article defines NULL in SQL and addresses comparison and missing values."},
+    "ml-classify": {"doc-4dfac79a36": "The introduction describes statistical classification and observations represented as features."},
+    "cache": {"doc-8d239cef1f": "The article defines general computing caches.", "doc-8b16e65d68": "The article explains the hardware interpretation of a cache hierarchy."},
+    "accessibility": {"doc-a712d3d464": "The article explains screen readers and their speech or braille output."},
+    "storage-query": {"doc-d1c787c55b": "The page explains the Web Storage API including the local storage concept."},
+    "cloud": {"doc-fec4e69468": "The article describes infrastructure supplied as a cloud computing service, including virtualization."}
+  }
+}

@@ -1,0 +1,34 @@
+Title: SyntaxError: unlabeled break must be inside loop or switch
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Bad_break
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The JavaScript exception "unlabeled break must be inside loop or switch" occurs when a Statements/break statement is not inside a loop or a Statements/switch statement.
+
+Message
+
+Error type
+
+SyntaxError.
+
+What went wrong?
+
+Statements/break statements can be used to exit a loop or a switch statement, and using them elsewhere is a syntax error. Alternatively, you can provide a label to the break statement to break out of any statement with that label — however, if the label does not reference a containing statement, another error SyntaxError: label not found will be thrown.
+
+Examples
+
+Unsyntactic break
+
+break cannot be used outside switch or loops.
+
+Maybe instead of break, you intend to use Statements/return to early-terminate a function.
+
+Using break in callbacks
+
+break cannot be used in callbacks, even if the callback is called from a loop.
+
+Instead, refactor the code so the break is used outside the callback.
+
+There's no way to early-terminate a Array/forEach loop. You can use Array/some instead, or convert it to a Statements/for...of loop.

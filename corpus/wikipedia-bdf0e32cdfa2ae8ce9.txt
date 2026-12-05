@@ -1,0 +1,24 @@
+Title: Access stratum
+Author: Wikipedia contributors
+Category: Computer Networks
+Tags: Computer Networks
+Source: https://en.wikipedia.org/wiki/Access_stratum
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2024-07-31
+---
+The access stratum (AS) in computer networking and telecommunications is a functional layer in the UMTS and LTE wireless telecom protocol stacks between radio network and user equipment.
+While the definition of the access stratum is very different between UMTS and LTE, in both cases the access stratum is responsible for transporting data over the wireless connection and managing radio resources. The radio network is also called access network.
+
+  +- - - - - -+       +- - - - - - -+
+  | HTTP      |       | Application |
+  +- - - - - -+       +- - - - - - -+
+  | TCP       |       | Transport   |
+  +- - - - - -+       +- - - - - - -+
+  | IP        |       | Internet    |
+  +- - - - - -+       +- - - - - - -+
+  | NAS       |       | Network     |
+  +- - - - - -+       +- - - - - - -+
+  | AS        |       | Link        |
+  +- - - - - -+       +- - - - - - -+
+  | Channels  |       | Physical    |
+  +- - - - - -+       +- - - - - - -+

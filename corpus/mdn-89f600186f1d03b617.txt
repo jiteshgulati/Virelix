@@ -1,0 +1,32 @@
+Title: ReadableStreamDefaultController: close() method
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultController/close
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The close() method of the ReadableStreamDefaultController interface closes the associated stream.
+
+Readers will still be able to read any previously-enqueued chunks from the stream, but once those are read, the stream will become closed. If you want to completely get rid of the stream and discard any enqueued chunks, you'd use ReadableStream.cancel() or ReadableStreamDefaultReader.cancel().
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+None (undefined).
+
+Exceptions
+
+- TypeError
+  - : Thrown if close() is called when the stream is not readable — because it is already closed, canceled, or errored — or because it has been requested to close by the underlying source but it has not yet done so because there are still enqueued chunks to read.
+
+Examples
+
+In the following simple example, a custom ReadableStream is created using a constructor (see our Simple random stream example for the full code). The start() function generates a random string of text every second and enqueues it into the stream.
+A cancel() function is also provided to stop the generation if ReadableStream.cancel() is called for any reason.
+
+When a button is pressed, the generation is stopped, the stream is closed using close(), and another function is run, which reads the data back out of the stream.

@@ -1,0 +1,20 @@
+Title: `maxlength` HTML attribute
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/maxlength
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The maxlength attribute defines the maximum string length that the user can enter into an  or . The attribute must have an integer value of 0 or higher.
+
+The length is measured in UTF-16, which is often but not always equal to the number of characters. If no maxlength is specified, or an invalid value is specified, the input has no maximum length.
+
+Any maxlength value must be greater than or equal to the value of minlength, if present and valid. The input will fail constraint validation if the length of the text value of the field is greater than maxlength UTF-16 code units long. Constraint validation is only applied when the value is changed by the user.
+
+Description
+
+Constraint validation
+
+While the browser will generally prevent user from entering more text than the maxlength attribute allows, should the length be longer than the maxlength allows, the read-only ValidityState.tooLong property of a ValidityState object will be true.
+
+Examples

@@ -1,0 +1,55 @@
+Title: Block statement
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/block
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+A block statement is used to group zero or more statements. The block is delimited by a pair of braces ("curly braces") and contains a list of zero or more statements and declarations.
+
+Syntax
+
+- StatementList
+  - : Statements and declarations grouped within the block statement.
+
+Description
+
+The block statement is often called the _compound statement_ in other languages. It allows you to use multiple statements where JavaScript expects only one statement. Combining statements into blocks is a common practice in JavaScript, especially when used in association with control flow statements like Statements/if...else and Statements/for. The opposite behavior is possible using an empty statement, where you provide no statement, although one is required.
+
+In addition, combined with block-scoped declarations like let, const, and class, blocks can prevent temporary variables from polluting the global namespace, just like IIFEs do.
+
+Block scoping rules with var or function declaration in non-strict mode
+
+Variables declared with var or created by function declarations in non-strict mode do not have block scope. Variables introduced within a block are scoped to the containing function or script, and the effects of setting them persist beyond the block itself. For example:
+
+This logs 2 because the var x statement within the block is in the same scope as the var x statement before the block.
+
+In non-strict code, function declarations inside blocks behave strangely. Do not use them.
+
+Block scoping rules with let, const, class, or function declaration in strict mode
+
+By contrast, identifiers declared with let, const, and class do have block scope:
+
+The x = 2 is limited in scope to the block in which it was defined.
+
+The same is true of const:
+
+Note that the block-scoped const c = 2 _does not_ throw a SyntaxError: Identifier 'c' has already been declared because it can be declared uniquely within the block.
+
+In strict mode, function declarations inside blocks are scoped to that block and are hoisted to the top of the block.
+
+Examples
+
+Using a block statement as the body of a for loop
+
+A for loop accepts a single statement as its body.
+
+If you want to use more than one statement in the loop body, you can group them into one block statement:
+
+Using a block statement to encapsulate data
+
+let and const declarations are scoped to the containing block. This allows you to hide data from the global scope without wrapping it in a function.
+
+using declarations in a block
+
+You can declare variables with Statements/using or Statements/await_using in a block, which causes the object stored in the variable to be disposed when control exits the block. For more information, see resource management.

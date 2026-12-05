@@ -1,0 +1,47 @@
+Title: CSS shadow parts
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Shadow_parts
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS shadow parts module defines the ::part() pseudo-element that can be set on a shadow host. Using this pseudo-element, you can enable shadow hosts to expose the selected element in the shadow tree to the outside page for styling purposes.
+
+By default, elements in a shadow tree can be styled only within their respective shadow roots. The CSS shadow parts module enables including a part attribute on template descendants that make up the custom element, exposing the shadow tree node to external styling via the ::part() pseudo-element.
+
+Reference
+
+Selectors
+
+- ::part()
+
+HTML attributes
+
+- part
+- exportparts
+
+Definitions
+
+- Shadow tree
+
+Guides
+
+- CSS pseudo-elements
+  - : Alphabetical list of pseudo-elements defined by all the CSS specifications and WebVTT
+
+- Web components
+  - : Overview of the different APIs that enable creating reusable custom elements or web components.
+
+Related concepts
+
+- HTML template element
+- HTML slot element
+- Element.part property
+- Element.shadowRoot property
+- Element.attachShadow() method
+- ShadowRoot interface
+- CSS scoping module
+  - :host
+  - :host()
+  - :host-context()
+  - ::slotted

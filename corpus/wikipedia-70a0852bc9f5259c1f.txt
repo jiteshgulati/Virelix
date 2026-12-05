@@ -1,0 +1,11 @@
+Title: Edge computing
+Author: Wikipedia contributors
+Category: Cloud Computing
+Tags: Cloud Computing
+Source: https://en.wikipedia.org/wiki/Edge_computing
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-24
+---
+Edge computing is a distributed computing model that brings computation and data storage closer to the sources of data. More broadly, it refers to any design that pushes computation physically closer to a user, so as to reduce the latency compared to when an application runs on a centralized data center.
+The term began being used in the 1990s to describe content delivery networks—these were used to deliver website and video content from servers located near users. In the early 2000s, these systems expanded their scope to hosting other applications, leading to early edge computing services. These services could do things like find dealers, manage shopping carts, gather real-time data, and place ads.
+The Internet of things (IoT), where devices are connected to the Internet, is often linked with edge computing.

@@ -1,0 +1,60 @@
+Title: weakref — Weak references · Finalizer Objects
+Author: Python Software Foundation and documentation contributors
+Category: Data Structures
+Tags: Data Structures, weakref, library
+Source: https://docs.python.org/3.11/library/weakref.html#finalizer-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+The main benefit of using finalize is that it makes it simple
+to register a callback without needing to preserve the returned finalizer
+object.  For instance
+
+>>> import weakref
+>>> class Object:
+...     pass
+...
+>>> kenny = Object()
+>>> weakref.finalize(kenny, print, "You killed Kenny!")
+<finalize object at ...; for 'Object' at ...>
+>>> del kenny
+You killed Kenny!
+
+The finalizer can be called directly as well.  However the finalizer
+will invoke the callback at most once.
+
+>>> def callback(x, y, z):
+...     print("CALLBACK")
+...     return x + y + z
+...
+>>> obj = Object()
+>>> f = weakref.finalize(obj, callback, 1, 2, z=3)
+>>> assert f.alive
+>>> assert f() == 6
+CALLBACK
+>>> assert not f.alive
+>>> f()                     # callback not called because finalizer dead
+>>> del obj                 # callback not called because finalizer dead
+
+You can unregister a finalizer using its detach()
+method.  This kills the finalizer and returns the arguments passed to
+the constructor when it was created.
+
+>>> obj = Object()
+>>> f = weakref.finalize(obj, callback, 1, 2, z=3)
+>>> f.detach()
+(<...Object object ...>, <function callback ...>, (1, 2), {'z': 3})
+>>> newobj, func, args, kwargs = _
+>>> assert not f.alive
+>>> assert newobj is obj
+>>> assert func(*args, **kwargs) == 6
+CALLBACK
+
+Unless you set the atexit attribute to
+False, a finalizer will be called when the program exits if it
+is still alive.  For instance
+
+>>> obj = Object()
+>>> weakref.finalize(obj, print, "obj dead or exiting")
+<finalize object at ...; for 'Object' at ...>
+>>> exit()
+obj dead or exiting

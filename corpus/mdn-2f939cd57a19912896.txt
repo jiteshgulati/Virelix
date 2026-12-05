@@ -1,0 +1,54 @@
+Title: Static initialization blocks
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Static initialization blocks are declared within a Statements/class. They contain statements to be evaluated during class initialization. This permits more flexible initialization logic than Classes/static properties, such as using try...catch or setting multiple fields from a single value. Initialization is performed in the context of the current class declaration, with access to private state, which allows the class to share information of its private elements with other classes or functions declared in the same scope (analogous to "friend" classes in C++).
+
+Syntax
+
+Description
+
+Without static initialization blocks, complex static initialization might be achieved by calling a static method after the class declaration:
+
+However, this approach exposes an implementation detail (the init() method) to the user of the class. On the other hand, any initialization logic declared outside the class does not have access to private static fields. Static initialization blocks allow arbitrary initialization logic to be declared within the class and executed during class evaluation.
+
+A Statements/class can have any number of static {} initialization blocks in its class body.
+These are evaluated, along with any interleaved static field initializers, in the order they are declared.
+Any static initialization of a super class is performed first, before that of its sub classes.
+
+The scope of the variables declared inside the static block is local to the block. This includes var, function, const, and let declarations. var declarations will not be hoisted out of the static block.
+
+The this inside a static block refers to the constructor object of the class.
+super.property can be used to access static properties of the super class.
+Note however that it is a syntax error to call Operators/super in a class static initialization block, or to use the Functions/arguments object.
+
+The statements are evaluated synchronously. You cannot use Operators/await or Operators/yield in this block. (Think of the initialization statements as being implicitly wrapped in a function.)
+
+The scope of the static block is nested _within_ the lexical scope of the class body, and can access private names declared within the class without causing a syntax error.
+
+Static field initializers and static initialization blocks are evaluated one-by-one. The initialization block can refer to field values above it, but not below it. All static methods are added beforehand and can be accessed, although calling them may not behave as expected if they refer to fields below the current block.
+
+A static initialization block may not have decorators (the class itself may).
+
+Examples
+
+Multiple blocks
+
+The code below demonstrates a class with static initialization blocks and interleaved static field initializers.
+The output shows that the blocks and fields are evaluated in execution order.
+
+Note that any static initialization of a super class is performed first, before that of its sub classes.
+
+Using this and super
+
+The this inside a static block refers to the constructor object of the class.
+This code shows how to access a public static field.
+
+The super.property syntax can be used inside a static block to reference static properties of a super class.
+
+Access to private elements
+
+This example below shows how access can be granted to a private instance field of a class from an object outside the class (example from the v8.dev blog):

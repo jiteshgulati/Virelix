@@ -1,0 +1,28 @@
+Title: SyntaxError: await/yield expression can't be used in parameter
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/await_yield_in_parameter
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The JavaScript exception "await expression can't be used in parameter" or "yield expression can't be used in parameter" occurs when the default parameter expression contains the Operators/await or Operators/yield keyword and has the effect of pausing default parameter evaluation.
+
+Message
+
+Error type
+
+SyntaxError
+
+What went wrong?
+
+The default expression must be able to evaluate _synchronously_. If it contains an await or yield expression, it will pause the evaluation of the default expression, which is not allowed.
+
+Examples
+
+Invalid cases
+
+Valid cases
+
+You can use the nullish coalescing assignment to provide a default value instead. If you want to treat null and undefined differently, you would need to use a condition.
+
+You are also allowed to use await or yield if the expression is contained in a function expression of the initializer and would not pause the evaluation of the default expression.

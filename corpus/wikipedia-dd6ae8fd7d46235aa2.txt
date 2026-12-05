@@ -1,0 +1,17 @@
+Title: ConcurTaskTrees
+Author: Wikipedia contributors
+Category: Software Engineering
+Tags: Software Engineering
+Source: https://en.wikipedia.org/wiki/ConcurTaskTrees
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-12
+---
+ConcurTaskTrees (CTT) is a notation for task model specifications used in the design of interactive applications, particularly within model-based user interface design.
+The main features of CTT are:
+
+Hierarchical structure, which provides a large range of granularity in describing large and small task structures;
+Graphical syntax, which reflects the logical structure in a tree-like form;
+Concurrent notation, enabling flexible task ordering.
+In the field of human–computer interaction, task models describe the logical activities an application should support to help users achieve their goals. Methods have been developed to derive user interfaces for different platforms from CTT specifications. The last evolution has been the introduction of preconditions.
+CTT has been applied in both academia and industry, particularly in domains such as enterprise resource planning (ERP) and safety-critical systems, including air traffic control. It has also been considered by the World Wide Web Consortium (W3C) for task model standardization.[1]
+Usability studies have been conducted on CTT, and it has been mapped into the Unified Modeling Language (UML).

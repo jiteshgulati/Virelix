@@ -1,0 +1,39 @@
+Title: PromiseRejectionEvent
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PromiseRejectionEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The PromiseRejectionEvent interface represents events which are sent to the global script context when JavaScript Promises are rejected. These events are particularly useful for telemetry and debugging purposes.
+
+For details, see Promise rejection events.
+
+Constructor
+
+- PromiseRejectionEvent.PromiseRejectionEvent
+  - : Creates a PromiseRejectionEvent event, given the type of event (unhandledrejection or rejectionhandled) and other details.
+
+Instance properties
+
+_Also inherits properties from its parent Event_.
+
+- PromiseRejectionEvent.promise
+  - : The JavaScript Promise that was rejected.
+- PromiseRejectionEvent.reason
+  - : A value or Object indicating why the promise was rejected, as passed to Promise.reject().
+
+Instance methods
+
+_This interface has no unique methods; inherits methods from its parent Event_.
+
+Events
+
+- Window/rejectionhandled_event
+  - : Fired when a JavaScript Promise is rejected, and after the rejection is handled by the promise's rejection handling code.
+- Window/unhandledrejection_event
+  - : Fired when a JavaScript Promise is rejected but there is no rejection handler to deal with the rejection.
+
+Examples
+
+This simple example catches unhandled promise rejections and logs them for debugging purposes.

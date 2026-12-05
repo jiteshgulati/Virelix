@@ -1,0 +1,36 @@
+Title: Input boundary assertion: ^, $
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+An input boundary assertion checks if the current position in the string is an input boundary. An input boundary is the start or end of the string; or, if the m flag is set, the start or end of a line.
+
+Syntax
+
+Description
+
+^ asserts that the current position is the start of input. $ asserts that the current position is the end of input. Both are _assertions_, so they don't consume any characters.
+
+More precisely, ^ asserts that the character to the left is out of bounds of the string; $ asserts that the character to the right is out of bounds of the string. If the m flag is set, ^ also matches if the character to the left is a line terminator character, and $ also matches if the character to the right is a line terminator.
+
+Unless the m flag is set, these assertions only make sense when no characters are expected to the left or right of them. For example, f^o never matches because it's not possible for ^ to both be at the start of the string and have a character to its left.
+
+These assertions don't change the match locations when the y flag is used — see also anchored sticky flag.
+
+Examples
+
+Removing trailing slashes
+
+The following example removes trailing slashes from a URL string:
+
+Matching file extensions
+
+The following example checks file types by matching the file extension, which always comes at the end of the string:
+
+Matching entire input
+
+Sometimes you want to make sure that your regex matches the entire input, not just a substring of the input. For example, if you are determining if a string is a valid identifier, you can add input boundary assertions to both ends of the pattern:
+
+This function is useful when doing codegen (generating code using code), because you can use valid identifiers differently from other string properties, such as dot notation instead of bracket notation:

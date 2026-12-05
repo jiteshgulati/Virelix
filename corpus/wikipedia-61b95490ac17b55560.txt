@@ -1,0 +1,10 @@
+Title: AI infrastructure
+Author: Wikipedia contributors
+Category: Computer Networks
+Tags: Computer Networks
+Source: https://en.wikipedia.org/wiki/AI_infrastructure
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-12-03
+---
+AI infrastructure comprises the physical and software systems used to develop, train, deploy and operate artificial intelligence (AI) models and applications. In a narrow sense, the term refers to the physical computing resources that underpin AI, including semiconductors, processors, memory, servers, storage, networking equipment and data centres. Broader descriptions also include the software that makes this hardware usable, such as drivers, compilers, machine-learning frameworks, resource-management systems and cloud platforms.
+AI infrastructure is one part of a wider AI supply chain that also includes training data, models and applications. It may be owned and operated by an organisation, obtained through cloud computing, or provided through shared public or national computing programmes. The expansion of AI has made access to advanced chips, cloud capacity, electricity and suitable sites a subject of industrial policy, competition policy and environmental assessment.

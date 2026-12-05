@@ -1,0 +1,24 @@
+Title: subprocess — Subprocess management · Security Considerations
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, subprocess, library
+Source: https://docs.python.org/3.11/library/subprocess.html#security-considerations
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Unlike some other popen functions, this library will not
+implicitly choose to call a system shell.  This means that all characters,
+including shell metacharacters, can safely be passed to child processes.
+If the shell is invoked explicitly, via shell=True, it is the application’s
+responsibility to ensure that all whitespace and metacharacters are
+quoted appropriately to avoid
+shell injection
+vulnerabilities. On some platforms, it is possible
+to use shlex.quote() for this escaping.
+
+On Windows, batch files (*.bat or *.cmd) may be launched by the
+operating system in a system shell regardless of the arguments passed to this
+library. This could result in arguments being parsed according to shell rules,
+but without any escaping added by Python. If you are intentionally launching a
+batch file with arguments from untrusted sources, consider passing
+shell=True to allow Python to escape special characters. See gh-114539
+for additional discussion.

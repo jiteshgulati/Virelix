@@ -1,0 +1,31 @@
+Title: FileSystemWritableFileStream
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemWritableFileStream
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The FileSystemWritableFileStream interface of the File System API is a  object with additional convenience methods, which operates on a single file on disk. The interface is accessed through the  method.
+
+Instance properties
+
+_Inherits properties from its parent, WritableStream._
+
+Instance methods
+
+_Inherits methods from its parent, WritableStream._
+
+-
+  - : Writes content into the file the method is called on, at the current file cursor offset.
+-
+  - : Updates the current file cursor offset to the position (in bytes) specified.
+-
+  - : Resizes the file associated with the stream to be the specified size in bytes.
+
+Examples
+
+The following asynchronous function opens the 'Save File' picker, which returns a  once a file is selected. From this, a writable stream is created using the  method.
+
+A text string is then written to the stream, which is subsequently closed.
+
+The following examples show different options that can be passed into the write() method.

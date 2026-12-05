@@ -1,0 +1,32 @@
+Title: Profiler: Profiler() constructor
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Profiler/Profiler
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The Profiler() constructor creates a new Profiler object.
+
+Once created, the new profiler will start collecting samples.
+
+Syntax
+
+Parameters
+
+- options
+  - : Options for this profiler. This is an object containing the following properties:
+    - maxBufferSize
+      - : A number indicating the maximum number of samples to take. Once this number is reached, the browser will fire the Profiler.samplebufferfull_event event at the profiler, and no more samples will be recorded.
+    - sampleInterval
+      - : The time interval between samples, in milliseconds.
+
+Exceptions
+
+- RangeError
+  - : Thrown if the sampleInterval option is less than zero.
+- NotAllowedError DOMException
+  - : Thrown if the document was not served with a document policy that included the "js-profiling" configuration point.
+
+Examples
+
+This example creates a profiler which will take up to 1000 samples, sampling every 10 milliseconds.

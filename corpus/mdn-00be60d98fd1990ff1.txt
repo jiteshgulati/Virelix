@@ -1,0 +1,32 @@
+Title: BackgroundFetchEvent
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/BackgroundFetchEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The BackgroundFetchEvent interface of the  is the event type for background fetch events dispatched on the ServiceWorkerGlobalScope.
+
+It is the event type passed to ServiceWorkerGlobalScope/backgroundfetchclick_event event and ServiceWorkerGlobalScope/backgroundfetchabort_event event.
+
+Constructor
+
+- BackgroundFetchEvent.BackgroundFetchEvent()
+  - : Creates a new BackgroundFetchEvent object. This constructor is not typically used, as the browser creates these objects itself and provides them to background fetch event callbacks.
+
+Instance properties
+
+_Also inherits properties from its parent, ExtendableEvent._
+
+- BackgroundFetchEvent.registration
+  - : Returns the BackgroundFetchRegistration that the event was initialized to.
+
+Instance methods
+
+_Also inherits methods from its parent, ExtendableEvent._
+
+None.
+
+Examples
+
+In this example, if the user clicks on the user interface displaying the download progress, a new window will open. The current BackgroundFetchRegistration is returned by calling event.registration.

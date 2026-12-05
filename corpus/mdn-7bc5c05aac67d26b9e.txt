@@ -1,0 +1,58 @@
+Title: ARIA: aria-readonly attribute
+Author: Mozilla Contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI, accessibility
+Source: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-readonly
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The aria-readonly attribute indicates that the element is not editable, but is otherwise operable.
+
+Description
+
+When you want to indicate that an interactive element works but is not editable, set aria-readonly="true". This indicates to the user that an interactive element that would normally be focusable and copyable has been placed in a read-only (not disabled) state.
+
+When aria-readonly is set to true, it means the user can read but not set the value of the widget. Read-only elements are still relevant to the user, so you should not prevent the user from navigating to the element or its focusable descendants or copying the value.
+
+Examples include:
+
+- Form elements which should not be changed.
+- Row and column headers in a spreadsheet.
+- The total value in a shopping cart.
+
+If the element is unavailable for interaction, use aria-disabled instead.
+
+Values
+
+- true
+  - : The element is readonly.
+- false (default)
+  - : The element is not readonly.
+
+Associated interfaces
+
+- Element.ariaReadOnly
+  - : The ariaReadOnly property, part of the Element interface, reflects the value of the aria-readonly attribute.
+- ElementInternals.ariaReadOnly
+  - : The ariaReadOnly property, part of the ElementInternals interface, reflects the value of the aria-readonly attribute.
+
+Associated roles
+
+Used in roles:
+
+- checkbox
+- combobox
+- grid
+- gridcell
+- listbox
+- radiogroup
+- slider
+- spinbutton
+- textbox
+
+Inherited into roles:
+
+- columnheader
+- rowheader
+- searchbox
+- switch
+- treegrid

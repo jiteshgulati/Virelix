@@ -1,0 +1,47 @@
+Title: traceback — Print or retrieve a stack traceback · FrameSummary Objects
+Author: Python Software Foundation and documentation contributors
+Category: Software Engineering
+Tags: Software Engineering, traceback, library
+Source: https://docs.python.org/3.11/library/traceback.html#framesummary-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+New in version 3.5.
+
+A FrameSummary object represents a single frame
+in a traceback.
+
+class traceback.FrameSummary(filename, lineno, name, lookup_line=True, locals=None, line=None)
+
+Represents a single frame in the
+traceback or stack that is being formatted
+or printed. It may optionally have a stringified version of the frame’s
+locals included in it. If lookup_line is False, the source code is not
+looked up until the FrameSummary has the line
+attribute accessed (which also happens when casting it to a tuple).
+line may be directly provided, and will prevent line
+lookups happening at all. locals is an optional local variable
+dictionary, and if supplied the variable representations are stored in the
+summary for later display.
+
+FrameSummary instances have the following attributes:
+
+filename
+
+The filename of the source code for this frame. Equivalent to accessing
+f.f_code.co_filename on a
+frame object f.
+
+lineno
+
+The line number of the source code for this frame.
+
+name
+
+Equivalent to accessing f.f_code.co_name on
+a frame object f.
+
+line
+
+A string representing the source code for this frame, with leading and
+trailing whitespace stripped.
+If the source is not available, it is None.

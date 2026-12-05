@@ -1,0 +1,24 @@
+Title: PerformanceNavigationTiming: activationStart property
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming/activationStart
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The activationStart read-only property represents the time between when a document starts prerendering and when it is activated.
+
+Value
+
+A DOMHighResTimeStamp representing the duration between document prerendering start and activation in milliseconds.
+
+The value is 0 if the page has not prerendered or is still prerendering.
+
+Examples
+
+Detecting prerendered pages
+
+When a prerendered document is activated, activationStart is set to the current time. The following function can check whether a page is Document.prerendering or has already prerendered:
+
+Measuring user-perceived performance milestones
+
+With prerendered pages, a page may have been created long before it was actually navigated to. When using the Performance API on prerendered pages, it is vital to compare returned values with activationStart in order to avoid misleading measurements.

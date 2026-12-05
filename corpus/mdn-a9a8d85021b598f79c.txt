@@ -1,0 +1,45 @@
+Title: TaskSignal: any() static method
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/TaskSignal/any_static
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The TaskSignal.any() static method takes an iterable of AbortSignal objects and returns a TaskSignal. The returned task signal is aborted when any of the abort signals is aborted.
+
+When the task signal is aborted, its AbortSignal.reason property will be set to the reason of the first signal that is aborted.
+
+Syntax
+
+Parameters
+
+- signals
+  - : An iterable (such as an Array) of abort signals.
+- init
+  - : Contains optional configuration parameters. Currently only one property is defined:
+    - priority
+      - : One of the following:
+        - A priority string which is one of user-blocking, user-visible and background.
+        - A TaskSignal.
+
+Return value
+
+A TaskSignal instance. It will be aborted when the first signal passed into signals is aborted. When this happens:
+
+- Its AbortSignal.reason property will be set to the reason of the signal that caused this signal to abort.
+
+- Its TaskSignal.priority property will be determined by the priority parameter:
+  - If the priority parameter was a string, it will be the value of the string.
+  - If the priority parameter was a TaskSignal, it will be the value of that signal's TaskSignal/priority.
+
+Description
+
+The abort-signal cleanup considerations described for AbortSignal/any_static also apply to TaskSignal.any(). There is no method to unsubscribe the returned signal from its input signals, and aborting it does not abort the other input signals or cancel their timeouts.
+
+If init.priority is a signal with a changeable priority, the returned signal is also kept alive while it has a priority source and either prioritychange listeners or internal priority change steps registered by an API. Remove listeners added by your code when they are no longer needed. Aborting the signal does not remove its prioritychange listeners or stop it from following priority changes.
+
+Examples
+
+Using TaskSignal.any()
+
+This example demonstrates combining both a signal from a TaskController, and a timeout signal from AbortSignal/timeout_static.

@@ -1,0 +1,99 @@
+Title: Introduction to CSS clipping
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Masking/Clipping
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+CSS clipping enables you to define visible portions of an element while hiding other parts, effectively "clipping" its content within a specific shape or area. With clipping, elements aren't limited to being rendered as rectangles and can be designed in visually engaging ways. This guide explores the clip-path property along with some examples.
+
+CSS clipping
+
+Clipping is a CSS technique used to clip (hide) sections of an element, displaying only the area of the element located within a developer-defined path. Clips areas are created by vector paths; anything in the path is visible while areas outside the path are hidden.
+
+The clip-path property
+
+The clip-path property applies clipping. The value it accepts is a vector path defining the area of the element that should remain visible. The path can be defined using boxes, a reference to an SVG <clipPath>, or CSS shapes and paths. In the following example, we clip a blue square div, creating a diamond, using the basic-shape/polygon function as the clipping path:
+
+With the clip-path property, you can make complex shapes by clipping an element to a <basic-shape> or to an SVG source. You can animate and transition clip-path shapes if the declared states have the same number of vector points.
+
+Values of the clip-path property
+
+To visually clip an element, the clip-path property is set to either a <geometry-box>, a url_value to a clipPath clip source, or a basic-shape created with shape function.
+
+Geometry boxes
+
+The clip-path hides everything outside of the clipped region. The most basic clipping is done via a geometry box. You can clip an element based on its margin, border, padding, or content. The effects of these visual box values can be achieved via other CSS properties, such as setting the border-color to transparent and the background-origin to the desired visual box. We're looking at these values mostly because these values are used in conjunction with the shape functions, which we'll look at later, to define the origin of the shape clip path.
+
+Understanding the reference box used by CSS shapes is important when using clip-path, especially with basic shapes, as the reference box defines a shape's coordinate system.
+
+Visual box values
+
+This live example demonstrates the clip-path property's different visual box values on an element, while comparing it to the CSS background-origin property. We've applied a border, a background-color, a background-image, and padding to the blockquote. Select a radio button to update the --value to a different <geometry-box> value, which updates the background-origin and the clip-path resolved values.
+
+When a <geometry> box is specified in combination with a <basic-shape>, the value defines the reference box for the basic shape. If specified by itself, it causes the edges of the specified box, including any corner shaping (such as a border-radius), to be the clipping path.
+
+Shape origin
+
+The previous example may make you think that the <geometry-box> values are useless, as you can use background-origin instead. And you can. But when clipping using basic shapes, the <geometry-box>, when included along with a <basic-shape> as the clip-path value, defines the reference box for, or origin of, that shape. We can combine the two previous examples to demonstrate this.
+
+For another example, see clip-path shapes and geometry boxes.
+
+Even values like clip-path: margin-box can be useful. In addition to creative visuals made by placing the clip-path's edge at the margin-box edge, any computed value for clip-path, other than none, results in the creation of a new stacking context the same way that CSS opacity does for values other than 1.
+
+Clipping to basic shapes
+
+The clip-path property's support of basic-shape values provides a powerful way to shape elements. The various shape function enable defining precise clipping regions, effectively sculpting elements into unique forms. The basic shape functions, include:
+
+- basic-shape/circle
+- basic-shape/ellipse
+- basic-shape/inset
+- basic-shape/path
+- basic-shape/polygon
+- basic-shape/rect
+- basic-shape/shape
+- basic-shape/xywh
+
+The size and position of these shapes are defined by the <geometry-box> value, which defaults to border-box being used as the reference box if the clip-path value includes a shape without the <geometry-box> component value.
+
+Some of these functions appear to only provide basic predefined clipping options. They may appear to replicate effects you can create with border-radius, but if you toggled the border-radius property in the previous example, you may have noticed the power of CSS clipping. Shapes provide even more control. For example, inset() enables clipping a rectangle with precise margins. The real power and control comes with path(), shape(), and even polygon(), which allows for custom multi-point shapes.
+
+Creating polygons
+
+With polygon(), by defining pairs of coordinates, each of which represents a vertex of the shape. you can create intricate forms like stars or abstract figures. The coordinates define vector points connected by straight lines.
+
+Here we use the polygon() function to create a star:
+
+Animation
+
+Clipped shapes can be animated and transitioned by declaring the same number of vector points for the different states.
+
+The path() function
+
+The path() function enables drawing shapes using SVG commands. The function accepts the equivalent of the SVG d attribute as the function's parameter.
+
+The star from the previous example can be created using path():
+
+Curved lines
+
+With path(), we are not limited to straight lines. In this example, we use the path() function to create a heart:
+
+SVG as source
+
+Instead of passing an SVG d attribute string as the path() function argument, the value of the clip-path property can reference the SVG clipPath element directly.
+
+The id of the <clipPath> is the parameter of the url_function function.
+
+Shape function
+
+The SVG path syntax is not the most intuitive. For this reason, CSS also offers a shape() function. The shape() function also takes path drawing directive, but with a syntax that is more human readable. We can recreate the heart with more declarative CSS:
+
+The shape() function is more robust in that it accepts CSS values and units (path() is limited to coordinates), including using CSS math functions like calc(). By using variables, we can create shapes (and boxes) of many different sizes:
+
+Wrapping text around your clipped shapes
+
+Clipped elements are still rectangular boxed. Clipping means your element doesn't look like a box; but it is still a box. To wrap inline content around the non-rectangular (or rectangular) shapes you define, use the shape-outside property. By default, inline content wraps around its margin box; shape-outside provides a way to customize this wrapping, making it possible to wrap text around the elements you've clipped, following the clip path you replicated rather than the element's rectangular box.
+
+The content includes two elements to be clipped and the content that will be shaped around them.
+
+In addition to applying the same shape for both the clip-shape and shape-outside properties, the clipped element has to be floated so that the clipped element is on the same line as the content.

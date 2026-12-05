@@ -1,0 +1,41 @@
+Title: FileSystemFileEntry: file() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileEntry/file
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The FileSystemFileEntry interface's method
+file() returns a
+File object which can be used to read data from the file represented by
+the directory entry.
+
+Syntax
+
+Parameters
+
+- successCallback
+  - : A callback function which is called when the File has been created
+    successfully; the File is passed into the callback as the only parameter.
+- errorCallback
+  - : If provided, this must be a method which is called when an error occurs while trying
+    to create the File. This callback receives as input a
+    DOMException object describing the error.
+
+Return value
+
+None (undefined).
+
+Examples
+
+This example establishes a method, readFile(), reads a text file and calls
+a specified callback function with the received text (in a string)
+once the read is completed. If an error occurs, a specified (optional) error callback is
+called.
+
+This function calls file(), specifying as its success callback a method
+which proceeds to use a FileReader to read the file as text. The
+FileReader's FileReader/load_event event handler is set up to deliver the loaded string to
+the successCallback specified when the readFile() method was
+called; similarly, its FileReader/error_event handler is set up to call the
+errorCallback specified.

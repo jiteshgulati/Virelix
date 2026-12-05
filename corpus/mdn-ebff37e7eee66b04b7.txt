@@ -1,0 +1,26 @@
+Title: DASH Adaptive Streaming for HTML video
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API/DASH_Adaptive_Streaming
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Dynamic Adaptive Streaming over HTTP (DASH) is an adaptive streaming protocol. This means that it allows for a video stream to switch between bit rates on the basis of network performance, in order to keep a video playing.
+
+First you'll need to convert your WebM video to a DASH manifest with the accompanying video files in various bit rates. To start with you'll only need the FFmpeg program from ffmpeg.org, with libvpx and libvorbis support for WebM video and audio, at least version 2.5 (probably; this was tested with 3.2.5).
+
+First, use your existing WebM file to create one audio file and multiple video files. In the example below, the file _in.video_ can be any container with at least one audio and one video stream that can be decoded by FFmpeg.
+
+Create the audio using:
+
+Create each video variant.
+
+Or do it in all in one command.
+
+Then, create the manifest file.
+
+The -map arguments correspond to the input files in the sequence they are given; you should have one for each file. The -adaptation_sets argument assigns them into adaptation sets; for example, this creates one set (0) that contains the streams 0, 1, 2 and 3 (the videos), and another set (1) that contains only stream 4, the audio stream.
+
+Put the manifest and the associated video files on your web server or CDN. DASH works via HTTP, so as long as your HTTP server supports byte range requests, and it's set up to serve .mpd files with Content-Type: application/dash+xml, then you're all set.
+
+Then, in order to correctly connect this .mpd file to your <video> element, you need a JavaScript library like dash.js, because no browser has native support for DASH. Read dash.js quickstart for how to set up your page to use it.

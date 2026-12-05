@@ -1,0 +1,59 @@
+Title: pathlib — Object-oriented filesystem paths · Concrete paths
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, pathlib, library
+Source: https://docs.python.org/3.11/library/pathlib.html#concrete-paths
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Concrete paths are subclasses of the pure path classes.  In addition to
+operations provided by the latter, they also provide methods to do system
+calls on path objects.  There are three ways to instantiate concrete paths:
+
+class pathlib.Path(*pathsegments)
+
+A subclass of PurePath, this class represents concrete paths of
+the system’s path flavour (instantiating it creates either a
+PosixPath or a WindowsPath):
+
+>>> Path('setup.py')
+PosixPath('setup.py')
+
+pathsegments is specified similarly to PurePath.
+
+class pathlib.PosixPath(*pathsegments)
+
+A subclass of Path and PurePosixPath, this class
+represents concrete non-Windows filesystem paths:
+
+>>> PosixPath('/etc')
+PosixPath('/etc')
+
+pathsegments is specified similarly to PurePath.
+
+class pathlib.WindowsPath(*pathsegments)
+
+A subclass of Path and PureWindowsPath, this class
+represents concrete Windows filesystem paths:
+
+>>> WindowsPath('c:/Program Files/')
+WindowsPath('c:/Program Files')
+
+pathsegments is specified similarly to PurePath.
+
+You can only instantiate the class flavour that corresponds to your system
+(allowing system calls on non-compatible path flavours could lead to
+bugs or failures in your application):
+
+>>> import os
+>>> os.name
+'posix'
+>>> Path('setup.py')
+PosixPath('setup.py')
+>>> PosixPath('setup.py')
+PosixPath('setup.py')
+>>> WindowsPath('setup.py')
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "pathlib.py", line 798, in __new__
+    % (cls.__name__,))
+NotImplementedError: cannot instantiate 'WindowsPath' on your system

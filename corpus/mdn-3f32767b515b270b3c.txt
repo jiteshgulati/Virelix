@@ -1,0 +1,29 @@
+Title: `<acronym>` HTML acronym or abbreviation element
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/acronym
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The <acronym> HTML element allows authors to clearly indicate a sequence of characters that compose an acronym or abbreviation for a word.
+
+Attributes
+
+This element only has global attributes, which are common to all elements.
+
+DOM Interface
+
+This element implements the  interface.
+
+Examples
+
+Result
+
+Default styling
+
+Though the purpose of this tag is purely for the convenience of the author, its default styling varies from one browser to another:
+
+- Opera, Firefox, Chrome, and some others add a dotted underline to the content of the element.
+- A few browsers not only add a dotted underline, but also put it in small caps; to avoid this styling, adding something like font-variant in the CSS takes care of this case.
+
+It is therefore recommended that web authors either explicitly style this element, or accept some cross-browser variation.

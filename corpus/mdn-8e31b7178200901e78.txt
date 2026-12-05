@@ -1,0 +1,55 @@
+Title: Background Fetch API
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Background_Fetch_API
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The Background Fetch API provides a method for managing downloads that may take a significant amount of time such as movies, audio files, and software.
+
+Concepts and Usage
+
+When a web application requires the user to download large files, this often presents a problem in that the user needs to stay connected to the page for the download to complete. If they lose connectivity, close the tab or navigate away from the page the download stops.
+
+The Background Synchronization API provides a way for service workers to defer processing until a user is connected; however it can't be used for long-running tasks such as downloading a large file. Background Sync requires that the service worker stays alive until the fetch is completed, and to conserve battery life and to prevent unwanted tasks happening in the background the browser will at some point terminate the task.
+
+The Background Fetch API solves this problem. It creates a way for a web developer to tell the browser to perform some fetches in the background, for example when the user clicks a button to download a video file. The browser then performs the fetches in a user-visible way, displaying progress to the user and giving them a method to cancel the download. Once the download is complete the browser then opens the service worker, at which point your application can do something with the response if required.
+
+The Background Fetch API will enable the fetch to happen if the user starts the process while offline. Once they are connected it will begin. If the user goes off line, the process pauses until the user is on again.
+
+Interfaces
+
+- BackgroundFetchManager
+  - : A map where the keys are background fetch IDs and the values are BackgroundFetchRegistration objects.
+- BackgroundFetchRegistration
+  - : Represents a Background Fetch.
+- BackgroundFetchRecord
+  - : Represents an individual fetch request and response.
+- BackgroundFetchEvent
+  - : The event type for the ServiceWorkerGlobalScope.backgroundfetchabort_event and ServiceWorkerGlobalScope.backgroundfetchclick_event event
+- BackgroundFetchUpdateUIEvent
+  - : The event type for the ServiceWorkerGlobalScope.backgroundfetchsuccess_event and ServiceWorkerGlobalScope.backgroundfetchfail_event event
+
+Extensions to other interfaces
+
+- ServiceWorkerRegistration.backgroundFetch
+  - : Returns a reference to a BackgroundFetchManager object, which manages background fetch operations.
+- ServiceWorkerGlobalScope/backgroundfetchabort_event event
+  - : Fired when a background fetch operation has been canceled by the user or the app.
+- ServiceWorkerGlobalScope/backgroundfetchclick_event event
+  - : Fired when the user has clicked on the UI for a background fetch operation.
+- ServiceWorkerGlobalScope/backgroundfetchfail_event event
+  - : Fired when at least one of the requests in a background fetch operation has failed.
+- ServiceWorkerGlobalScope/backgroundfetchsuccess_event event
+  - : Fired when all of the requests in a background fetch operation have succeeded.
+
+Examples
+
+Before using Background Fetch, check for browser support.
+
+Using Background Fetch requires a registered service worker. Then call backgroundFetch.fetch() to perform a fetch. This
+returns a promise that resolves with a BackgroundFetchRegistration.
+
+A background fetch may fetch a number of files. In our example the fetch requests an MP3 and a JPEG. This enables a package of files that the user sees as one item (for example a podcast and artwork) to be downloaded at once.
+
+You can find further code examples and a demo in Introducing Background Fetch.

@@ -1,0 +1,10 @@
+Title: Binary translation
+Author: Wikipedia contributors
+Category: Cloud Computing
+Tags: Cloud Computing
+Source: https://en.wikipedia.org/wiki/Binary_translation
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-12-01
+---
+In computing, binary translation is a form of binary recompilation in which sequences of instructions (machine code or bytecode) are translated from a source instruction set architecture (ISA) to a target instruction set with respect to the operating system for which the binary was compiled. In some cases, such as instruction set simulation, the target instruction set may be the same as the source instruction set, providing testing and debugging features such as instruction tracing, conditional breakpoints, and hot spot detection and optimization.
+The two main types are static and dynamic binary translation. Binary translation is commonly implemented in software using static or dynamic translation techniques.

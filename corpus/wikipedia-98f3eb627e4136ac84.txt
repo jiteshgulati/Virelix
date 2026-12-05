@@ -1,0 +1,11 @@
+Title: Abess
+Author: Wikipedia contributors
+Category: Machine Learning
+Tags: Machine Learning
+Source: https://en.wikipedia.org/wiki/Abess
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-13
+---
+abess (Adaptive Best Subset Selection, also ABESS) is a machine learning method designed to address the problem of best subset selection. It aims to determine which features or variables are crucial for optimal model performance when provided with a dataset and a prediction task. abess was introduced by Zhu in 2020  and it dynamically selects the appropriate model size adaptively, eliminating the need for selecting regularization parameters.
+abess is applicable in various statistical and machine learning tasks, including linear regression, the Single-index model, and other common predictive models.
+abess can also be applied in biostatistics.

@@ -1,0 +1,27 @@
+Title: WindowControlsOverlayGeometryChangeEvent
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/WindowControlsOverlayGeometryChangeEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The WindowControlsOverlayGeometryChangeEvent interface of the Window Controls Overlay API is passed to WindowControlsOverlay/geometrychange_event when the size or visibility of a desktop Progress Web App's title bar region changes.
+
+Constructor
+
+- WindowControlsOverlayGeometryChangeEvent.WindowControlsOverlayGeometryChangeEvent
+  - : Creates a WindowControlsOverlayGeometryChangeEvent event with the given parameters.
+
+Instance properties
+
+_Also inherits properties from its parent Event_.
+
+- WindowControlsOverlayGeometryChangeEvent.titlebarAreaRect
+  - : A DOMRect representing the position and size of the title bar region.
+- WindowControlsOverlayGeometryChangeEvent.visible
+  - : A Boolean that indicates whether the window controls overlay is visible or not.
+
+Examples
+
+The following example shows how to use a WindowControlsOverlayGeometryChangeEvent instance by adding an
+event handler on the Navigator.windowControlsOverlay property, to listen to geometry changes of a PWA's title bar region.

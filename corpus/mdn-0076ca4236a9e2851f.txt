@@ -1,0 +1,61 @@
+Title: static
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The static keyword defines a static method or field for a class, or a static initialization block (see the link for more information about this usage). Static properties cannot be directly accessed on instances of the class. Instead, they're accessed on the class itself.
+
+Static methods are often utility functions, such as functions to create or clone objects, whereas static properties are useful for caches, fixed-configuration, or any other data you don't need to be replicated across instances.
+
+Syntax
+
+There are some additional syntax restrictions:
+
+- The name of a static property (field or method) cannot be prototype.
+- The name of a class field (static or instance) cannot be constructor.
+
+Description
+
+This page introduces public static properties of classes, which include static methods, static accessors, and static fields.
+
+- For private static features, see private elements.
+- For instance features, see method definitions, getter, setter, and public class fields.
+
+Public static features are declared using the static keyword. They are added to the class constructor at the time of class evaluation using the [[[DefineOwnProperty]]](/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/defineProperty) semantic (which is essentially Object.defineProperty()). They are accessed again from the class constructor.
+
+Static methods are often utility functions, such as functions to create or clone instances. Public static fields are useful when you want a field to exist only once per class, not on every class instance you create. This is useful for caches, fixed-configuration, or any other data you don't need to be replicated across instances.
+
+Static field names can be computed. The this value in the computed expression is the this surrounding the class definition, and referring to the class's name is a ReferenceError because the class is not initialized yet. Operators/await and Operators/yield work as expected in this expression.
+
+Static fields can have an initializer. Static fields without initializers are initialized to undefined. Public static fields are not reinitialized on subclasses, but can be accessed via the prototype chain.
+
+In the field initializer, this refers to the current class (which you can also access through its name), and super refers to the base class constructor.
+
+The expression is evaluated synchronously. You cannot use Operators/await or Operators/yield in the initializer expression. (Think of the initializer expression as being implicitly wrapped in a function.)
+
+Static field initializers and static initialization blocks are evaluated one-by-one. Field initializers can refer to field values above them, but not below them. All static methods are added beforehand and can be accessed, although calling them may not behave as expected if they refer to fields below the one being initialized.
+
+Examples
+
+Using static members in classes
+
+The following example demonstrates several things:
+
+1. How a static member (method or property) is defined on a class.
+2. That a class with a static member can be sub-classed.
+3. How a static member can and cannot be called.
+
+Calling static members from another static method
+
+In order to call a static method or property within another static method of the same class, you can use the this keyword.
+
+Calling static members from a class constructor and other methods
+
+Static members are not directly accessible using the this keyword from
+non-static methods. You need to call them using the class name:
+CLASSNAME.STATIC_METHOD_NAME() /
+CLASSNAME.STATIC_PROPERTY_NAME or by calling the method as a property of
+the constructor: this.constructor.STATIC_METHOD_NAME() /
+this.constructor.STATIC_PROPERTY_NAME

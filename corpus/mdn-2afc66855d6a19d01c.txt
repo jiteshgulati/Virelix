@@ -1,0 +1,27 @@
+Title: HTMLHRElement
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/HTMLHRElement
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The HTMLHRElement interface provides special properties (beyond those of the HTMLElement interface it also has available to it by inheritance) for manipulating hr elements.
+
+Instance properties
+
+_Inherits properties from its parent, HTMLElement._
+
+- HTMLHRElement.align
+  - : A string, an enumerated attribute indicating alignment of the rule with respect to the surrounding context.
+- HTMLHRElement.color
+  - : A string representing the name of the color of the rule.
+- HTMLHRElement.noShade
+  - : A boolean value that sets the rule to have no shading.
+- HTMLHRElement.size
+  - : A string representing the height of the rule.
+- HTMLHRElement.width
+  - : A string representing the width of the rule on the page.
+
+Instance methods
+
+_No specific method; inherits methods from its parent, HTMLElement_.

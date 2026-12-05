@@ -1,0 +1,30 @@
+Title: MessageChannel
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/MessageChannel
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The MessageChannel interface of the Channel Messaging API allows us to create a new message channel and send data through it via its two MessagePort properties.
+
+Constructor
+
+- MessageChannel.MessageChannel
+  - : Returns a new MessageChannel object with two new MessagePort objects.
+
+Instance properties
+
+- MessageChannel.port1
+  - : Returns port1 of the channel.
+- MessageChannel.port2
+  - : Returns port2 of the channel.
+
+Example
+
+In the following example, you can see a new channel being created using the MessageChannel.MessageChannel constructor.
+
+When the IFrame has loaded, we register an MessagePort/message_event handler for MessageChannel.port1 and transfer MessageChannel.port2 to the IFrame using the window.postMessage method along with a message.
+
+When a message is received back from the IFrame, the onMessage function outputs the message to a paragraph.
+
+For a full working example, see our channel messaging basic demo on GitHub (run it live too).

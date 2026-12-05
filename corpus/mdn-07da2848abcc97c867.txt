@@ -1,0 +1,163 @@
+Title: WebTransport API
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/WebTransport_API
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The WebTransport API provides a modern update to WebSockets API, transmitting data between client and server using HTTP/3 Transport. WebTransport provides support for multiple streams, unidirectional streams, and out-of-order delivery. It enables reliable transport via Streams API and unreliable transport via UDP-like datagrams.
+
+Concepts and usage
+
+HTTP/3 was standardized in 2022, after several years of development.
+It is based on the QUIC protocol (itself based on UDP and standardized in 2021), and fixes several issues around the classic TCP protocol, on which HTTP and WebSockets are based.
+
+These include:
+
+- head of line blocking
+  - : HTTP/2 allows multiplexing, so a single connection can stream multiple resources simultaneously. However, if a single resource fails, all other resources on that connection are held up until any missing packets are retransmitted. With QUIC, only the failing resource is affected.
+- Faster performance
+  - : QUIC is more performant than TCP in many ways. QUIC can handle security features by itself, rather than handing responsibility off to other protocols like TLS — meaning fewer round trips. And streams provide better transport efficiency than the older packet mechanism. That can make a significant difference, especially on high-latency networks.
+- Better network transitions
+  - : QUIC uses a unique connection ID to handle the source and destination of each request — to ensure that packets are delivered correctly. This ID can persist between different networks, meaning that, for example, a download can continue without getting interrupted if you switch from Wi-Fi to a mobile network. HTTP/2, on the other hand, uses IP addresses as identifiers, so network transitions can be problematic.
+- Unreliable transport
+  - : HTTP/3 supports unreliable data transmission via datagrams.
+
+The WebTransport API provides low-level access to two-way communication via HTTP/3, taking advantage of the above benefits, and supporting both reliable and unreliable data transmission.
+
+Initial connection
+
+To open a connection to an HTTP/3 server, you pass its URL to the WebTransport.WebTransport constructor. Note that the scheme needs to be HTTPS, and the port number needs to be explicitly specified. Once the WebTransport.ready promise fulfills, you can start using the connection.
+
+Server implementation
+
+A WebTransport connection requires a supporting server.
+To establish a session, the client sends an extended CONNECT request with a :protocol pseudo-header identifying WebTransport.
+For browser clients, the request also includes an Origin header, which the server must verify before accepting the session.
+(This is automatically handled by the WebTransport() constructor.)
+The server accepts the session by sending a successful (2xx) response.
+The client and server can then exchange data using multiple bidirectional streams, unidirectional streams, and datagrams associated with that session.
+
+The client can add custom headers to the request using the headers option of the WebTransport() constructor.
+For example, it might pass an authentication token for the server to check before it accepts the session.
+The client can read the headers that the server includes in its response, other than WT-Protocol, from the WebTransport.responseHeaders property once the session is established.
+
+The WebTransport over HTTP/3 specification describes the protocol and server requirements in more detail.
+
+You should use a WebTransport library to handle the server-side protocol details. For example:
+
+- Go: webtransport-go
+- Python: aioquic; see also Google Chrome's WebTransport server example
+- Rust: wtransport
+- Node.js: @fails-components/webtransport
+- Deno: built-in WebTransport support (unstable)
+
+For all our client examples, we'll provide minimal server examples using the Node.js @fails-components/webtransport package. Code written with other libraries or languages may look substantially different.
+
+Here's an example server for the initial connection example:
+
+If you want to run the code, you need to replace all instances of example.com in both the client and server code with their actual respective endpoints. You also need to supply certificate.pem and private-key.pem, which contain a browser-trusted TLS certificate and its private key.
+
+Unless stated otherwise, each server-side example below replaces the body of handleSession(). The session object represents one accepted client session.
+
+Closing the connection
+
+You can respond to the connection closing by waiting for the WebTransport.closed promise to fulfill. Errors returned by WebTransport operations are of type WebTransportError, and contain additional data on top of the standard DOMException set.
+
+In @fails-components/webtransport, call session.close() to close the session:
+
+The server may also indicate that it wants to drain the connection prior to closing, perhaps due to management of the underlying transport.
+For example, in @fails-components/webtransport, this is done with session.notifySessionDraining().
+When this happens, the client should start closing streams, and create a new session if it needs to continue its work.
+You can detect this using the WebTransport.draining promise, which fulfills once the server signals that the session is entering the draining state:
+
+Negotiating an application protocol
+
+A WebTransport server can support multiple applications, each using its own "custom" communication protocol.
+To support this, the client can offer a list of candidate protocol names in preference order via the protocols option of the WebTransport() constructor.
+The server can then choose to select one of these during connection establishment.
+
+Once the WebTransport.ready promise fulfills, the negotiated protocol (if any) is available via the WebTransport.protocol property.
+This is the empty string if protocols was not used, or if the server did not select any of the offered protocols.
+A server that supports none of the offered protocols may instead reject the connection outright, causing ready to reject.
+
+When the @fails-components/webtransport library parses the headers, it special cases header["wt-available-protocols"] and converts the value into an array. For example, you can replace server.setRequestCallback(acceptRequest) with the following to reject malformed values and select the first protocol supported by the server:
+
+Unreliable transmission via datagrams
+
+"Unreliable" means that transmission of data is not guaranteed, nor is arrival in a specific order. This is fine in some situations and provides very fast delivery. For example, you might want to transmit regular game state updates where each message supersedes the last one that arrives, and order is not important.
+
+Unreliable data transmission is handled via the WebTransport.datagrams property — this returns a WebTransportDatagramDuplexStream object containing everything you need to send datagrams to the server, and receive them back.
+
+The WebTransportDatagramDuplexStream.writable property returns a WritableStream object that you can write data to using a writer, for transmission to the server:
+
+In @fails-components/webtransport, read these datagrams from session.datagrams.readable:
+
+The WebTransportDatagramDuplexStream.readable property returns a ReadableStream object that you can use to receive data from the server:
+
+In @fails-components/webtransport, to send datagrams for this client code to read, obtain a writer:
+
+On the client, you can also read datagrams into a buffer that you supply, by constructing the transport with the datagramsReadableType option set to bytes and reading the stream using a ReadableStreamBYOBReader.
+See the Reading datagrams with a BYOB reader example on the WebTransport() constructor page.
+
+Reliable transmission via streams
+
+"Reliable" means that transmission and order of data are guaranteed. That provides slower delivery (albeit faster than with WebSockets), and is needed in situations where reliability and ordering are important (such as chat applications, for example).
+
+When using reliable transmission via streams you can also set the relative priority of different streams over the same transport.
+
+Unidirectional transmission
+
+To open a unidirectional stream from a user agent, you use the WebTransport.createUnidirectionalStream() method to get a reference to a WritableStream. From this you can get a writer to allow data to be written to the stream and sent to the server.
+
+Note also the use of the WritableStreamDefaultWriter.close() method to close the stream once all data has been sent.
+
+In @fails-components/webtransport, each item in session.incomingUnidirectionalStreams is a readable stream carrying data from the client. Start a separate reader for each stream so that a stream waiting for data does not prevent the server from accepting another:
+
+If the server opens a unidirectional stream to transmit data to the client, this can be accessed on the client via the WebTransport.incomingUnidirectionalStreams property, which returns a ReadableStream of WebTransportReceiveStream objects. These can be used to read Uint8Array instances sent by the server.
+
+In this case, the first thing to do is set up a function to read a WebTransportReceiveStream. These objects inherit from the ReadableStream class, so can be used in just the same way:
+
+Next, call WebTransport.incomingUnidirectionalStreams and get a reference to the reader available on the ReadableStream it returns, and then use the reader to read the data from the server. Each chunk is a WebTransportReceiveStream, and we use the readData() set up earlier to read them:
+
+In @fails-components/webtransport, to supply a stream for the client's receiveUnidirectional() and readData() functions, create a unidirectional stream and write to it:
+
+Bidirectional transmission
+
+To open a bidirectional stream from a user agent, you use the WebTransport.createBidirectionalStream() method to get a reference to a WebTransportBidirectionalStream.
+This contains readable and writable properties returning references to WebTransportReceiveStream and WebTransportSendStream instances that can be used to read from and write to the server.
+
+Reading from the WebTransportReceiveStream can then be done as follows:
+
+And writing to the WebTransportSendStream can be done like this:
+
+Run the client functions concurrently so that reading can proceed while writing:
+
+In @fails-components/webtransport, accept the client-created streams from session.incomingBidirectionalStreams. Each has a readable side for data from the client and a writable side for data to the client:
+
+This handler pairs with both functions: pipeTo() reads the bytes sent by writeData() and writes them back for readData().
+
+If the server opens a bidirectional stream to transmit data to and receive it from the client, this can be accessed via the WebTransport.incomingBidirectionalStreams property, which returns a ReadableStream of WebTransportBidirectionalStream objects. Each one can be used to read and write Uint8Array instances as shown above. However, as with the unidirectional example, you need an initial function to read the bidirectional stream in the first place:
+
+To pair with receiveBidirectional(), the server creates a stream, sends data, and closes its sending side before reading the client's reply. Closing the sending side allows the client's readData() call to finish so that it can call writeData():
+
+Interfaces
+
+- WebTransport
+  - : Provides functionality to enable a user agent to connect to an HTTP/3 server, initiate reliable and unreliable transport in either or both directions, and close the connection once it is no longer needed.
+- WebTransportBidirectionalStream
+  - : Represents a bidirectional stream created by a server or a client that can be used for reliable transport. Provides access to a ReadableStream for reading incoming data, and a WritableStream for writing outgoing data.
+- WebTransportDatagramDuplexStream
+  - : Represents a duplex stream that can be used for unreliable transport of datagrams between client and server. Provides access to a ReadableStream for reading incoming datagrams, a WritableStream for writing outgoing datagrams, and various settings and statistics related to the stream.
+- WebTransportError
+  - : Represents an error related to the WebTransport API, which can arise from server errors, network connection problems, or client-initiated abort operations (for example, arising from a WritableStream.abort() call).
+- WebTransportReceiveStream
+  - : Provides streaming features for an incoming WebTransport unidirectional or bidirectional WebTransport stream.
+- WebTransportSendStream
+  - : Provides streaming features for an outgoing WebTransport unidirectional or bidirectional WebTransport stream.
+
+Examples
+
+For complete examples, see:
+
+- WebTransport over HTTP/3 client

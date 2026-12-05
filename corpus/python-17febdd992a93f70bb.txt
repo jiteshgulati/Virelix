@@ -1,0 +1,89 @@
+Title: tkinter — Python interface to Tcl/Tk
+Author: Python Software Foundation and documentation contributors
+Category: Python
+Tags: Python, tkinter, library
+Source: https://docs.python.org/3.11/library/tkinter.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/tkinter/__init__.py
+
+The tkinter package (“Tk interface”) is the standard Python interface to
+the Tcl/Tk GUI toolkit.  Both Tk and tkinter are available on most Unix
+platforms, including macOS, as well as on Windows systems.
+
+Running python -m tkinter from the command line should open a window
+demonstrating a simple Tk interface, letting you know that tkinter is
+properly installed on your system, and also showing what version of Tcl/Tk is
+installed, so you can read the Tcl/Tk documentation specific to that version.
+
+Tkinter supports a range of Tcl/Tk versions, built either with or
+without thread support. The official Python binary release bundles Tcl/Tk 8.6
+threaded. See the source code for the _tkinter module
+for more information about supported versions.
+
+Tkinter is not a thin wrapper, but adds a fair amount of its own logic to
+make the experience more pythonic. This documentation will concentrate on these
+additions and changes, and refer to the official Tcl/Tk documentation for
+details that are unchanged.
+
+Note
+
+Tcl/Tk 8.5 (2007) introduced a modern set of themed user interface components
+along with a new API to use them. Both old and new APIs are still available.
+Most documentation you will find online still uses the old API and
+can be woefully outdated.
+
+See also
+
+-
+
+TkDocs
+
+Extensive tutorial on creating user interfaces with Tkinter.  Explains key concepts,
+and illustrates recommended approaches using the modern API.
+
+-
+
+Tkinter 8.5 reference: a GUI for Python
+
+Reference documentation for Tkinter 8.5 detailing available classes, methods, and options.
+
+Tcl/Tk Resources:
+
+-
+
+Tk commands
+
+Comprehensive reference to each of the underlying Tcl/Tk commands used by Tkinter.
+
+-
+
+Tcl/Tk Home Page
+
+Additional documentation, and links to Tcl/Tk core development.
+
+Books:
+
+-
+
+Modern Tkinter for Busy Python Developers
+
+By Mark Roseman. (ISBN 978-1999149567)
+
+-
+
+Python GUI programming with Tkinter
+
+By Alan D. Moore. (ISBN 978-1788835886)
+
+-
+
+Programming Python
+
+By Mark Lutz; has excellent coverage of Tkinter. (ISBN 978-0596158101)
+
+-
+
+Tcl and the Tk Toolkit (2nd edition)
+
+By John Ousterhout, inventor of Tcl/Tk, and Ken Jones; does not cover Tkinter. (ISBN 978-0321336330)

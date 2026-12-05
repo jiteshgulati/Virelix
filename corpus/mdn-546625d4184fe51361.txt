@@ -1,0 +1,40 @@
+Title: AudioTrackList: addtrack event
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/AudioTrackList/addtrack_event
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The addtrack event is fired when a track is added to an AudioTrackList.
+
+Syntax
+
+Use the event name in EventTarget/addEventListener:
+
+Alternatively, assign to the event handler property of the interface:
+
+Event type
+
+A TrackEvent. Inherits from Event.
+
+Description
+
+Trigger
+
+The addtrack event is called whenever a new track is added to the media
+element whose audio tracks are represented by the AudioTrackList object.
+This happens when tracks are added to the element when the media is first attached to
+the element; one addtrack event will occur for each audio track in the
+media resource.
+
+This event is not cancelable and does not bubble.
+
+Use cases
+
+You can use this event to react to a new audio track becoming available. You may want to update your UI elements to allow for user selection of the new audio track, for example.
+
+Examples
+
+Using addEventListener():
+
+Using the onaddtrack event handler property (but note that this replaces other event listeners added using onaddtrack, if any):

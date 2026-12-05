@@ -1,0 +1,64 @@
+Title: argparse — Parser for command-line options, arguments and sub-commands · Quick Links for add_argument()
+Author: Python Software Foundation and documentation contributors
+Category: Software Engineering
+Tags: Software Engineering, argparse, library
+Source: https://docs.python.org/3.11/library/argparse.html#quick-links-for-add-argument
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Name
+
+Description
+
+Values
+
+action
+
+Specify how an argument should be handled
+
+'store', 'store_const', 'store_true', 'append', 'append_const', 'count', 'help', 'version'
+
+choices
+
+Limit values to a specific set of choices
+
+['foo', 'bar'], range(1, 10), or Container instance
+
+const
+
+Store a constant value
+
+default
+
+Default value used when an argument is not provided
+
+Defaults to None
+
+dest
+
+Specify the attribute name used in the result namespace
+
+help
+
+Help message for an argument
+
+metavar
+
+Alternate display name for the argument as shown in help
+
+nargs
+
+Number of times the argument can be used
+
+int, '?', '*', or '+'
+
+required
+
+Indicate whether an argument is required or optional
+
+True or False
+
+type
+
+Automatically convert an argument to the given type
+
+int, float, argparse.FileType('w'), or callable function

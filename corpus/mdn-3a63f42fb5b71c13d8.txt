@@ -1,0 +1,39 @@
+Title: HTMLDetailsElement
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The HTMLDetailsElement interface provides special properties (beyond the regular HTMLElement interface it also has available to it by inheritance) for manipulating details elements.
+
+Instance properties
+
+_Inherits properties from its parent, HTMLElement._
+
+- HTMLDetailsElement.name
+  - : A string reflecting the name HTML attribute, which allows you to create a group of mutually-exclusive details elements. Opening one of the named <details> elements of this group causes other elements of the group to close.
+- HTMLDetailsElement.open
+  - : A boolean value reflecting the open HTML attribute, indicating whether or not the element's contents (not counting the summary) is to be shown to the user.
+
+Instance methods
+
+_No specific method; inherits methods from its parent, HTMLElement._
+
+Events
+
+_Inherits events from its parent interface, HTMLElement._
+
+Examples
+
+Log chapters as they are opened and closed
+
+This example uses the HTMLElement HTMLElement/toggle_event event to add and remove chapters from a log aside as they are opened and closed.
+
+HTML
+
+CSS
+
+JavaScript
+
+Result

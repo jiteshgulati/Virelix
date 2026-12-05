@@ -1,0 +1,55 @@
+Title: CSSOM view
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/CSSOM_view
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSSOM view module lets you manipulate the visual view of a document, including getting the position of element layout boxes, obtaining the width or height of the viewport through script, and also scrolling an element.
+
+Reference
+
+Events
+
+- Window events:
+  - Window/resize_event
+- VisualViewport events:
+  - VisualViewport/resize_event
+  - VisualViewport/scroll_event
+  - VisualViewport/scrollend_event
+- Document events
+  - Document/scroll_event
+  - Document/scrollend_event
+- Element events
+  - Element/scroll_event
+  - Element/scrollend_event
+- MediaQueryList events
+  - MediaQueryList/change_event
+
+Glossary terms
+
+- Viewport
+- Layout viewport
+- Visual viewport
+
+API
+
+For the JavaScript API defined by this module, see the CSSOM view API documentation.
+
+Guides
+
+- Coordinate systems
+  - : The coordinate systems used to specify a position in a display context such as a window on a monitor, a viewport on a mobile device, or a position on a sheet of paper when printing.
+- Viewport concepts
+  - : The concept of the viewport — what it is, its impact in terms of CSS, SVG, and mobile devices — and the difference between the visual viewport and the layout viewport.
+
+Related concepts
+
+- zoom
+- meta
+
+Glossary terms
+
+- CSSOM
+- CSS pixel
+- Scroll container

@@ -1,0 +1,54 @@
+Title: Use data attributes
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+HTML is designed with extensibility in mind for data that should be associated with a particular element but need not have any defined meaning. data-* attributes allow us to store extra information on standard, semantic HTML elements without other hacks such as non-standard attributes, or extra properties on DOM.
+
+HTML syntax
+
+The syntax is simple. Any attribute on any element whose attribute name starts with data- is a data attribute. Say you have some articles and you want to store some extra information that doesn't have any visual representation. Just use data attributes for that:
+
+JavaScript access
+
+Reading the values of these attributes out in JavaScript is also very simple. You could use Element.getAttribute with their full HTML name to read them, but the standard defines a simpler way: a DOMStringMap you can read out via a HTMLElement/dataset property.
+
+To get a data attribute through the dataset object, get the property by the part of the attribute name after data- (note that dashes are converted to camel_case).
+
+Each property is a string and can be read and written. In the above case setting article.dataset.columns = 5 would change that attribute to "5".
+
+You can also use document.querySelector() or document.querySelectorAll() with data attribute selectors to find one element or all elements that match:
+
+CSS access
+
+Note that, as data attributes are plain HTML attributes, you can even access them from CSS. For example to show the parent data on the article you can use generated content in CSS with the attr() function:
+
+You can also use the attribute selectors in CSS to change styles according to the data:
+
+Data values are strings. Number values must be quoted in the selector for the styling to take effect.
+
+Examples
+
+Style variants
+
+Imagine you have a callout class. Now you want to implement different variants, such as "note" and "warning". Traditionally, people just use different class names.
+
+With data attributes, here's an alternative you can consider:
+
+There are multiple benefits of this:
+
+- It eliminates a lot of invalid states, such as applying callout--note without also adding callout, or applying multiple variants simultaneously.
+- A separate data-variant attribute allows static analysis for valid values via linting or type checking.
+- Toggling the variant is more intuitive: you can use div.dataset.variant = "warning"; instead of manipulating the classList which requires multiple steps.
+
+Associating arbitrary data with DOM elements
+
+Many web apps have JavaScript data as the source-of-truth for their UI state. In these cases, you only add HTML attributes necessary for rendering. Data attributes are useful in the cases where everything is present in the markup, and JavaScript is only needed for handling events, syncing state, etc.
+
+For example, in our carousel with scroll margin example, we have an HTML page already populated with many <img> elements. The image's source is initially stored in data-src to prevent any request being fired, and the real src is only added when the <img> scrolls into view. The data (image source) is colocated with the element, and the JavaScript is only responsible for defining behavior.
+
+Issues
+
+Do not store content that should be visible and accessible in data attributes, because assistive technology may not access them. In addition, search crawlers may not index data attributes' values. Often, if you only intend for the data attribute to be displayed, you can directly manipulate textContent.

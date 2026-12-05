@@ -1,0 +1,30 @@
+Title: Request: arrayBuffer() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Request/arrayBuffer
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The arrayBuffer() method of the Request interface
+reads the request body and returns it as a promise that resolves with an ArrayBuffer.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+A promise that resolves with an ArrayBuffer.
+
+Exceptions
+
+- TypeError
+  - : Thrown for one of the following reasons:
+    - The request body is disturbed or locked.
+    - There was an error decoding the body content (for example, because the Content-Encoding header is incorrect).
+- RangeError
+  - : Thrown if there is a problem creating the associated ArrayBuffer (for example, if the data size is too large).
+
+Examples

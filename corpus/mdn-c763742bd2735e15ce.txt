@@ -1,0 +1,69 @@
+Title: CSS generated content
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Generated_content
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS generated content module defines how an element's content can be replaced and content can be added to a document with CSS.
+
+Generated content can be used for content replacement, in which case the content of a DOM node is replaced with a CSS <image>. The CSS generated content also enables generating language-specific quotes, creating custom list item numbers and bullets, and visually adding content by generating content on select pseudo-elements as anonymous replaced elements.
+
+Generated content in action
+
+The HTML for this sample is a single, empty div inside an otherwise empty body. The snowman was created with CSS images and CSS backgrounds and borders. The carrot nose was added using generated content: an empty box with a wide orange left border added to the ::before pseudo-element. The text is also generated content: "only one <div>" was generated with the content property applied to the ::after pseudo-element.
+
+Click "Play" in the example above to see or edit the code in the MDN Playground.
+
+Reference
+
+Properties
+
+- content
+- quotes
+
+The CSS generated content module also introduces four at-risk properties: string-set, bookmark-label, bookmark-level, and bookmark-state. Currently, no browsers support these features.
+
+Functions
+
+The CSS generated content module introduces six yet-to-be implemented CSS functions including content(), string(), and leader(), and the three <target> functions target-counter(), target-counters(), and target-text().
+
+Data types
+
+- <content-list>
+- <content-replacement> (see image)
+- image
+- <counter>
+- <quote>
+- <target>
+
+Guides
+
+- "How to" guide for generated content
+  - : Learn how to add text or image content to a document using the content property.
+
+- Create fancy boxes with generated content
+  - : Example of styling generated content for visual effects.
+
+Related concepts
+
+- CSS pseudo-elements module
+  - ::before pseudo-element
+  - ::after pseudo-element
+  - ::marker pseudo-element
+
+- CSS lists and counters module
+  - counter() function
+  - counters() function
+  - counter-increment property
+  - counter-reset property
+
+- CSS overflow module
+  - ::scroll-button() pseudo-element
+  - ::scroll-marker pseudo-element
+  - :target-current pseudo-class
+
+- CSS values and units module
+  - attr() function
+  - string data type
+  - image data type

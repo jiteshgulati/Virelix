@@ -1,0 +1,24 @@
+Title: shutil — High-level file operations
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, shutil, library
+Source: https://docs.python.org/3.11/library/shutil.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/shutil.py
+
+The shutil module offers a number of high-level operations on files and
+collections of files.  In particular, functions are provided  which support file
+copying and removal. For operations on individual files, see also the
+os module.
+
+Warning
+
+Even the higher-level file copying functions (shutil.copy(),
+shutil.copy2()) cannot copy all file metadata.
+
+On POSIX platforms, this means that file owner and group are lost as well
+as ACLs.  On Mac OS, the resource fork and other metadata are not used.
+This means that resources will be lost and file type and creator codes will
+not be correct. On Windows, file owners, ACLs and alternate data streams
+are not copied.

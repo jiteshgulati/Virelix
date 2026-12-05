@@ -1,0 +1,38 @@
+Title: WindowSharedStorage: run() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/WindowSharedStorage/run
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The run() method of the
+WindowSharedStorage interface executes a run operation that is registered in a module added to the current origin's SharedStorageWorklet.
+
+Syntax
+
+Parameters
+
+- name
+  - : A string representing the registered operation's name within the shared storage worklet module. It must match the name given to the operation when it is registered with SharedStorageWorkletGlobalScope.register().
+- options
+  - : An options object that can contain the following properties:
+    - data
+      - : An object representing any data required for executing the operation.
+    - keepAlive
+      - : A boolean value. If set to true, the SharedStorageWorkletGlobalScope of the associated worklet is kept alive, and the operation can be run again. Therefore, you need to set keepAlive to true for each operation that is not intended to be the last one. The default value, false, means that the SharedStorageWorkletGlobalScope is terminated after the operation is run and cannot be run again.
+
+Return value
+
+A Promise that fulfills with undefined.
+
+Exceptions
+
+- TypeError
+  - : Thrown if:
+    - The worklet module has not yet been added with Worklet.addModule.
+    - Shared storage is disabled (for example via a browser setting).
+    - The calling site does not have the Shared Storage API included in a successful privacy sandbox enrollment process.
+
+Examples
+
+See Unique reach measurement for a full explanation of this example. See Shared Storage API for more examples.

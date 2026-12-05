@@ -1,0 +1,34 @@
+Title: TextUpdateEvent
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/TextUpdateEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The TextUpdateEvent interface is a DOM event that represents a text or selection update in an editable text region that's attached to an EditContext instance.
+
+This interface inherits properties from Event.
+
+Constructor
+
+- TextUpdateEvent.TextUpdateEvent
+  - : Creates a new TextUpdateEvent object.
+
+Instance properties
+
+-
+  - : Returns the index of the first character in the range of text that was updated.
+-
+  - : Returns the index of the last character in the range of text that was updated.
+-
+  - : Returns the text that was inserted in the updated range.
+-
+  - : Returns the index of the first character in the new selection range, after the update.
+-
+  - : Returns the index of the last character in the new selection range, after the update.
+
+Examples
+
+Rendering the updated text in an editable canvas
+
+In the following example, the EditContext API is used to render editable text in a <canvas> element, and the textupdate event is used to render the text when the user is typing.

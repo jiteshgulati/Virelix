@@ -1,0 +1,32 @@
+Title: PeriodicSyncEvent
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PeriodicSyncEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The PeriodicSyncEvent interface of the  provides a way to run tasks in the service worker with network connectivity.
+
+An instance of this event is passed to the  handler. This happens periodically, at an interval greater than or equal to that set in the  method. Other implementation-specific factors such as the user's engagement with the site decide the actual interval.
+
+Constructor
+
+- PeriodicSyncEvent.PeriodicSyncEvent
+  - : Creates a new PeriodicSyncEvent object. This constructor is not typically used. The browser creates these objects itself and provides them to  callback.
+
+Instance properties
+
+_Inherits properties from its parent, ._
+
+-
+  - : Returns the developer-defined identifier for this PeriodicSyncEvent. Multiple tags can be used by the web app to run different periodic tasks at different frequencies.
+
+Instance methods
+
+_Inherits methods from its parent, ._
+
+Examples
+
+The following example shows how to respond to a periodic sync event in the service worker.
+
+fetchAndCacheLatestNews is a developer defined function.

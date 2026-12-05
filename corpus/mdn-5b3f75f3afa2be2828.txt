@@ -1,0 +1,36 @@
+Title: Cache: add() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Cache/add
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The add() method of the Cache interface takes a URL, retrieves it, and adds the resulting response object to the given cache.
+
+The add() method is functionally equivalent to the following:
+
+For more complex operations, you'll need to use Cache.put directly.
+
+Syntax
+
+Parameters
+
+- request
+  - : A request for the resource you want to add to the cache. This can be a Request object or a URL.
+
+    This parameter is used as a parameter to the Request.Request() constructor, so URLs follow the same rules as for that constructor. In particular, URLs may be relative to the base URL, which is the document's Node.baseURI in a window context, or WorkerGlobalScope.location in a worker context.
+
+Return value
+
+A Promise that resolves with undefined.
+
+Exceptions
+
+- TypeError
+  - : The URL scheme is not http or https.
+
+    The Response status is not in the 200 range (i.e., not a successful response.) This occurs if the request does not return successfully, but also if the request is a _cross-origin no-cors_ request (in which case the reported status is always 0.)
+
+Examples
+
+This code block waits for an InstallEvent to fire, then calls ExtendableEvent.waitUntil to handle the install process for the app. This consists of calling CacheStorage.open to create a new cache, then using Cache.add to add an asset to it.

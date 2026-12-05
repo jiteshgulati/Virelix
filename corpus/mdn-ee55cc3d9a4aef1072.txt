@@ -1,0 +1,51 @@
+Title: URL API
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/URL_API
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The URL API is a component of the URL standard, which defines what constitutes a valid URL and the API that accesses and manipulates URLs. The URL standard also defines concepts such as domains, hosts, and IP addresses, and also attempts to describe in a standard way the legacy application/x-www-form-urlencoded MIME type used to submit web forms' contents as a set of key/value pairs.
+
+Concepts and usage
+
+The majority of the URL standard is taken up by the definition of a URL and how it is structured and parsed. Also covered are definitions of various terms related to addressing of computers on a network, and the algorithms for parsing IP addresses and DOM addresses are specified. More interesting to most developers is the API itself.
+
+Accessing URL components
+
+Creating an URL object for a given URL parses the URL and provides quick access to its constituent parts through its properties.
+
+The snippet above creates a URL object for the article you're reading right now, then fetches the URL.host and URL.pathname properties. In this case, those strings are developer.mozilla.org and /en-US/docs/Web/API/URL_API, respectively.
+
+Changing the URL
+
+Most of the properties of URL are settable; you can write new values to them to alter the URL represented by the object. For example, to create a URL and set its username:
+
+Setting the value of URL.username not only sets that property's value, but it updates the overall URL. After executing the code snippet above, the value returned by URL.href is https://some-guy@example.com/login. This is true for any of the writable properties.
+
+Queries
+
+The URL.search property on a URL contains the query string portion of the URL. For example, if the URL is https://example.com/login?user=some-guy&page=news, then the value of the search property is ?user=some-guy&page=news. You can also look up the values of individual parameters with the URLSearchParams object's URLSearchParams.get method:
+
+For example, in the above snippet, the username and target page are taken from the query and passed to appropriate functions that are used by the site's code to log in and route the user to their desired destination within the site.
+
+Other functions within URLSearchParams let you change the value of keys, add and delete keys and their values, and even sort the list of parameters.
+
+Interfaces
+
+The URL API is a simple one, with only a couple of interfaces to its name:
+
+- URL
+  - : Can be used to parse, construct, normalize, and encode URL.
+- URLSearchParams
+  - : Defines utility methods to work with the query string of a URL.
+
+Examples
+
+Parsing URL parameters using the URL API
+
+You could process URL parameters by parsing a URL as a string, splitting it on certain characters or using regular expressions, but it's much easier to create a new URL object for this. The example below gets the document URL from document.location.href, sorts the parameters using URLSearchParams.sort(), then extracts the keys using URLSearchParams.keys.
+
+For each key in the document URL, we add rows to a table element, one for each key found in the parameters, with the first column containing the key's name, and the second column containing the value:
+
+You can try a live version of this example and view the full source code on GitHub.

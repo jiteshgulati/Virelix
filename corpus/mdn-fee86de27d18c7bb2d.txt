@@ -1,0 +1,35 @@
+Title: SharedStorageWorkletGlobalScope: register() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SharedStorageWorkletGlobalScope/register
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The register() method of the
+SharedStorageWorkletGlobalScope interface registers an SharedStorageOperation defined inside the current worklet module.
+
+Syntax
+
+Parameters
+
+- name
+  - : A string representing the name with which you want to register the operation. When the operation is invoked (say via WindowSharedStorage.run() or WindowSharedStorage.selectURL()), this name is used to identify the operation you want to run.
+- operationCtor
+  - : A string representing the class name of the operation to be registered. This is the class constructor that is invoked when the operation is run.
+
+Return value
+
+None (undefined).
+
+Exceptions
+
+- TypeError
+  - : Thrown if:
+    - An operation has already been registered with the specified name.
+    - The operationCtor is not a valid constructor.
+    - The class does not contain a valid run() method.
+    - The worklet module has not been added with Worklet.addModule.
+
+Examples
+
+See the Shared Storage API landing page for a walkthrough of this example and for links to other examples.

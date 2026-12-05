@@ -1,0 +1,65 @@
+Title: User-Agent Client Hints API
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/User-Agent_Client_Hints_API
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The User-Agent Client Hints API extends Client Hints to provide a way of exposing browser and platform information via User-Agent response and request headers, and a JavaScript API.
+
+Concepts and Usage
+
+Parsing the User-Agent string has historically been the way to get information about the user's browser or device. A typical user agent string looks like the following example, identifying Chrome 92 on Windows:
+
+User agent Client Hints aims to provide this information in a more privacy-preserving way by enforcing a model where the server requests a set of information. The browser decides what to return. This approach means that a user-agent could provide settings that allow a user to hide some of the information that could fingerprint them from such requests.
+
+In order to decide what to return, the information accessed via this API is split into two groups—low entropy and high entropy hints. Low entropy hints are those that do not give away much information, the API makes these easily accessible with every request. High entropy hints have the potential to give away more information and therefore are gated in such a way that the browser can make a decision as to whether to provide them. This decision could potentially be based on user preferences, or behind a permission request.
+
+Use cases for User-Agent Client Hints
+
+Potential use cases include:
+
+- Providing custom-tailored polyfills to users on identifying that their browser lacked some web platform feature.
+- Working around browser bugs.
+- Recording browser analytics.
+- Adapting content based on user-agent information.
+  This includes serving different content to mobile devices, in particular devices identified as low-powered.
+  It might also include adapting the design to tailor the interfaces to the user's OS, or providing links to OS-specific ones.
+- Providing a notification when a user logs in from a different browser or device, as a security feature.
+- Providing the correct binary executable, on a site offering a download.
+- Collecting information about the browser and device to identify application errors.
+- Blocking spammers, bots, and crawlers.
+
+Interfaces
+
+- NavigatorUAData
+  - : Provides properties and methods to access data about the user's browser and operating system.
+
+Extensions to other interfaces
+
+- Navigator.userAgentData
+  - : Returns a NavigatorUAData object, which gives access to information about the browser and operating system of the user.
+- WorkerNavigator.userAgentData
+  - : Returns a NavigatorUAData object, which gives access to information about the browser and operating system of the user.
+
+Security considerations
+
+Websites that support setting a Permissions Policy (via the HTTP Permissions-Policy header or the iframe attribute allow) can restrict the ability to use the User-Agent Client Hints API using the directive Permissions-Policy/ch-ua-high-entropy-values.
+
+Specifically, when the permission is not granted, the NavigatorUAData.getHighEntropyValues() will only return low-entropy data such as brands, mobile, and platform.
+
+For example, the following policy would only allow the current origin and two other specific origins to retrieve high-entropy data.
+
+You could then embed one of the two other origins:
+
+The default allowlist for ch-ua-high-entropy-values is *, which permits any content within the current document and all nested browsing contexts to use getHighEntropyValues().
+
+Examples
+
+Getting the brands
+
+The following example prints the value of NavigatorUAData.brands to the console.
+
+Returning high entropy values
+
+In the following example a number of hints are requested using the NavigatorUAData.getHighEntropyValues() method. When the promise resolves, this information is printed to the console.

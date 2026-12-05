@@ -1,0 +1,43 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · How to use the connection context manager
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#how-to-use-the-connection-context-manager
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+A Connection object can be used as a context manager that
+automatically commits or rolls back open transactions when leaving the body of
+the context manager.
+If the body of the with statement finishes without exceptions,
+the transaction is committed.
+If this commit fails,
+or if the body of the with statement raises an uncaught exception,
+the transaction is rolled back.
+
+If there is no open transaction upon leaving the body of the with statement,
+the context manager is a no-op.
+
+Note
+
+The context manager neither implicitly opens a new transaction
+nor closes the connection. If you need a closing context manager, consider
+using contextlib.closing().
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE lang(id INTEGER PRIMARY KEY, name VARCHAR UNIQUE)")
+
+# Successful, con.commit() is called automatically afterwards
+with con:
+    con.execute("INSERT INTO lang(name) VALUES(?)", ("Python",))
+
+# con.rollback() is called after the with block finishes with an exception,
+# the exception is still raised and must be caught
+try:
+    with con:
+        con.execute("INSERT INTO lang(name) VALUES(?)", ("Python",))
+except sqlite3.IntegrityError:
+    print("couldn't add Python twice")
+
+# Connection object used as context manager only commits or rollbacks transactions,
+# so the connection object should be closed manually
+con.close()

@@ -1,0 +1,34 @@
+Title: AudioParamMap
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/AudioParamMap
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The AudioParamMap interface of the Web Audio API represents an iterable and read-only set of multiple audio parameters.
+
+An AudioParamMap instance is a read-only Map-like object, in which each key is the name string for a parameter, and the corresponding value is an AudioParam containing the value of that parameter.
+
+Instance properties
+
+The following methods are available to all read-only Map-like objects (the below links are to the Map global object reference page).
+
+- Map/size
+  - : Returns the number of entries in the map.
+
+Instance methods
+
+The following methods are available to all read-only Map-like objects (the below links are to the Map global object reference page).
+
+- Map/entries
+  - : Returns a new iterator object that yields entries in [key, value] pairs in the map in insertion order.
+- Map/forEach
+  - : Calls a provided callback function once for each value and key present in the map, in insertion order.
+- Map/get
+  - : Returns the AudioParam value associated with the string key, or undefined if there is none.
+- Map/has
+  - : Returns a boolean indicating whether a key is present in the map or not.
+- Map/keys
+  - : Returns a new iterator object that yields the string keys in the map in insertion order.
+- Map/values
+  - : Returns a new iterator object that yields the AudioParam values in the map in insertion order.

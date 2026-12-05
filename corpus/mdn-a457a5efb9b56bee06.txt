@@ -1,0 +1,30 @@
+Title: Array initializer (Array literal)
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Array_initializer
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+An array initializer, sometimes also called an array literal, is a comma-delimited list of zero or more expressions that evaluate to array elements, enclosed in square brackets ([]). Arrays can also be initialized using the Array/Array constructor.
+
+Syntax
+
+Description
+
+An array initializer is an expression that describes the initialization of an Array. JavaScript arrays can contain elements of arbitrary and mixed types.
+
+Trailing commas are allowed. However, other than the trailing comma, other commas that aren't surrounded by two expressions create empty slots and cause the array to become sparse.
+
+Examples
+
+Creating arrays
+
+An empty array with no elements can be created like this:
+
+Add elements to it, delimited by commas. You can also nest further objects, arrays, or other expressions:
+
+Spread elements
+
+Array literals support the spread syntax, which iterates over an expression and adds each yielded element to the new array without copying the element itself. This can be used to create a shallow copy of another collection, or to create arrays from non-array iterables like Map or Set.
+
+Sparse arrays

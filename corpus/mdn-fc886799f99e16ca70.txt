@@ -1,0 +1,38 @@
+Title: `<big>` HTML bigger text element
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/big
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The <big> HTML deprecated element renders the enclosed text at a font size one level larger than the surrounding text (medium becomes large, for example). The size is capped at the browser's maximum permitted font size.
+
+Attributes
+
+This element has no other attributes than the global attributes, common to all elements.
+
+Examples
+
+Here we see examples showing the use of <big> followed by an example showing how to accomplish the same results using modern CSS syntax instead.
+
+Using big
+
+This example uses the obsolete <big> element to increase the size of some text.
+
+HTML
+
+Result
+
+Using CSS font-size
+
+This example uses the CSS font-size property to increase the font size by one level.
+
+HTML
+
+CSS
+
+Result
+
+DOM interface
+
+This element implements the  interface.

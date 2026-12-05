@@ -1,0 +1,31 @@
+Title: class
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/class
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The class declaration creates a binding of a new class to a given name.
+
+You can also define classes using the class expression.
+
+Syntax
+
+Description
+
+The class body of a class declaration is executed in strict mode. The class declaration is very similar to Statements/let:
+
+- class declarations are scoped to blocks as well as functions.
+- class declarations can only be accessed after the place of declaration is reached (see temporal dead zone). For this reason, class declarations are commonly regarded as non-hoisted (unlike function declarations).
+- class declarations do not create properties on globalThis when declared at the top level of a script (unlike function declarations).
+- class declarations cannot be redeclared by any other declaration in the same scope.
+
+Outside the class body, class declarations can be re-assigned like let, but you should avoid doing so. Within the class body, the binding is constant like const.
+
+Examples
+
+A class declaration
+
+In the following example, we first define a class named Rectangle, then extend it to create a class named FilledRectangle.
+
+Note that super(), used in the constructor, can only be used in constructors, and _must_ be called _before_ the this keyword can be used.

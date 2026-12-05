@@ -1,0 +1,12 @@
+Title: Distributed minimum spanning tree
+Author: Wikipedia contributors
+Category: Distributed Systems
+Tags: Distributed Systems
+Source: https://en.wikipedia.org/wiki/Distributed_minimum_spanning_tree
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-03-16
+---
+The distributed minimum spanning tree (MST) problem involves the construction of a minimum spanning tree by a distributed algorithm, in a network where nodes communicate by message passing. It is radically different from the classical sequential problem, although the most basic approach resembles Borůvka's algorithm. One important application of this problem is to find a tree that can be used for broadcasting. In particular, if the cost for a message to pass through an edge in a graph is significant, an MST can minimize the total cost for a source process to communicate with all the other processes in the network.
+The problem was first suggested and solved in O(Vlog⁡V) time in 1983 by Gallager et al., where V is the number of vertices in the graph. Later, the solution was improved to O(V) and finally
+O(Vlog∗V+D) where D is the network, or graph diameter. A lower bound on the time complexity of the solution has been eventually shown to be
+Ω(Vlog⁡V+D).

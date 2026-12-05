@@ -1,0 +1,27 @@
+Title: CookieStoreManager: getSubscriptions() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/CookieStoreManager/getSubscriptions
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The getSubscriptions() method of the CookieStoreManager interface returns a list of all the cookie change subscriptions for this ServiceWorkerRegistration.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+A Promise that resolves with a list of objects, each containing:
+
+- name
+  - : A string with the name of a cookie.
+- url
+  - : A string with the url of the scope used to subscribe to the cookie(s).
+
+Examples
+
+If the ServiceWorkerRegistration represented by registration has subscribed to any cookie change events, subscriptions will resolve to a list of objects containing the name and URL of those cookies.

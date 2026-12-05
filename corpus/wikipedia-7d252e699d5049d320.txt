@@ -1,0 +1,10 @@
+Title: 10-foot user interface
+Author: Wikipedia contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI
+Source: https://en.wikipedia.org/wiki/10-foot_user_interface
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-09-14
+---
+In computing, a 10-foot user interface, also known as a 10-foot UI or three-meter user interface or UI, is a graphical user interface designed for televisions. Compared to desktop computer and smartphone user interfaces, it uses text and other interface elements that are much larger in order to accommodate a typical television viewing distance of 10 feet (3.0 meters). In reality, this distance varies greatly between households. Additionally, the limitations of a television's remote control necessitate extra user experience considerations to minimize user effort.
+In the past, these types of human interaction design (HID) interfaces were driven by remote controllers primarily using infrared (IR) signals, which are increasingly replaced by other two-way radio-frequency protocol standards such as Bluetooth while maintaining the use of IR for certain wake-up situations. Voice control is also available with many devices.

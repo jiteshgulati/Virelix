@@ -1,0 +1,84 @@
+Title: FileSystemFileHandle: createSyncAccessHandle() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/createSyncAccessHandle
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The createSyncAccessHandle() method of the
+FileSystemFileHandle interface returns a  which resolves to a  object
+that can be used to synchronously read from and write to a file. The synchronous nature of this method brings performance advantages,
+but it is only usable inside dedicated Web Workers for files within the origin private file system.
+
+Creating a  takes an exclusive lock on the file associated with the file handle. This prevents the creation of further s or s for the file until the existing access handle is closed.
+
+Syntax
+
+Parameters
+
+- options
+  - : An object with the following properties:
+    - mode
+      - : A string specifying the locking mode for the access handle. The default value is "readwrite".
+        Possible values are:
+        - "read-only"
+          - : Multiple FileSystemSyncAccessHandle objects can be opened simultaneously on a file (for example when using the same app in multiple tabs), provided they are all opened in "read-only" mode. Once opened, read-like methods can be called on the handles — FileSystemSyncAccessHandle.read, FileSystemSyncAccessHandle.getSize, and FileSystemSyncAccessHandle.close.
+        - "readwrite"
+          - : Only one FileSystemSyncAccessHandle object can be opened on a file. Attempting to open subsequent handles before the first handle is closed results in a NoModificationAllowedError exception being thrown. Once opened, any available method can be called on the handle.
+        - "readwrite-unsafe"
+          - : Multiple FileSystemSyncAccessHandle objects can be opened simultaneously on a file, provided they are all opened in "readwrite-unsafe" mode. Once opened, any available method can be called on the handles.
+
+Return value
+
+A  which resolves to a  object.
+
+Exceptions
+
+- NotAllowedError DOMException
+  - : Thrown if the  for the handle is not granted in readwrite mode.
+- InvalidStateError DOMException
+  - : Thrown if the  object does not represent a file in the origin private file system.
+- NotFoundError DOMException
+  - : Thrown if current entry is not found.
+- NoModificationAllowedError DOMException
+  - : Thrown if the browser is not able to acquire a lock on the file associated with the file handle. This could be because mode is set to readwrite and an attempt is made to open multiple handles simultaneously.
+
+Examples
+
+Basic usage
+
+The following asynchronous event handler function is contained inside a Web Worker. The snippet inside it creates a synchronous file access handle.
+
+Complete example with mode option
+
+Our createSyncAccessHandle() mode test example (see the source code) provides an input field to enter text into, and two buttons — one to write entered text to the end of a file in the origin private file system, and one to empty the file when it becomes too full.
+
+Try exploring the demo above, with the browser developer console open so you can see what is happening. If you try opening the demo in multiple browser tabs, you will find that multiple handles can be opened at once to write to the file at the same time. This is because mode: "readwrite-unsafe" is set on the createSyncAccessHandle() calls.
+
+Below we'll explore the code.
+
+HTML
+
+The two button elements and text input field look like this:
+
+Main JavaScript
+
+The main thread JavaScript inside the HTML file is shown below. We grab references to the write text button, empty file button, and text input field, then we create a new web worker using the Worker.Worker constructor. We then define two functions and set them as event handlers on the buttons:
+
+- writeToOPFS() is run when the write text button is clicked. This function posts the entered value of the text field to the worker inside an object using the Worker.postMessage() method, then empties the text field, ready for the next addition. Note how the passed object also includes a command: "write" property to specify that we want to trigger a write action with this message.
+- emptyOPFS() is run when the empty file button is clicked. This posts an object containing a command: "empty" property to the worker specifying that the file is to be emptied.
+
+Worker JavaScript
+
+The worker JavaScript is shown below.
+
+First, we run a function called initOPFS() that gets a reference to the OPFS root using StorageManager.getDirectory(), creates a file and returns its handle using FileSystemDirectoryHandle.getFileHandle(), and then returns a FileSystemSyncAccessHandle using createSyncAccessHandle(). This call includes the mode: "readwrite-unsafe" property, allowing multiple handles to access the same file simultaneously.
+
+Inside the worker's message event handler function, we first get the size of the file using FileSystemSyncAccessHandle.getSize. We then check to see whether the data sent in the message includes a command property value of "empty". If so, we empty the file using FileSystemSyncAccessHandle.truncate with a value of 0, and update the file size contained in the size variable.
+
+If the message data is something else, we:
+
+- Create a new TextEncoder and TextDecoder to handle encoding and decoding the text content later on.
+- Encode the message data and write the result to the end of the file using FileSystemSyncAccessHandle.write, then update the file size contained in the size variable.
+- Create a DataView to contain the file contents, and read the content into it using FileSystemSyncAccessHandle.read.
+- Decode the DataView contents and log it to the console.

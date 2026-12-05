@@ -1,0 +1,29 @@
+Title: AudioData: allocationSize() method
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/AudioData/allocationSize
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The allocationSize() method of the AudioData interface returns the size in bytes required to hold the current sample as filtered by options passed into the method.
+
+Syntax
+
+Parameters
+
+- options
+  - : An object containing the following:
+    - planeIndex
+      - : The index of the plane to return the size of.
+    - frameOffset
+      - : An integer giving an offset into the plane data indicating which plane to begin from. Defaults to 0.
+    - frameCount
+      - : An integer giving the number of frames to return the size of. If omitted then all frames in the plane will be used, beginning with the frame specified in frameOffset.
+
+Return value
+
+An integer containing the number of bytes needed to hold the samples described by options.
+
+Examples
+
+The following example gets the size of the plane at index 1.

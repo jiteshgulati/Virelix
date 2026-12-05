@@ -1,0 +1,31 @@
+Title: SharedStorage: append() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SharedStorage/append
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The append() method of the SharedStorage interface appends a string to the value of an existing key-value pair in the current origin's shared storage.
+
+Syntax
+
+Parameters
+
+- key
+  - : A string representing the key of the key-value pair to which you want to append a value.
+- value
+  - : A string that you want to append to the existing value of the key-value pair.
+
+Return value
+
+A Promise that fulfills with undefined.
+
+Exceptions
+
+- The Promise rejects with a TypeError if:
+  - The appended entry was not successfully stored in the database due to shared storage not being available (for example it is disabled using a browser setting).
+  - key and/or value exceed the browser-defined maximum length.
+  - The calling site does not have the Shared Storage API included in a successful privacy sandbox enrollment process.
+- In the case of WorkletSharedStorage, the Promise rejects with a TypeError if the worklet module has not been added with Worklet.addModule.
+
+Examples

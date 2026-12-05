@@ -1,0 +1,26 @@
+Title: ManagedSourceBuffer: bufferedchange event
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/ManagedSourceBuffer/bufferedchange_event
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The bufferedchange event of the ManagedSourceBuffer interface is fired when the ManagedSourceBuffer's buffered range changes. This can occur following a call to SourceBuffer.appendBuffer, SourceBuffer.remove, MediaSource.endOfStream, or as a consequence of the user agent running the memory cleanup algorithm.
+
+This event is important for applications using a ManagedMediaSource, because the user agent can evict buffered content at any time. By listening for this event, applications can detect when buffered data has been removed and respond by fetching replacement segments to avoid playback stalls.
+
+Syntax
+
+Use the event name in EventTarget/addEventListener:
+
+Alternatively, assign to the event handler property of the interface:
+
+Event type
+
+A BufferedChangeEvent. Inherits from Event.
+
+Examples
+
+Tracking buffered range changes
+
+This example sets up a ManagedMediaSource, adds a source buffer, fetches a fragmented MP4 file, and listens for the bufferedchange event to log any changes to the buffered ranges.

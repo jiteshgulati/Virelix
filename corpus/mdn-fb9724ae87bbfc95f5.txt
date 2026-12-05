@@ -1,0 +1,44 @@
+Title: Headers: append() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Headers/append
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The append() method of the Headers
+interface appends a new value onto an existing header inside a Headers
+object, or adds the header if it does not already exist.
+
+The difference between Headers.set and append() is
+that if the specified header already exists and accepts multiple values,
+set() will overwrite the existing value with the new one, whereas
+append() will append the new value onto the end of the set of values.
+
+For security reasons, some headers can only be controlled by the user agent. These
+headers include the Forbidden_request_header
+and Forbidden_response_header_name.
+
+Syntax
+
+Parameters
+
+- name
+  - : The name of the HTTP header you want to add to the Headers object.
+- value
+  - : The value of the HTTP header you want to add.
+
+Return value
+
+None (undefined).
+
+Examples
+
+Creating an empty Headers object is simple:
+
+You could add a header to this using append():
+
+If the specified header already exists, append() will change its value to
+the specified value. If the specified header already exists and accepts multiple values,
+append() will append the new value to the end of the value set:
+
+To overwrite the old value with a new one, use Headers.set.

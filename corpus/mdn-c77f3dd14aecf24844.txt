@@ -1,0 +1,23 @@
+Title: SyntaxError: arguments is not valid in fields
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Arguments_not_allowed
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The JavaScript exception "SyntaxError: arguments is not valid in fields" occurs when the arguments identifier is read in a class field initializer or in a static initialization block, outside of a non-arrow function.
+
+Message
+
+Error type
+
+SyntaxError
+
+What went wrong?
+
+A class field initializer expression or a class static initialization block does not have arguments in its scope. Trying to access it is a syntax error.
+
+- This is true even if arguments is bound in a parent scope (such as when the class is nested in a non-arrow function).
+- A non-arrow function declared within this scope will still bind its own arguments and read it normally.
+
+Examples

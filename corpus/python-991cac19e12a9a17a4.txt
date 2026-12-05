@@ -1,0 +1,36 @@
+Title: re — Regular expression operations · Exceptions
+Author: Python Software Foundation and documentation contributors
+Category: Data Formats
+Tags: Data Formats, re, library
+Source: https://docs.python.org/3.11/library/re.html#exceptions
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+exception re.error(msg, pattern=None, pos=None)
+
+Exception raised when a string passed to one of the functions here is not a
+valid regular expression (for example, it might contain unmatched parentheses)
+or when some other error occurs during compilation or matching.  It is never an
+error if a string contains no match for a pattern.  The error instance has
+the following additional attributes:
+
+msg
+
+The unformatted error message.
+
+pattern
+
+The regular expression pattern.
+
+pos
+
+The index in pattern where compilation failed (may be None).
+
+lineno
+
+The line corresponding to pos (may be None).
+
+colno
+
+The column corresponding to pos (may be None).
+
+Changed in version 3.5: Added additional attributes.

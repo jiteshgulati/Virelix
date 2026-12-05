@@ -1,0 +1,84 @@
+Title: PermissionsPolicyViolationReport
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PermissionsPolicyViolationReport
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The PermissionsPolicyViolationReport dictionary of the Reporting API represents a report that is generated when a document violates its Permissions Policy.
+
+Reports of this type can be observed from within a page using a ReportingObserver, and a serialized version can be sent to a reporting server endpoint.
+
+Instance properties
+
+- body
+  - : The body of the report.
+    This is an object with the following properties:
+    - columnNumber
+      - : The character position in the line of the script at which the violation occurred, or null if not known.
+    - disposition
+      - : A string indicating whether the policy that was violated was enforced or only reported.
+        This can have the value "enforce" for violations of policies set with Permissions-Policy, and report for violations set with Permissions-Policy-Report-Only.
+    - featureId
+      - : A string representing the Permissions Policy directive that was violated (for example, "geolocation").
+    - lineNumber
+      - : The line number in the script at which the violation occurred, or null if not known.
+    - message
+      - : A string containing a human-readable description of the violation.
+    - sourceFile
+      - : A string representing the URL of the script in which the violation occurred, or null if not known.
+        Both columnNumber and lineNumber should have non-null values if this property is not null.
+
+- type
+  - : The string "permissions-policy-violation", indicating that this is a Permissions Policy violation report.
+- url
+  - : A string representing the URL of the document that generated the report.
+
+Description
+
+Permissions Policy violations are reported when a document attempts to use a browser feature that is blocked by its Permissions Policy.
+The policy is set using the Permissions-Policy HTTP header, or a <meta http-equiv="permissions-policy"> element.
+Violations of the policy may also be reported but not enforced using the Permissions-Policy-Report-Only HTTP header, or a <meta http-equiv="permissions-policy-report-only"> element.
+
+You can monitor for Permissions-Policy violation reports within the page that sets the policy using the Reporting API.
+To do this you create a ReportingObserver object to listen for reports, passing a callback method and an (optional) options property specifying the types of reports that you want to report on.
+The callback method is then called with reports of the requested types, passing a report object.
+For Permissions-Policy or Permissions-Policy-Report-Only violations, the object will be a PermissionsPolicyViolationReport instance with PermissionsPolicyViolationReport.type === "permissions-policy-violation".
+
+The structure of a typical in-page report is shown below.
+Note that we can see the URL of the page that had its policy violated (url), and from body.featureId we can see which feature was blocked.
+The body.disposition field shows that the violation was enforced or only reported.
+
+Violation reports may also be sent as a JSON object in a POST request to the reporting server endpoint indicated by name in a per-directive report-to parameter, with fallback to the default reporting server endpoint (if defined).
+The reporting server endpoint and its mapping to a particular URL are set using the Reporting-Endpoints response header.
+
+The structure of the server report is almost exactly the same as PermissionsPolicyViolationReport, except that it additionally includes age and user_agent fields.
+
+Examples
+
+Using the ReportingObserver interface
+
+You can obtain a PermissionsPolicyViolationReport object by configuring your page to block a browser feature, and then attempting to use it.
+
+In this example, we will block the Geolocation API for the current document using either the Permissions-Policy HTTP header:
+
+Or equivalently via an HTML <meta> element:
+
+Then we will attempt to use the Geolocation API:
+
+Finally, we will create a new ReportingObserver object to listen for Permissions Policy violations (this will need to be loaded before the code that triggers the violation).
+
+Above we log each violation report object and a JSON-string version of the object, which might look similar to the object below.
+Note that the type is "permissions-policy-violation" and body.featureId identifies the blocked feature.
+
+Sending a Permissions Policy violation report to a reporting endpoint
+
+This example shows how to configure reporting of Permissions-Policy violations to a server endpoint.
+
+The response headers below block geolocation and define the reporting endpoint name for the feature as "geo_endpoint".
+The Reporting-Endpoints HTTP response header is used to define the URL of this endpoint name.
+
+As before, a violation is triggered by attempting to use a blocked feature:
+
+The violation report will then be sent to the default endpoint as a JSON array.
+Note that the type is "permissions-policy-violation" and the body property is a serialization of the PermissionsPolicyViolationReport object.

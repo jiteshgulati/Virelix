@@ -1,0 +1,10 @@
+Title: Comprehensive model of information seeking
+Author: Wikipedia contributors
+Category: Information Retrieval
+Tags: Information Retrieval
+Source: https://en.wikipedia.org/wiki/Comprehensive_model_of_information_seeking
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-09-24
+---
+The comprehensive model of information seeking, or CMIS, is a theoretical construct designed to predict how people will seek information.  It was first developed by J. David Johnson and has been utilized by a variety of disciplines including library and information science and health communication.
+The CMIS has been empirically tested in health and organizational contexts. It has inherent strengths for studying how people react to health problems such as cancer. It specifies "antecedents" that explain why people become information seekers, "information carrier characteristic" that shape how they go about looking for information, and "information seeking actions" that reflect the nature of the search itself.

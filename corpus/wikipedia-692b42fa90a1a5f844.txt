@@ -1,0 +1,11 @@
+Title: Descendant tree (group theory)
+Author: Wikipedia contributors
+Category: Data Structures
+Tags: Data Structures
+Source: https://en.wikipedia.org/wiki/Descendant_tree_(group_theory)
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-02
+---
+In mathematics, specifically group theory, a descendant tree is a hierarchical structure that visualizes parent-descendant relations between isomorphism classes of finite groups of prime power order pn, for a fixed prime number p and varying integer exponents n≥0. Such groups are briefly called finite p-groups. The vertices of a descendant tree are isomorphism classes of finite p-groups.
+Additionally to their order pn, finite p-groups have two further related invariants, the nilpotency class c and the coclass r=n−c. It turned out that descendant trees of a particular kind, the so-called pruned coclass trees whose infinitely many vertices share a common coclass r, reveal a repeating finite pattern. These two crucial properties of finiteness and periodicity admit a characterization of all members of the tree by finitely many parametrized presentations. Consequently, descendant trees play a fundamental role in the classification of finite p-groups. By means of kernels and targets of Artin transfer homomorphisms, descendant trees can be endowed with additional structure.
+An important question is how the descendant tree 𝒯(R) can actually be constructed for an assigned starting group which is taken as the root  R of the tree. The p-group generation algorithm is a recursive process for constructing the descendant tree of a given finite p-group playing the role of the tree root. This algorithm is implemented in the computational algebra systems GAP and Magma.

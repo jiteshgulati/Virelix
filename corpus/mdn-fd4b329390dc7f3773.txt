@@ -1,0 +1,42 @@
+Title: URLSearchParams: delete() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/delete
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The delete() method of the URLSearchParams interface deletes specified parameters and their associated value(s) from the list of all search parameters.
+
+A parameter name and optional value are used to match parameters.
+If only a parameter name is specified, then all search parameters that match the name are deleted, along with their associated values.
+If both a parameter name and value are specified, then all search parameters that match both the parameter name and value are deleted.
+
+Syntax
+
+Parameters
+
+- name
+  - : The name of the parameters to be deleted.
+- value
+  - : The value that parameters must match, along with the given name, to be deleted.
+
+Return value
+
+None (undefined).
+
+Examples
+
+Delete all parameters with specified name
+
+This example shows how to delete all query parameters (and values) that have a particular name.
+
+The log below shows that all parameters that have the name of foo are deleted.
+
+Delete parameters with specified name and value
+
+This example shows how to delete query parameters that match a particular name and value.
+
+All parameters that match both the parameter name and value should be deleted (there is no reason to specify two parameters with the same name and value as shown above).
+
+If your browser supports the value option, the "after" string should be bar=2&foo=3.
+Otherwise the result will be the same as in the previous example (bar=2).

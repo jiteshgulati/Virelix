@@ -1,0 +1,53 @@
+Title: time — Time access and conversions · Timezone Constants
+Author: Python Software Foundation and documentation contributors
+Category: Operating Systems
+Tags: Operating Systems, time, library
+Source: https://docs.python.org/3.11/library/time.html#timezone-constants
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+time.altzone
+
+The offset of the local DST timezone, in seconds west of UTC, if one is defined.
+This is negative if the local DST timezone is east of UTC (as in Western Europe,
+including the UK).  Only use this if daylight is nonzero.  See note below.
+
+time.daylight
+
+Nonzero if a DST timezone is defined.  See note below.
+
+time.timezone
+
+The offset of the local (non-DST) timezone, in seconds west of UTC (negative in
+most of Western Europe, positive in the US, zero in the UK).  See note below.
+
+time.tzname
+
+A tuple of two strings: the first is the name of the local non-DST timezone, the
+second is the name of the local DST timezone.  If no DST timezone is defined,
+the second string should not be used.  See note below.
+
+Note
+
+For the above Timezone constants (altzone, daylight, timezone,
+and tzname), the value is determined by the timezone rules in effect
+at module load time or the last time tzset() is called and may be incorrect
+for times in the past.  It is recommended to use the tm_gmtoff and
+tm_zone results from localtime() to obtain timezone information.
+
+See also
+
+Module datetime
+
+More object-oriented interface to dates and times.
+
+Module locale
+
+Internationalization services.  The locale setting affects the interpretation
+of many format specifiers in strftime() and strptime().
+
+Module calendar
+
+General calendar-related functions.   timegm() is the
+inverse of gmtime() from this module.
+
+Footnotes

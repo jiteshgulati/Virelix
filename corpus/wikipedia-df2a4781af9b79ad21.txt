@@ -1,0 +1,10 @@
+Title: AWS App Runner
+Author: Wikipedia contributors
+Category: Cloud Computing
+Tags: Cloud Computing
+Source: https://en.wikipedia.org/wiki/AWS_App_Runner
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-28
+---
+AWS App Runner is no longer accepting new customers. Existing App Runner services will remain operational and accessible. AWS continues to invest in security and availability, but does not plan to introduce new features. For deploying and running containerized applications, AWS recommends Amazon ECS Express Mode, a new capability in Amazon ECS.
+AWS App Runner is a fully managed container application service offered by Amazon Web Services (AWS). Launched in May 2021, it is designed to simplify the process of building, deploying, and scaling containerized applications for developers. The service enables users to focus on writing code and developing features, without needing to manage the underlying infrastructure. It provides automatic scaling, load balancing, and security features, making it a suitable choice for deploying web applications and APIs. The service also simplifies MLOps.

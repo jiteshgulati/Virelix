@@ -1,0 +1,121 @@
+Title: CSS media queries
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS media queries module enables testing and querying of viewport values and browser or device features, to conditionally apply CSS styles based on the current user environment. Media queries are used in the CSS @media rule and other contexts and languages such as HTML and JavaScript.
+
+Media queries are a key component of responsive design. They enable conditional setting of CSS styles depending on the presence or value of device characteristics. It's common to use a media query based on viewport size to set appropriate layouts on devices with different screen sizes — for example three columns on a wide screen or a single column on a narrow screen.
+
+Other common examples include increasing the font size and hiding navigation menus when printing a page, adjusting the padding between paragraphs when a page is viewed in portrait or landscape mode, or increasing the size of buttons to provide a larger hit area on touchscreens.
+
+In CSS, use the @media at-rule to conditionally apply part of a style sheet based on the result of a media query. To conditionally apply an entire style sheet, use @import.
+
+When designing reusable HTML components, you may also use container queries, which allow you to apply styles based on the size of a containing element rather than the viewport or other device characteristics.
+
+Reference
+
+At-rules and descriptors
+
+- @import
+- @custom-media
+- @media
+  - @media/any-hover
+  - @media/any-pointer
+  - @media/aspect-ratio
+  - @media/color
+  - @media/color-gamut
+  - @media/color-index
+  - @media/device-aspect-ratio
+  - @media/device-height
+  - @media/device-width
+  - @media/display-mode
+  - @media/dynamic-range
+  - @media/forced-colors
+  - @media/grid
+  - @media/height
+  - @media/horizontal-viewport-segments
+  - @media/hover
+  - @media/inverted-colors
+  - @media/monochrome
+  - @media/orientation
+  - @media/overflow-block
+  - @media/overflow-inline
+  - @media/pointer
+  - @media/prefers-color-scheme
+  - @media/prefers-contrast
+  - @media/prefers-reduced-data
+  - @media/prefers-reduced-motion
+  - @media/prefers-reduced-transparency
+  - @media/resolution
+  - @media/scan
+  - @media/scripting
+  - @media/update
+  - @media/vertical-viewport-segments
+  - @media/video-dynamic-range
+  - @media/width
+
+The CSS media queries level 5 module also introduces the environment-blending, nav-controls, and video-color-gamut @media descriptors. Currently, no browsers support these features.
+
+Data types and operators
+
+- <media-types>
+- <media-features>
+- resolution
+- Logical operators
+
+Glossary terms
+
+- media
+- media query
+
+Guides
+
+- Using media queries
+  - : Introduces media queries, their syntax, and the operators and media features used to construct media query expressions.
+
+- Learn: Media query fundamentals
+  - : Introduction to media queries and approaches for using them to create responsive designs.
+
+- Testing media queries
+  - : Describes how to use media queries in your JavaScript code to determine the state of a device, and to set up listeners that notify your code when the results of media queries change (such as when the user rotates the screen or resizes the browser).
+
+- Using media queries for accessibility
+  - : Learn how media queries can help users understand your website better.
+
+- Printing
+  - : Tips and techniques for helping improve web content printer output.
+
+- Responsive images
+  - : Learn how to use media queries with sizes to implement responsive image solutions on websites.
+
+Related concepts
+
+- CSS containment module
+  - @container at-rule
+  - Using container queries
+  - Using size and style container queries
+- CSS conditional rules module
+  - @supports at-rule
+  - Using feature queries
+- CSS environment variables
+  - env() function
+- CSS paged media module
+  - @page at-rule
+- CSS object model module
+  - MediaQueryList interface
+    - MediaQueryList.matches property
+    - MediaQueryList.media property
+    - MediaQueryList.change_event event
+  - MediaList interface
+    - MediaList.mediaText property
+  - MediaQueryListEvent object
+- Device Posture API
+  - @media/device-posture descriptor
+- HTML
+  - sizes attribute for <img>, <link>, and <source> for picture
+  - media attribute for <link>, <source>, and <style> HTML
+  - <meta name="viewport">
+- SVG media attribute

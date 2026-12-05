@@ -1,0 +1,80 @@
+Title: FileSystemDirectoryEntry: getDirectory() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryEntry/getDirectory
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The FileSystemDirectoryEntry interface's method
+getDirectory() returns a
+FileSystemDirectoryEntry object corresponding to a directory contained
+somewhere within the directory subtree rooted at the directory on which it's called.
+
+Syntax
+
+Parameters
+
+- path
+  - : A string representing an absolute path or a path relative to the
+    directory on which the method is called, describing which directory entry to return.
+    Absolute paths may not be able to be used, for security reasons.
+- options
+  - : An object which allows you
+    to specify whether or not to create the entry if it's missing and if it's an error if
+    the file already exists. These options are currently not useful in Web contexts.
+    See the options parameter section for more details.
+- successCallback
+  - : A method to be called once the FileSystemDirectoryEntry has been
+    created. The method receives a single parameter: the
+    FileSystemDirectoryEntry object representing the directory in question.
+- errorCallback
+  - : A method to be called if an error occurs. Receives as its sole input parameter a
+    DomException object describing the error which occurred.
+
+options parameter
+
+The options parameter object accepts the following parameters:
+
+- create
+  - : If this property is true, and the requested directory doesn't exist, the user agent should create it.
+    The default is false.
+    The parent directory must already exist.
+- exclusive
+  - : If true, and the create option is also true, the directory must not exist prior to issuing the call.
+    Instead, it must be possible for it to be created newly at call time.
+    The default is false. This parameter is ignored if create is false.
+
+The table below describes the result of each possible combination of these flags depending on whether or not the target directory path already exists.
+
+Return value
+
+None (undefined).
+
+Exceptions
+
+- NotFoundError DOMException
+  - : Thrown if the create option was not specified (or was specified as
+    false), and the directory doesn't exist.
+- SecurityError DOMException
+  - : Thrown if the request to access the directory was denied for security reasons.
+- TypeMismatchError DOMException
+  - : Thrown if the path specified is not a directory; it's probably a file, but might be an
+    unsupported file descriptor such as a pipe; this depends on the user agent to some
+    extent.
+
+Examples
+
+In this example, a function is presented whose job it is to locate within a user's app
+data directory a JSON file containing a user dictionary for a specified language, then
+load that dictionary.
+
+The loadDictionaryForLanguage() function starts by using
+getDirectory() to obtain the FileSystemDirectoryEntry object
+representing a subfolder named "Dictionaries" located inside the specified app data
+directory. The success callback for this takes the resulting directory entry object and
+calls FileSystemDirectoryEntry.getFile to get a
+FileSystemFileEntry object representing the dictionary file; the success
+callback for this, in turn, creates a new FileReader and uses it to load
+the contents of the file. When that is loaded successfully (as indicated by the
+FileReader/loadend_event event being fired), the loaded text is passed into
+JSON.parse() to be reconstituted into a JavaScript object.

@@ -1,0 +1,161 @@
+Title: string — Common string operations · Format Specification Mini-Language
+Author: Python Software Foundation and documentation contributors
+Category: Data Formats
+Tags: Data Formats, string, library
+Source: https://docs.python.org/3.11/library/string.html#format-specification-mini-language
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+“Format specifications” are used within replacement fields contained within a
+format string to define how individual values are presented (see
+Format String Syntax and f-strings).
+They can also be passed directly to the built-in
+format() function.  Each formattable type may define how the format
+specification is to be interpreted.
+
+Most built-in types implement the following options for format specifications,
+although some of the formatting options are only supported by the numeric types.
+
+A general convention is that an empty format specification produces
+the same result as if you had called str() on the value. A
+non-empty format specification typically modifies the result.
+
+The general form of a standard format specifier is:
+
+format_spec     ::=  [[fill]align][sign]["z"]["#"]["0"][width][grouping_option]["." precision][type]
+fill            ::=  <any character>
+align           ::=  "<" | ">" | "=" | "^"
+sign            ::=  "+" | "-" | " "
+width           ::=  digit+
+grouping_option ::=  "_" | ","
+precision       ::=  digit+
+type            ::=  "b" | "c" | "d" | "e" | "E" | "f" | "F" | "g" | "G" | "n" | "o" | "s" | "x" | "X" | "%"
+
+If a valid align value is specified, it can be preceded by a fill
+character that can be any character and defaults to a space if omitted.
+It is not possible to use a literal curly brace (”{” or “}”) as
+the fill character in a formatted string literal or when using the str.format()
+method.  However, it is possible to insert a curly brace
+with a nested replacement field.  This limitation doesn’t
+affect the format() function.
+
+The meaning of the various alignment options is as follows:
+
+Option
+
+Meaning
+
+'<'
+
+Forces the field to be left-aligned within the available
+space (this is the default for most objects).
+
+'>'
+
+Forces the field to be right-aligned within the
+available space (this is the default for numbers).
+
+'='
+
+Forces the padding to be placed after the sign (if any)
+but before the digits.  This is used for printing fields
+in the form ‘+000000120’. This alignment option is only
+valid for numeric types.  It becomes the default for
+numbers when ‘0’ immediately precedes the field width.
+
+'^'
+
+Forces the field to be centered within the available
+space.
+
+Note that unless a minimum field width is defined, the field width will always
+be the same size as the data to fill it, so that the alignment option has no
+meaning in this case.
+
+The sign option is only valid for number types, and can be one of the
+following:
+
+Option
+
+Meaning
+
+'+'
+
+indicates that a sign should be used for both
+positive as well as negative numbers.
+
+'-'
+
+indicates that a sign should be used only for negative
+numbers (this is the default behavior).
+
+space
+
+indicates that a leading space should be used on
+positive numbers, and a minus sign on negative numbers.
+
+The 'z' option coerces negative zero floating-point values to positive
+zero after rounding to the format precision.  This option is only valid for
+floating-point presentation types.
+
+Changed in version 3.11: Added the 'z' option (see also PEP 682).
+
+The '#' option causes the “alternate form” to be used for the
+conversion.  The alternate form is defined differently for different
+types.  This option is only valid for integer, float and complex
+types. For integers, when binary, octal, or hexadecimal output
+is used, this option adds the respective prefix '0b', '0o',
+'0x', or '0X' to the output value. For float and complex the
+alternate form causes the result of the conversion to always contain a
+decimal-point character, even if no digits follow it. Normally, a
+decimal-point character appears in the result of these conversions
+only if a digit follows it. In addition, for 'g' and 'G'
+conversions, trailing zeros are not removed from the result.
+
+The ',' option signals the use of a comma for a thousands separator.
+For a locale aware separator, use the 'n' integer presentation type
+instead.
+
+Changed in version 3.1: Added the ',' option (see also PEP 378).
+
+The '_' option signals the use of an underscore for a thousands
+separator for floating point presentation types and for integer
+presentation type 'd'.  For integer presentation types 'b',
+'o', 'x', and 'X', underscores will be inserted every 4
+digits.  For other presentation types, specifying this option is an
+error.
+
+Changed in version 3.6: Added the '_' option (see also PEP 515).
+
+width is a decimal integer defining the minimum total field width,
+including any prefixes, separators, and other formatting characters.
+If not specified, then the field width will be determined by the content.
+
+When no explicit alignment is given, preceding the width field by a zero
+('0') character enables
+sign-aware zero-padding for numeric types.  This is equivalent to a fill
+character of '0' with an alignment type of '='.
+
+Changed in version 3.10: Preceding the width field by '0' no longer affects the default
+alignment for strings.
+
+The precision is a decimal integer indicating how many digits should be
+displayed after the decimal point for presentation types
+'f' and 'F', or before and after the decimal point for presentation
+types 'g' or 'G'.  For string presentation types the field
+indicates the maximum field size - in other words, how many characters will be
+used from the field content.  The precision is not allowed for integer
+presentation types.
+
+Finally, the type determines how the data should be presented.
+
+The available string presentation types are:
+
+The available integer presentation types are:
+
+In addition to the above presentation types, integers can be formatted
+with the floating point presentation types listed below (except
+'n' and None). When doing so, float() is used to convert the
+integer to a floating point number before formatting.
+
+The available presentation types for float and
+Decimal values are:

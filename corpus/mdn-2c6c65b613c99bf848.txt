@@ -1,0 +1,26 @@
+Title: HTMLTrackElement: cuechange event
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTrackElement/cuechange_event
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The cuechange event fires when a TextTrack has changed the currently displaying cues. The event is fired on both the TextTrack and the HTMLTrackElement in which it's being presented, if any.
+
+Syntax
+
+Use the event name in EventTarget/addEventListener:
+
+Alternatively, assign to the event handler property of the interface:
+
+Event type
+
+A generic Event with no added properties.
+
+Examples
+
+The underlying TextTrack, indicated by the HTMLTrackElement.track property, receives a cuechange event every time the currently-presented cue is changed. This happens even if the track isn't associated with a media element.
+
+If the track _is_ associated with a media element, using the track element as a child of the audio or video element, the cuechange event is also sent to the HTMLTrackElement.
+
+Alternatively, you can use the oncuechange event handler (but note that this replaces other event listeners added using oncuechange, if any):

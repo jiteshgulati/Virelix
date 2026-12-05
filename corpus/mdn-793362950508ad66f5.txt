@@ -1,0 +1,49 @@
+Title: CSS paged media
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Paged_media
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS paged media module defines the properties that control the presentation of content for print or any other media that splits content into discrete pages. It allows you to set page breaks, control printable areas, and style left and right pages differently.
+
+The CSS paged media module specifies how pages are generated and laid out to hold fragmented content in a paged presentation, including content that is printed or represented as a print preview. The module defines functionality for controlling page margins, size, orientation, and headers and footers. It extends generated content to provide functionality for generating page numbers and running headers and footers.
+
+The process of paginating content into generated pages and controlling breaks inside elements is covered in the CSS fragmentation module.
+
+Reference
+
+Properties
+
+- page
+
+At-rules and descriptors
+
+- @page
+  - @page/page-orientation descriptor
+  - @page/size descriptor
+  - Margin descriptors
+- Margin at-rules
+
+The CSS paged media module also introduces the bleeds and marks descriptors of the @page at-rule. Currently, no browsers support these features.
+
+Selectors
+
+- :blank
+- :first
+- :left
+- :right
+
+Guides
+
+- Printing
+  - : Tips and techniques for helping improve web content printer output.
+
+Related concepts
+
+- CSS fragmentation module
+  - break-after property
+  - break-before property
+  - break-inside property
+  - orphans property
+  - widows property

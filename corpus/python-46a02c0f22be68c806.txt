@@ -1,0 +1,70 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · Blob objects
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#blob-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+class sqlite3.Blob
+
+New in version 3.11.
+
+A Blob instance is a file-like object
+that can read and write data in an SQLite BLOB.
+Call len(blob) to get the size (number of bytes) of the blob.
+Use indices and slices for direct access to the blob data.
+
+Use the Blob as a context manager to ensure that the blob
+handle is closed after use.
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE test(blob_col blob)")
+con.execute("INSERT INTO test(blob_col) VALUES(zeroblob(13))")
+
+# Write to our blob, using two write operations:
+with con.blobopen("test", "blob_col", 1) as blob:
+    blob.write(b"hello, ")
+    blob.write(b"world.")
+    # Modify the first and last bytes of our blob
+    blob[0] = ord("H")
+    blob[-1] = ord("!")
+
+# Read the contents of our blob
+with con.blobopen("test", "blob_col", 1) as blob:
+    greeting = blob.read()
+
+print(greeting)  # outputs "b'Hello, world!'"
+
+close()
+
+Close the blob.
+
+The blob will be unusable from this point onward.  An
+Error (or subclass) exception will be raised if any
+further operation is attempted with the blob.
+
+read(length=-1, /)
+
+Read length bytes of data from the blob at the current offset position.
+If the end of the blob is reached, the data up to
+EOF will be returned.  When length is not
+specified, or is negative, read() will read until the end of
+the blob.
+
+write(data, /)
+
+Write data to the blob at the current offset.  This function cannot
+change the blob length.  Writing beyond the end of the blob will raise
+ValueError.
+
+tell()
+
+Return the current access position of the blob.
+
+seek(offset, origin=os.SEEK_SET, /)
+
+Set the current access position of the blob to offset.  The origin
+argument defaults to os.SEEK_SET (absolute blob positioning).
+Other values for origin are os.SEEK_CUR (seek relative to the
+current position) and os.SEEK_END (seek relative to the blob’s
+end).

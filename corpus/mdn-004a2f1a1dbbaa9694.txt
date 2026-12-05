@@ -1,0 +1,47 @@
+Title: continue
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/continue
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The continue statement terminates execution of the statements in the current iteration of the current or labeled loop, and continues execution of the loop with the next iteration.
+
+Syntax
+
+- label
+  - : Identifier associated with the label of the statement.
+
+Description
+
+In contrast to the Statements/break statement, continue does not terminate the execution of the loop entirely, but instead:
+
+- In a Statements/while or Statements/do...while loop, it jumps back to the condition.
+- In a Statements/for loop, it jumps to the update expression.
+- In a Statements/for...in, Statements/for...of, or Statements/for-await...of loop, it jumps to the next iteration.
+
+The continue statement can include an optional label that allows the program to jump to the next iteration of a labeled loop statement instead of the innermost loop. In this case, the continue statement needs to be nested within this labeled statement.
+
+A continue statement, with or without a following label, cannot be used at the top level of a script, module, function's body, or static initialization block, even when the function or class is further contained within a loop.
+
+Examples
+
+Using continue with while
+
+The following example shows a Statements/while loop that has a continue statement that executes when the value of i is 3. Thus, n takes on the values 1, 3, 7, and 12.
+
+Using continue with a label
+
+In the following example, a statement labeled checkIAndJ contains a statement labeled checkJ. If continue is encountered, the program continues at the top of the checkJ statement. Each time continue is encountered, checkJ reiterates until its condition returns false. When false is returned, the remainder of the checkIAndJ statement is completed.
+
+If continue had a label of checkIAndJ, the program would continue at the top of the checkIAndJ statement.
+
+Output:
+
+Unsyntactic continue statements
+
+continue cannot be used within loops across function boundaries.
+
+When referencing a label, the labeled statement must contain the continue statement.
+
+The labeled statement must be a loop.

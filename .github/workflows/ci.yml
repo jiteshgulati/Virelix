@@ -48,7 +48,9 @@ jobs:
       - name: Benchmark trace collection (isolated data folder)
         run: python scripts/benchmark_trace.py --repetitions 1 --out-dir ci-benchmark
       - name: Validate the controlled relevance dataset
-        run: python scripts/search_quality.py validate
+        run: |
+          python scripts/prepare_corpus.py freeze --destination analysis/output/original-corpus
+          python scripts/search_quality.py validate --corpus analysis/output/original-corpus
 
   browser:
     name: Browser · Playwright Chromium

@@ -1,0 +1,11 @@
+Title: 3D human–computer interaction
+Author: Wikipedia contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI
+Source: https://en.wikipedia.org/wiki/3D_human%E2%80%93computer_interaction
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-11-18
+---
+3D human–computer interaction refers to types of human–computer interaction where users are able to move and perform interaction in 3D space. Both the user and the computer process information where the physical position of elements in 3D space is relevant. It encompasses virtual reality and augmented reality.
+The 3D space used for interaction can be the real physical space, a virtual space representation simulated on the computer, or a combination of both. When the real physical space is used for data input, the human interacts with the machine performing actions using an input device that detects the 3D position of the human interaction, among other things. When it is used for data output, the simulated 3D virtual scene is projected onto the real environment through one output device.
+The principles of 3D interaction are applied in a variety of domains such as tourism, art, gaming, simulation, education, information visualization, or scientific visualization.

@@ -1,0 +1,10 @@
+Title: 2025–present global memory supply shortage
+Author: Wikipedia contributors
+Category: Artificial Intelligence
+Tags: Artificial Intelligence
+Source: https://en.wikipedia.org/wiki/2025%E2%80%93present_global_memory_supply_shortage
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-12-05
+---
+A global computer memory supply shortage started in 2025 due to supply constraints and rapid price escalation in the semiconductor memory market, particularly affecting DRAM and NAND flash integrated circuits. This shortage has been referred to in media outlets as "RAMmageddon" or the "RAMpocalypse". Unlike the 2020–2023 global chip shortage, which stemmed primarily from pandemic-related supply chain disruptions from COVID-19, this is a demand-side shortage, driven by the AI boom, involving reallocation of manufacturing capacity toward products intended for AI data center development, creating a scarcity of integrated circuits intended for the consumer and enterprise markets.
+According to a 2026 Kearney PERLab analysis, the shortage is expected to last at least until 2030. In June 2026, Micron Technology CEO Sanjay Mehrotra expected the shortage to last through the end of 2030, and supply to gradually improve by 2028. In August 2026, Samsung Electronics expects the shortage to continue through 2028, while SK Hynix expects it to persist until 2030.

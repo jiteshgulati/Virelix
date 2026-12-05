@@ -1,0 +1,46 @@
+Title: Array() constructor
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Array
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The Array() constructor creates Array objects.
+
+Syntax
+
+Parameters
+
+- element1, …, elementN
+  - : A JavaScript array is initialized with the given elements, except in the case where
+    a single argument is passed to the Array constructor and that argument is
+    a number (see the arrayLength parameter below). Note that this special case only
+    applies to JavaScript arrays created with the Array constructor, not
+    array literals created with the square bracket syntax.
+- arrayLength
+  - : If the only argument passed to the Array constructor is an integer
+    between 0 and 232 - 1 (inclusive), this returns a new JavaScript array with
+    its length property set to that number.
+
+Exceptions
+
+- RangeError
+  - : Thrown if there's only one argument (arrayLength) that is a number, but its value is not an integer or not between 0 and 232 - 1 (inclusive).
+
+Examples
+
+Array literal notation
+
+Arrays can be created using the literal
+notation:
+
+Array constructor with a single parameter
+
+Arrays can be created using a constructor with a single number parameter. An array is created with
+its length property set to that number, and the array elements are empty
+slots.
+
+Array constructor with multiple parameters
+
+If more than one argument is passed to the constructor, a new Array with
+the given elements is created.

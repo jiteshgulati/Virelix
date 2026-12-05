@@ -1,0 +1,37 @@
+Title: FileSystemFileEntry: createWriter() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileEntry/createWriter
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The FileSystemFileEntry interface's method
+createWriter() returns a FileWriter object
+which can be used to write data into the file represented by the directory entry.
+
+Syntax
+
+Parameters
+
+- successCallback
+  - : A callback function which is called when the FileWriter has been
+    created successfully; the FileWriter is passed into the callback as the
+    only parameter.
+- errorCallback
+  - : If provided, this must be a method which is called when an error occurs while trying
+    to create the FileWriter. This callback receives as input a
+    DOMException object describing the error.
+
+Return value
+
+None (undefined).
+
+Examples
+
+This example establishes a method, writeToFileEntry(), which outputs a
+text string to the file corresponding to the passed-in directory entry.
+
+The success callback for the createWriter() call takes the text which was
+passed in and creates a new Blob object of type text/plain
+that contains the passed text. This blob is then output to the FileWriter
+object to be written to the file.

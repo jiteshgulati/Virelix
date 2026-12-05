@@ -1,0 +1,197 @@
+Title: pickle — Python object serialization · Pickling Class Instances
+Author: Python Software Foundation and documentation contributors
+Category: Data Formats
+Tags: Data Formats, pickle, library
+Source: https://docs.python.org/3.11/library/pickle.html#pickling-class-instances
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+In this section, we describe the general mechanisms available to you to define,
+customize, and control how class instances are pickled and unpickled.
+
+In most cases, no additional code is needed to make instances picklable.  By
+default, pickle will retrieve the class and the attributes of an instance via
+introspection. When a class instance is unpickled, its __init__() method
+is usually not invoked.  The default behaviour first creates an uninitialized
+instance and then restores the saved attributes.  The following code shows an
+implementation of this behaviour:
+
+def save(obj):
+    return (obj.__class__, obj.__dict__)
+
+def restore(cls, attributes):
+    obj = cls.__new__(cls)
+    obj.__dict__.update(attributes)
+    return obj
+
+Classes can alter the default behaviour by providing one or several special
+methods:
+
+object.__getnewargs_ex__()
+
+In protocols 2 and newer, classes that implements the
+__getnewargs_ex__() method can dictate the values passed to the
+__new__() method upon unpickling.  The method must return a pair
+(args, kwargs) where args is a tuple of positional arguments
+and kwargs a dictionary of named arguments for constructing the
+object.  Those will be passed to the __new__() method upon
+unpickling.
+
+You should implement this method if the __new__() method of your
+class requires keyword-only arguments.  Otherwise, it is recommended for
+compatibility to implement __getnewargs__().
+
+Changed in version 3.6: __getnewargs_ex__() is now used in protocols 2 and 3.
+
+object.__getnewargs__()
+
+This method serves a similar purpose as __getnewargs_ex__(), but
+supports only positional arguments.  It must return a tuple of arguments
+args which will be passed to the __new__() method upon unpickling.
+
+__getnewargs__() will not be called if __getnewargs_ex__() is
+defined.
+
+Changed in version 3.6: Before Python 3.6, __getnewargs__() was called instead of
+__getnewargs_ex__() in protocols 2 and 3.
+
+object.__getstate__()
+
+Classes can further influence how their instances are pickled by overriding
+the method __getstate__().  It is called and the returned object
+is pickled as the contents for the instance, instead of a default state.
+There are several cases:
+
+-
+
+For a class that has no instance __dict__ and no
+__slots__, the default state is None.
+
+-
+
+For a class that has an instance __dict__ and no
+__slots__, the default state is self.__dict__.
+
+-
+
+For a class that has an instance __dict__ and
+__slots__, the default state is a tuple consisting of two
+dictionaries:  self.__dict__, and a dictionary mapping slot
+names to slot values.  Only slots that have a value are
+included in the latter.
+
+-
+
+For a class that has __slots__ and no instance
+__dict__, the default state is a tuple whose first item
+is None and whose second item is a dictionary mapping slot names
+to slot values described in the previous bullet.
+
+Changed in version 3.11: Added the default implementation of the __getstate__() method in the
+object class.
+
+object.__setstate__(state)
+
+Upon unpickling, if the class defines __setstate__(), it is called with
+the unpickled state.  In that case, there is no requirement for the state
+object to be a dictionary.  Otherwise, the pickled state must be a dictionary
+and its items are assigned to the new instance’s dictionary.
+
+Note
+
+If __reduce__() returns a state with value None at pickling,
+the __setstate__() method will not be called upon unpickling.
+
+Refer to the section Handling Stateful Objects for more information about how to use
+the methods __getstate__() and __setstate__().
+
+Note
+
+At unpickling time, some methods like __getattr__(),
+__getattribute__(), or __setattr__() may be called upon the
+instance.  In case those methods rely on some internal invariant being
+true, the type should implement __new__() to establish such an
+invariant, as __init__() is not called when unpickling an
+instance.
+
+As we shall see, pickle does not use directly the methods described above.  In
+fact, these methods are part of the copy protocol which implements the
+__reduce__() special method.  The copy protocol provides a unified
+interface for retrieving the data necessary for pickling and copying
+objects. [4]
+
+Although powerful, implementing __reduce__() directly in your classes is
+error prone.  For this reason, class designers should use the high-level
+interface (i.e., __getnewargs_ex__(), __getstate__() and
+__setstate__()) whenever possible.  We will show, however, cases where
+using __reduce__() is the only option or leads to more efficient pickling
+or both.
+
+object.__reduce__()
+
+The interface is currently defined as follows.  The __reduce__() method
+takes no argument and shall return either a string or preferably a tuple (the
+returned object is often referred to as the “reduce value”).
+
+If a string is returned, the string should be interpreted as the name of a
+global variable.  It should be the object’s local name relative to its
+module; the pickle module searches the module namespace to determine the
+object’s module.  This behaviour is typically useful for singletons.
+
+When a tuple is returned, it must be between two and six items long.
+Optional items can either be omitted, or None can be provided as their
+value.  The semantics of each item are in order:
+
+-
+
+A callable object that will be called to create the initial version of the
+object.
+
+-
+
+A tuple of arguments for the callable object.  An empty tuple must be given
+if the callable does not accept any argument.
+
+-
+
+Optionally, the object’s state, which will be passed to the object’s
+__setstate__() method as previously described.  If the object has no
+such method then, the value must be a dictionary and it will be added to
+the object’s __dict__ attribute.
+
+-
+
+Optionally, an iterator (and not a sequence) yielding successive items.
+These items will be appended to the object either using
+obj.append(item) or, in batch, using obj.extend(list_of_items).
+This is primarily used for list subclasses, but may be used by other
+classes as long as they have
+append and extend methods with
+the appropriate signature.  (Whether append() or extend() is
+used depends on which pickle protocol version is used as well as the number
+of items to append, so both must be supported.)
+
+-
+
+Optionally, an iterator (not a sequence) yielding successive key-value
+pairs.  These items will be stored to the object using obj[key] =
+value.  This is primarily used for dictionary subclasses, but may be used
+by other classes as long as they implement __setitem__().
+
+-
+
+Optionally, a callable with a (obj, state) signature. This
+callable allows the user to programmatically control the state-updating
+behavior of a specific object, instead of using obj’s static
+__setstate__() method. If not None, this callable will have
+priority over obj’s __setstate__().
+
+New in version 3.8: The optional sixth tuple item, (obj, state), was added.
+
+object.__reduce_ex__(protocol)
+
+Alternatively, a __reduce_ex__() method may be defined.  The only
+difference is this method should take a single integer argument, the protocol
+version.  When defined, pickle will prefer it over the __reduce__()
+method.  In addition, __reduce__() automatically becomes a synonym for
+the extended version.  The main use for this method is to provide
+backwards-compatible reduce values for older Python releases.

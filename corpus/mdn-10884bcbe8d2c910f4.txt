@@ -1,0 +1,28 @@
+Title: Server-sent events
+Author: Mozilla Contributors
+Category: DOM
+Tags: DOM, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Traditionally, a web page has to send a request to the server to receive new data; that is, the page requests data from the server. With server-sent events, it's possible for a server to send new data to a web page at any time, by pushing messages to the web page. These incoming messages can be treated as _Events + data_ inside the web page.
+
+Concepts and usage
+
+To learn how to use server-sent events, see our article Using server-sent events.
+
+Interfaces
+
+- EventSource
+  - : Defines all the features that handle connecting to a server, receiving events/data, errors, closing a connection, etc.
+
+Libraries
+
+- Mercure: a real-time communication protocol (publish-subscribe) built on top of SSE
+- Transmit: a native opinionated Server-Sent-Event (SSE) module built for AdonisJS
+- EventSource polyfill for Node.js
+- intercooler.js declarative SSE support
+
+Examples
+
+- Simple SSE demo using PHP

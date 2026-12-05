@@ -1,0 +1,24 @@
+Title: urllib.parse — Parse URLs into components
+Author: Python Software Foundation and documentation contributors
+Category: Computer Networks
+Tags: Computer Networks, urllib.parse, library
+Source: https://docs.python.org/3.11/library/urllib.parse.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/urllib/parse.py
+
+This module defines a standard interface to break Uniform Resource Locator (URL)
+strings up in components (addressing scheme, network location, path etc.), to
+combine the components back into a URL string, and to convert a “relative URL”
+to an absolute URL given a “base URL.”
+
+The module has been designed to match the internet RFC on Relative Uniform
+Resource Locators. It supports the following URL schemes: file, ftp,
+gopher, hdl, http, https, imap, mailto, mms,
+news, nntp, prospero, rsync, rtsp, rtsps, rtspu,
+sftp, shttp, sip, sips, snews, svn, svn+ssh,
+telnet, wais, ws, wss.
+
+The urllib.parse module defines functions that fall into two broad
+categories: URL parsing and URL quoting. These are covered in detail in
+the following sections.

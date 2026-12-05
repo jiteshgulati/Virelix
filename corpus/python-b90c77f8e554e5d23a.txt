@@ -1,0 +1,47 @@
+Title: csv — CSV File Reading and Writing · Writer Objects
+Author: Python Software Foundation and documentation contributors
+Category: File Handling
+Tags: File Handling, csv, library
+Source: https://docs.python.org/3.11/library/csv.html#writer-objects
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+writer objects (DictWriter instances and objects returned by
+the writer() function) have the following public methods.  A row must be
+an iterable of strings or numbers for writer objects and a dictionary
+mapping fieldnames to strings or numbers (by passing them through str()
+first) for DictWriter objects.  Note that complex numbers are written
+out surrounded by parens. This may cause some problems for other programs which
+read CSV files (assuming they support complex numbers at all).
+
+csvwriter.writerow(row)
+
+Write the row parameter to the writer’s file object, formatted according
+to the current Dialect. Return the return value of the call to the
+write method of the underlying file object.
+
+Changed in version 3.5: Added support of arbitrary iterables.
+
+csvwriter.writerows(rows)
+
+Write all elements in rows (an iterable of row objects as described
+above) to the writer’s file object, formatted according to the current
+dialect.
+
+Writer objects have the following public attribute:
+
+csvwriter.dialect
+
+A read-only description of the dialect in use by the writer.
+
+DictWriter objects have the following public method:
+
+DictWriter.writeheader()
+
+Write a row with the field names (as specified in the constructor) to
+the writer’s file object, formatted according to the current dialect. Return
+the return value of the csvwriter.writerow() call used internally.
+
+New in version 3.2.
+
+Changed in version 3.8: writeheader() now also returns the value returned by
+the csvwriter.writerow() method it uses internally.

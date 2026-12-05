@@ -1,0 +1,34 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · How to use connection shortcut methods
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#how-to-use-connection-shortcut-methods
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Using the execute(),
+executemany(), and executescript()
+methods of the Connection class, your code can
+be written more concisely because you don’t have to create the (often
+superfluous) Cursor objects explicitly. Instead, the Cursor
+objects are created implicitly and these shortcut methods return the cursor
+objects. This way, you can execute a SELECT statement and iterate over it
+directly using only a single call on the Connection object.
+
+# Create and fill the table.
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE lang(name, first_appeared)")
+data = [
+    ("C++", 1985),
+    ("Objective-C", 1984),
+]
+con.executemany("INSERT INTO lang(name, first_appeared) VALUES(?, ?)", data)
+
+# Print the table contents
+for row in con.execute("SELECT name, first_appeared FROM lang"):
+    print(row)
+
+print("I just deleted", con.execute("DELETE FROM lang").rowcount, "rows")
+
+# close() is not a shortcut method and it's not called automatically;
+# the connection object should be closed manually
+con.close()

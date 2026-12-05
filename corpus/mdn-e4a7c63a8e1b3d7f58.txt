@@ -1,0 +1,14 @@
+Title: ContactAddress: addressLine property
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/ContactAddress/addressLine
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The addressLine read-only property of the ContactAddress interface is an array of strings, each specifying a line of the address that is not covered by one of the other properties of ContactAddress. The array may include the street name, the house number, apartment number, the rural delivery route, descriptive instructions, or the post office box.
+
+Value
+
+An array of strings, each containing one line of the address. For example, the addressLine property for the Mozilla Space in London would have the following entries:
+
+These, combined with additional values for other properties of the ContactAddress, would represent the full address, which is:

@@ -1,0 +1,59 @@
+Title: Response: arrayBuffer() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Response/arrayBuffer
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The arrayBuffer() method of the Response interface
+takes a Response stream and reads it to completion. It returns a promise
+that resolves with an ArrayBuffer.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+A promise that resolves with an ArrayBuffer.
+
+Exceptions
+
+- AbortError DOMException
+  - : The request was aborted.
+- TypeError
+  - : Thrown for one of the following reasons:
+    - The response body is disturbed or locked.
+    - There was an error decoding the body content (for example, because the Content-Encoding header is incorrect).
+- RangeError
+  - : Thrown if there is a problem creating the associated ArrayBuffer (for example, if the data size is too large).
+
+Examples
+
+Playing music
+
+In our fetch array buffer live, we have a Play button. When pressed, the getData()
+function is run. Note that before playing full audio file will be downloaded. If you
+need to play ogg during downloading (stream it) - consider
+HTMLAudioElement:
+
+In getData() we create a new request using the
+Request.Request constructor, then use it to fetch an OGG
+music track. We also use BaseAudioContext/createBufferSource to create an
+audio buffer source. When the fetch is successful, we read an ArrayBuffer
+out of the response using arrayBuffer(), decode the audio data using
+BaseAudioContext/decodeAudioData, set the decoded data as the audio buffer
+source's buffer (source.buffer), then connect the source up to the
+BaseAudioContext/destination.
+
+Once getData() has finished running, we start the audio source playing
+with start(0), then disable the play button so it can't be clicked again
+when it is already playing (this would cause an error.)
+
+Reading files
+
+The Response.Response constructor accepts
+Files and Blobs, so it may be used to read a
+File into other formats.

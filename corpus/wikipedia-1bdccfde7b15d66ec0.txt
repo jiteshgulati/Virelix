@@ -1,0 +1,10 @@
+Title: Google Axion
+Author: Wikipedia contributors
+Category: Computer Architecture
+Tags: Computer Architecture
+Source: https://en.wikipedia.org/wiki/Google_Axion
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-10-13
+---
+Google Axion is a family of custom Arm-based server microprocessors designed by Google for its Google Cloud data centers. Announced in April 2024 at Google Cloud Next, Axion is Google's first custom general-purpose data center CPU, following earlier application-specific processors such as the Tensor Processing Unit (TPU) for machine learning and Google Tensor for mobile devices.
+Built on Arm Neoverse microarchitectures, Axion was developed to compete with other hyperscaler-designed Arm server processors, including Amazon Web Services' AWS Graviton and Microsoft's Microsoft Azure Cobalt. Following an initial preview period, the first Axion-powered virtual machines (the C4A series) entered general availability in October 2024, followed by bare-metal (C4A Metal) and general-purpose scale-out (N4A) configurations in late 2025.

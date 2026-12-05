@@ -1,0 +1,11 @@
+Title: Mathematics and artificial intelligence
+Author: Wikipedia contributors
+Category: Artificial Intelligence
+Tags: Artificial Intelligence
+Source: https://en.wikipedia.org/wiki/Mathematics_and_artificial_intelligence
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-12-01
+---
+Mathematics and artificial intelligence (AI) have been interrelated since the initial development of AI.
+On one hand, mathematics plays a key role in AI. For example, many AI algorithms use methods relying on optimization, statistics and linear algebra. On the other hand, researchers have for decades been trying to use AI and computers to help solve mathematics problems.
+The impact of AI has been pronounced in mathematics, where results are exactly verifiable. 2026 saw AI-assisted proofs of the Navier–Stokes existence and smoothness and Riemann hypothesis Millennium Prize problems, along with the existence portion of Yang–Mills existence and mass gap.

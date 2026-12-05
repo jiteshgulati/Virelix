@@ -1,0 +1,29 @@
+Title: PaymentRequestUpdateEvent
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PaymentRequestUpdateEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The PaymentRequestUpdateEvent interface is used for events sent to a PaymentRequest instance when changes are made to shipping-related information for a pending PaymentRequest. Those events are:
+
+- PaymentRequest.shippingaddresschange_event
+  - : Dispatched whenever the user changes their shipping address.
+- PaymentRequest.shippingoptionchange_event
+  - : Dispatched whenever the user changes a shipping option.
+
+Constructor
+
+- PaymentRequestUpdateEvent.PaymentRequestUpdateEvent()
+  - : Creates a new PaymentRequestUpdateEvent object.
+
+Instance properties
+
+_Provides only the properties inherited from its parent interface, Event._
+
+Instance methods
+
+_In addition to methods inherited from the parent interface, Event, PaymentRequestUpdateEvent offers the following methods:_
+
+- PaymentRequestUpdateEvent.updateWith()
+  - : If the event handler determines that information included in the payment request needs to be changed, or that new information needs to be added, it calls updateWith() with the information that needs to be replaced or added.

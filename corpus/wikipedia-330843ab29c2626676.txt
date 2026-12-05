@@ -1,0 +1,11 @@
+Title: Avaya VSP 9000 Series
+Author: Wikipedia contributors
+Category: Computer Networks
+Tags: Computer Networks
+Source: https://en.wikipedia.org/wiki/Avaya_VSP_9000_Series
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2025-12-26
+---
+Avaya Virtual Services Platform 9000 Series or VSP 9000 is a set of modular chassis switches used in enterprise and data center networks, manufactured by Avaya. The VSP 9000 was targeted at institutions which were suffering from performance limitations, needed to simplify their network infrastructure in a virtualized environment, or required 10 Gigabit Ethernet with the option to scale to 40 or 100 Gigabit Ethernet. It is also an option for companies who are looking to reduce the power and cooling cost in order to maximize the cost-effectiveness of their infrastructures; this unit was also designed, and is expected, to have a lifespan of seven-to-ten years.
+In 2013 the Olympics network backbone is built with VSP 9000 Switches supporting 30,000 users and up to 54 terabits per second of traffic.
+On 7 March 2017 Avaya's Networks business was acquired by Extreme Networks.

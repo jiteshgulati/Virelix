@@ -1,0 +1,89 @@
+Title: Trailing commas
+Author: Mozilla Contributors
+Category: JavaScript
+Tags: JavaScript, javascript
+Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Trailing_commas
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+Trailing commas (sometimes called "final commas") can be useful when adding new elements, parameters, or properties to JavaScript code. If you want to add a new property, you can add a new line without modifying the previously last line if that line already uses a trailing comma. This makes version-control diffs cleaner and editing code might be less troublesome.
+
+JavaScript has allowed trailing commas in array literals since the beginning. Trailing commas are now also allowed in object literals, function parameters, named imports, named exports, and more.
+
+JSON, however, disallows all trailing commas.
+
+Description
+
+JavaScript allows trailing commas wherever a comma-separated list of values is accepted and more values may be expected after the last item. This includes:
+
+- Array literals
+- Object literals
+- Parameter definitions
+- Function calls
+- Named imports
+- Named exports
+- Dynamic import
+- Array and object destructuring
+
+In all these cases, the trailing comma is entirely optional and doesn't change the program's semantics in any way.
+
+It is particularly useful when adding, removing, or reordering items in a list that spans multiple lines, because it reduces the number of lines that need to be changed, which helps with both editing and reviewing the diff.
+
+Examples
+
+Trailing commas in literals
+
+Arrays
+
+JavaScript ignores trailing commas in array literals:
+
+If more than one trailing comma is used, an elision (or hole) is produced. An array with holes is called _sparse_ (a _dense_ array has no holes). When iterating arrays for example with Array.prototype.forEach() or Array.prototype.map(), array holes are skipped. Sparse arrays are generally unfavorable, so you should avoid having multiple trailing commas.
+
+Objects
+
+Trailing commas in object literals are legal as well:
+
+Trailing commas in functions
+
+Trailing commas are also allowed in function parameter lists.
+
+Parameter definitions
+
+The following function definition pairs are legal and equivalent to each other. Trailing commas don't affect the length property of function declarations or their arguments object.
+
+The trailing comma also works with method definitions for classes or objects:
+
+Function calls
+
+The following function invocation pairs are legal and equivalent to each other.
+
+Illegal trailing commas
+
+Function parameter definitions or function invocations only containing a comma will throw a SyntaxError. Furthermore, when using rest parameters, trailing commas are not allowed:
+
+Trailing commas in destructuring
+
+A trailing comma is also allowed within a destructuring pattern:
+
+However, a trailing comma is not allowed after the rest element, if present
+
+Trailing commas in JSON
+
+As JSON is based on a very restricted subset of JavaScript syntax, trailing commas are not allowed in JSON.
+
+Both lines will throw a SyntaxError:
+
+Omit the trailing commas to parse the JSON correctly:
+
+Trailing commas in named imports and named exports
+
+Trailing commas are valid in named imports and named exports.
+
+Named imports
+
+Named exports
+
+Trailing commas in dynamic import
+
+Trailing commas are only allowed in dynamic imports if the runtime also implements the second options parameter.
+
+Quantifier prefix

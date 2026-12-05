@@ -1,0 +1,43 @@
+Title: XMLHttpRequest: getAllResponseHeaders() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/getAllResponseHeaders
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The XMLHttpRequest method
+getAllResponseHeaders() returns all the response
+headers, separated by , as a string, or returns null
+if no response has been received.
+
+If a network error happened, an empty string
+is returned.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+A string representing all of the response's headers (except those
+whose field name is Set-Cookie) separated by ,
+or null if no response has been received. If a network error
+happened, an empty string is returned.
+
+An example of what a raw header string looks like:
+
+Each line is terminated by both carriage return and line feed characters
+(\r\n). These are essentially delimiters separating each of the headers.
+
+Examples
+
+This example examines the headers in the request's XMLHttpRequest/readystatechange_event event. The code shows how to obtain
+the raw header string, as well as how to convert it into an array of individual headers
+and then how to take that array and create a mapping of header names to their values.
+
+Once this is done, you can, for example:
+
+This obtains the value of the Content-Type header into the variable
+contentType.

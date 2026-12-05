@@ -12,7 +12,7 @@ python scripts/package_source.py
 
 The command writes `dist/virelix-source.zip`. It uses the reviewed list in `scripts/release-files.txt`, so the archive can be rebuilt from the extracted source without Git. Review new files explicitly before adding them to the release list.
 
-The archive includes the Python and browser source, dependency declarations and lockfile, vendored third-party notices and licenses, test suites, the 31-document shared sample corpus, evaluation fixtures and documentation, and curated analytics examples. The archive excludes live environment files, runtime storage, Git metadata, installed dependencies, developer recordings, and generated working reports. The local supplemental corpus document is outside the sample release corpus.
+The archive includes the Python and browser source, dependency declarations and lockfile, vendored third-party notices and licenses, test suites, the prepared shared technical corpus with its attribution manifest and notices, the frozen-corpus checksum list, evaluation fixtures and documentation, and curated analytics examples. The archive excludes live environment files, runtime storage, Git metadata, installed dependencies, developer recordings, and generated working reports.
 
 Install dependencies with `python -m pip install -r requirements.txt` and start an extracted copy with `python run.py`. The separate `virelix-release-evidence.zip` contains measured evaluation artifacts from the release corpus and synthetic benchmarks. See [Search Quality](search-quality.md) for the reproducible evaluation and benchmark commands.
 
@@ -75,8 +75,9 @@ Reproduce the local checks from the extracted archive:
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests/backend -t .
 python scripts/smoke_test.py
-python scripts/search_quality.py validate
-python scripts/search_quality.py all
+python scripts/prepare_corpus.py freeze --destination analysis/output/original-corpus
+python scripts/search_quality.py validate --corpus analysis/output/original-corpus
+python scripts/search_quality.py all --corpus analysis/output/original-corpus
 cd tests/e2e
 npm ci
 npx playwright install chromium

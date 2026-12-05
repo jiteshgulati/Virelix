@@ -151,7 +151,7 @@ Each temporary synthetic corpus uses seed 164, variable lengths, a repeated
 vocabulary and narrow, broad, phrase and absent-term queries. Five queries ×
 12 measured rounds give 60 samples per algorithm per scale.
 
-| Documents | Indexed median ms | Scan median ms | Index build ms | Serialized bytes |
+| Documents | 32 | 500 | 1,000 | 1,500 |
 | ---: | ---: | ---: | ---: | ---: |
 | 100 | 0.069 | 0.124 | 11.93 | 243,945 |
 | 500 | 0.308 | 0.809 | 87.02 | 1,207,769 |
@@ -219,3 +219,187 @@ critical axe violations in Light, Dark, OLED or System appearance.
 Native Windows, macOS and GitHub Actions execution require separate runs.
 Independent review of the relevance labels and measurement on larger real
 corpora would improve external validity.
+
+## Real corpus expansion
+
+The archived academic PRD was recovered from two adjacent Virelix checkouts.
+Both copies have SHA-256
+`363724ac581fc626392fa7f2d6a04b25c28778424ff28b2d6f30020fa527258d`.
+Its shared-corpus requirement is meaningful TXT documents loaded from a
+predefined folder with metadata. The PRD describes the original teaching
+sample and specifies no required publishers or technical subject quotas. The
+current retrieval stack follows the original raw term-frequency baseline.
+
+The [original checksum manifest](../evaluation/original-corpus-sha256.json)
+freezes the precise 32 shared documents, including the supplemental toolkit
+article. The original fixtures continue to use stable IDs and the same
+judgments. To reconstruct the original snapshot outside the active corpus
+and evaluate both workloads:
+
+```sh
+python scripts/prepare_corpus.py freeze --destination analysis/output/corpus-expansion/original
+python scripts/search_quality.py evaluate --corpus analysis/output/corpus-expansion/original
+python scripts/search_quality.py evaluate --dataset evaluation/natural-questions --corpus analysis/output/corpus-expansion/original --out-dir analysis/output/corpus-expansion/natural-questions
+```
+
+The release already contains the prepared documents and supports offline
+search. Verify the included bytes or stage a fresh acquisition:
+
+```sh
+python scripts/prepare_corpus.py validate --stage corpus
+python scripts/prepare_corpus.py acquire --target 1500
+python scripts/prepare_corpus.py checkpoint --target 500 --destination analysis/output/corpus-expansion/checkpoint-500
+python scripts/benchmark_corpus.py --corpus analysis/output/corpus-expansion/checkpoint-500 --original analysis/output/corpus-expansion/original --output analysis/output/corpus-expansion/500.json
+```
+
+The acquisition utility uses the [pinned source configuration](../evaluation/corpus-sources.json).
+It checks both official archive checksums, uses bounded retries and a
+persistent cache, and requests English Wikipedia article leads and revision
+metadata in paced batches of up to 20. Cache reuse reproduces those same
+responses. A fresh Wikipedia acquisition uses the source's current articles
+and may produce different bytes or revisions. The
+[distributed manifest](../corpus/licenses/provenance.json) lists the exact
+prepared bytes and their source revisions. Use the shipped TXT and the
+offline validation command to reproduce this search collection exactly.
+
+Conversion uses authored prose and, in Python, licensed examples from rendered
+documentation. Wikipedia contributes full introductory sections. The source
+screens exclude alternate-rights indicators, navigation, irrelevant fragments,
+unsupported encodings, incomplete metadata, residual boilerplate and exact
+or punctuation-and-case-normalized content duplicates. Source categories
+are interleaved and each checkpoint takes a deterministic prefix. Source
+links and notices live in the document metadata and
+[corpus notices](../corpus/licenses/README.md). The indexed text is the title
+and body. The original documents have their existing attribution.
+
+The [expanded workload](../evaluation/expanded/queries.json) covers Any,
+All, exact phrases, quoted expressions, refinements, acronyms and no-result
+controls. [Provisional positive judgments](../evaluation/expanded/known-relevant.json)
+were recorded from source content before inspecting ranks. Unlabeled documents
+can be relevant, and the judgments lack independent human review. The
+expanded evaluation therefore reports retrieval agreement, empty controls and
+known-positive coverage. Precision@5, Recall@5 and MRR are reserved for the
+original fixture, where the judgments cover the whole collection.
+
+### Acquisition results
+
+| Source | Prepared documents | TXT bytes |
+| --- | ---: | ---: |
+| Original Virelix corpus | 32 | 73,163 |
+| MDN Web Docs | 560 | 1,941,609 |
+| Python 3.11.18 documentation | 330 | 1,630,514 |
+| English Wikipedia | 578 | 951,604 |
+| **Total** | **1,500** | **4,596,890** |
+
+Stack Exchange access was available, but its API attribution terms require a
+visible source indication and can impose further display requirements. The
+allocation was reassigned to the three verified sources to preserve the
+existing application interface. [Stack Exchange API terms](https://stackoverflow.com/legal/api-terms-of-use).
+
+The reviewed pipeline rejected 5,934 candidate occurrences. Counts include
+5,201 length or low-information failures, 478 residual markup or boilerplate
+failures, 99 source-rights or attribution exceptions, 83 normalized content
+duplicates, 70 navigation or missing records and three excerpts that
+failed the existing corpus snippet-length contract. Candidates can recur across
+Wikipedia categories. A separate selection pass left eligible surplus outside
+the collection to meet the size and source mix. The final loader skipped
+zero files. The three snippet incompatibilities were replaced with other
+licensed sections from the same source. The 500-document prefix remained
+byte-identical, and the 1,000- and 1,500-document checkpoints were repeated. [Subject counts](corpus-inventory.md) and [individual source records](../corpus/licenses/provenance.json).
+
+The official GitHub archive and the PSF's published 3.11.18 documentation
+archive were used after a GitHub API probe returned 403 and an archive probe
+for 3.11.9 returned 404. The archive file writes took 14.4 seconds for MDN and 4.8 seconds for Python.
+The Wikipedia requests took 172.4 seconds including
+pacing. The final conversion with cached sources took 38.1 seconds,
+deduplication took 5.0 seconds, snippet screening and selection took 4.6 seconds, and
+loader validation took 0.26 seconds on staged files. The initial live integration
+took 39.1 seconds. No archive, API cache, staging directory, temporary index or
+private runtime files are needed in the source package.
+
+### Measured retrieval and scalability
+
+WSL2, Ubuntu, CPython 3.11.16, Ryzen 7 5700U and 6.7 GiB visible RAM.
+All four corpus directories were staged on the same local temporary volume.
+Startup samples are three cold-index rebuilds and three warm-index reloads
+through the Python server and first health response. Cold refers to an absent
+index file. The OS file cache was left in its normal state. Index build
+includes tokenization. Each checkpoint uses 240 indexed and 240 sequential
+timings over the same 24 queries, plus 144 authenticated loopback searches
+under each HTTP load profile, including response construction and
+serialization. Four-client throughput includes Python thread contention.
+Peak memory is process working set observed through startup and traffic,
+before the separate sequential comparison. Timing also reflects activity
+from other local tests during the run.
+
+| Metric | Original | 500 | 1,000 | 1,500 |
+| --- | ---: | ---: | ---: | ---: |
+| Documents | 32 | 500 | 1,000 | 1,500 |
+| Corpus TXT bytes | 73,163 | 1,670,465 | 3,174,701 | 4,596,890 |
+| Mean / median TXT size (KiB) | 2.23 / 1.65 | 3.26 / 1.97 | 3.10 / 1.92 | 2.99 / 1.89 |
+| Indexed tokens / positional entries | 10,256 | 231,151 | 435,989 | 628,546 |
+| Vocabulary / posting lists | 2,497 | 11,679 | 15,901 | 19,153 |
+| Term–document postings | 5,535 | 88,829 | 166,691 | 240,259 |
+| Serialized position arrays (bytes) | 45,010 | 994,530 | 1,863,172 | 2,669,446 |
+| Serialized index bytes | 209,957 | 3,321,348 | 6,186,949 | 8,883,207 |
+| Median index build (ms) | 53.67 | 689.72 | 1,221.93 | 2,190.75 |
+| Median index validation (ms) | 17.31 | 193.40 | 310.64 | 487.86 |
+| Median cold / warm startup (ms) | 260.43 / 135.12 | 3,151.29 / 1,389.48 | 2,746.35 / 1,672.76 | 3,694.23 / 1,877.25 |
+| HTTP median / p95 (ms) | 6.25 / 14.40 | 10.39 / 30.22 | 5.20 / 12.28 | 5.86 / 15.00 |
+| Indexed median / p95 (ms) | 0.05 / 0.22 | 0.22 / 1.91 | 0.23 / 1.91 | 0.35 / 4.87 |
+| Sequential median / p95 (ms) | 0.09 / 0.75 | 1.67 / 5.09 | 1.95 / 5.42 | 3.41 / 9.47 |
+| Four-client HTTP median / p95 (ms) | 27.81 / 58.42 | 38.79 / 76.81 | 24.65 / 44.74 | 27.47 / 55.13 |
+| Four-client search throughput (requests/s) | 111.1 | 87.1 | 137.4 | 116.7 |
+| Peak observed / post-traffic working set (MiB) | 54.50 / 54.50 | 109.84 / 109.84 | 161.54 / 161.54 | 208.51 / 208.51 |
+
+The expanded set contains 628,546 indexed positions, one per indexed token.
+TXT sizes range from 899 to 21,122 bytes. Document bodies range from 95 to
+2,974 words, with a mean of 401 words, median of 232 and p95 of 1,357.
+The longest document is the unchanged original toolkit article.
+
+All 5,535 term–document postings belonging to the originals retained their
+term frequencies and positions at each checkpoint. All 960 repeated pairs
+agreed on indexed and sequential result order, per-term frequencies and raw
+scores. Exact phrases and two refinement cases agreed with the sequential
+phrase and intersection checks. The out-of-vocabulary and absent-phrase
+controls each returned zero documents. The phrase `application programming
+interface` returned 3 results. The storage refinement returned 5 and the
+HTTP refinement returned 4.
+
+The 13 queries with provisional labels have 15 known-positive pairs. Of those
+queries, 10 retrieved a known-positive document in the first five and 11
+did so in the first ten. The expanded evaluation counts unlabeled matches
+without adjudicating their relevance. Broad lexical matches can put an
+answer below other documents, as seen for the unquoted API question and
+the file-handling and classification examples. Exact adjacency and
+refinement constrain the match through the existing scoring rules.
+
+| Frozen workload | Queries | Precision@5 | Recall@5 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| Main, including 10 phrase cases | 38 | 0.2000 | 0.9769 | 0.9537 |
+| Paired natural questions and keywords | 28 | 0.1857 | 1.0000 | 0.8846 |
+
+The frozen corpus and dataset fingerprints, ordered IDs, raw scores and
+evaluation metrics matched before and after expansion. The production
+Search Quality page remains bound to the historical judgments and reports
+a corpus mismatch when those judgments are used with the expanded collection.
+
+### Checkpoint decisions
+
+| Documents | 32 | 500 | 1,000 | 1,500 |
+| --- | --- |
+| 32 | Continue. All original hashes, both frozen evaluations, backend regression and startup smoke passed. The original sample establishes performance and resource headroom and retains its existing attribution. |
+| 500 | Continue. Validated imported provenance, loader, HTTP startup smoke, index persistence and exact retrieval. Peak working set about 110 MiB and maximum startup 3.45 s. |
+| 1,000 | Continue. The same checks passed, including concurrent HTTP retrieval. Peak working set about 162 MiB and maximum startup 3.56 s. |
+| 1,500 | Continue. The reviewed set passed the same checks, native Windows startup and index reload, and the content and checksum audit. Peak working set about 209 MiB and maximum startup 5.12 s on WSL. |
+
+The [predeclared limits](../evaluation/expanded/gate.json) were 10 s
+startup, 100 ms single-client HTTP p95, 250 ms four-client HTTP p95,
+600 MiB peak and 450 MiB steady working set. An earlier staging run
+exceeded the existing smoke test's 10 s startup window while another
+checkpoint and Chromium were running. The final reviewed run passed that
+unchanged smoke test in 6.14 s total, including registration, search and
+the second-server lock check. Native CPython 3.11.9 measured a median
+cold-index startup of 5.59 s and a warm startup of 3.54 s for the same
+1,500 files. Native single-client and four-client HTTP p95 were 27.49 ms
+and 55.95 ms. Native peak working set was 192 MiB.

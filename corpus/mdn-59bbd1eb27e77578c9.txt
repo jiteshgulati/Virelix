@@ -1,0 +1,37 @@
+Title: HTMLCanvasElement: captureStream() method
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The captureStream() method of the HTMLCanvasElement interface returns a MediaStream
+which includes a CanvasCaptureMediaStreamTrack containing a real-time video capture of the canvas's contents.
+
+Syntax
+
+Parameters
+
+- frameRate
+  - : A double-precision floating-point value that indicates the rate of capture of each
+    frame. If not set, a new frame will be captured each time the canvas changes; if set
+    to 0, frames will not be captured automatically; instead, they will only
+    be captured when the returned track's
+    CanvasCaptureMediaStreamTrack.requestFrame method is
+    called.
+
+Return value
+
+A reference to a MediaStream object, which has a single
+CanvasCaptureMediaStreamTrack in it.
+
+Exceptions
+
+- NotSupportedError DOMException
+  - : Thrown if the value of frameRate is negative.
+
+- SecurityError DOMException
+  - : The canvas's bitmap is not origin clean;
+    at least some of its contents have or may have been loaded from a site other than the one from which the document itself was loaded.
+
+Example

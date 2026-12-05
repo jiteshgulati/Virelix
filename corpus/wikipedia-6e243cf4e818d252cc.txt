@@ -1,0 +1,13 @@
+Title: Cannon's algorithm
+Author: Wikipedia contributors
+Category: Distributed Systems
+Tags: Distributed Systems
+Source: https://en.wikipedia.org/wiki/Cannon's_algorithm
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2025-05-24
+---
+In computer science, Cannon's algorithm is a distributed algorithm for matrix multiplication for two-dimensional meshes first described in 1969 by Lynn Elliot Cannon.
+It is especially suitable for computers laid out in an N × N mesh.  While Cannon's algorithm works well in homogeneous 2D grids, extending it to heterogeneous 2D grids has been shown to be difficult.
+The main advantage of the algorithm is that its storage requirements remain constant and are independent of the number of processors.
+The Scalable Universal Matrix Multiplication Algorithm (SUMMA)
+is a more practical algorithm that requires less workspace and overcomes the need for a square 2D grid.  It is used by the ScaLAPACK, PLAPACK, and Elemental libraries.

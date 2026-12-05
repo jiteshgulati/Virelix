@@ -1,0 +1,29 @@
+Title: XMLHttpRequest: abort() method
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/abort
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The XMLHttpRequest.abort() method aborts the request if
+it has already been sent. When a request is aborted, its
+XMLHttpRequest.readyState is changed to
+XMLHttpRequest.UNSENT (0) and the request's
+XMLHttpRequest.status code is set to 0.
+
+If the request is still in progress (its readyState is not XMLHttpRequest.DONE or XMLHttpRequest.UNSENT), a XMLHttpRequest/readystatechange_event event, XMLHttpRequestEventTarget/abort_event, and a XMLHttpRequestEventTarget/loadend_event event are dispatched, in that order. For synchronous requests, no events are dispatched and an error is thrown instead.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+None (undefined).
+
+Examples
+
+This example begins loading content from the MDN home page, then due to some condition,
+aborts the transfer by calling abort().

@@ -1,0 +1,32 @@
+Title: PerformanceResourceTiming: connectEnd property
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/connectEnd
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The connectEnd read-only property returns the DOMHighResTimeStamp immediately after the browser finishes establishing the connection to the server to retrieve the resource. The timestamp value includes the time interval to establish the transport connection, as well as other time intervals such as TLS handshake and SOCKS authentication.
+
+Value
+
+The connectEnd property can have the following values:
+
+- A DOMHighResTimeStamp representing the time after a connection is established.
+- 0 if the resource was instantaneously retrieved from a cache.
+- 0 if the resource is a cross-origin request and no Timing-Allow-Origin HTTP response header is used.
+
+Examples
+
+Measuring TCP handshake time
+
+The connectEnd and PerformanceResourceTiming.connectStart properties can be used to measure how long it takes for the TCP handshake to happen.
+
+Example using a PerformanceObserver, which notifies of new resource performance entries as they are recorded in the browser's performance timeline. Use the buffered option to access entries from before the observer creation.
+
+Example using Performance.getEntriesByType(), which only shows resource performance entries present in the browser's performance timeline at the time you call this method:
+
+Cross-origin timing information
+
+If the value of the connectEnd property is 0, the resource might be a cross-origin request. To allow seeing cross-origin timing information, the Timing-Allow-Origin HTTP response header needs to be set.
+
+For example, to allow https://developer.mozilla.org to see timing resources, the cross-origin resource should send:

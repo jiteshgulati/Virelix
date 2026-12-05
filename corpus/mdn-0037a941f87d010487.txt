@@ -1,0 +1,47 @@
+Title: XPathEvaluator: createExpression() method
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/XPathEvaluator/createExpression
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+This method compiles an XPathExpression which can then be used for
+(repeated) evaluations of the XPath expression.
+
+Syntax
+
+Parameters
+
+- expression
+  - : A string representing the XPath expression to be created.
+- resolver
+  - : A Node, null, or any object implementing the Node/lookupNamespaceURI method. Permits translation of all prefixes, including the xml namespace prefix, within the XPath expression into appropriate namespace URIs.
+
+Return value
+
+A XPathExpression representing the compiled form of the XPath
+expression.
+
+Exceptions
+
+INVALID_EXPRESSION_ERR
+
+If the expression is not legal according to the rules of the
+XPathEvaluator, a DOMException of type
+INVALID_EXPRESSION_ERR is raised.
+
+NAMESPACE_ERR
+
+If the expression contains namespace prefixes which cannot be resolved by the specified
+XPathNSResolver, a DOMException of type
+NAMESPACE_ERROR is raised.
+
+Examples
+
+The following example shows the use of the evaluate() method.
+
+HTML
+
+JavaScript
+
+Result

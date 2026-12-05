@@ -1,0 +1,22 @@
+Title: ipaddress — IPv4/IPv6 manipulation library
+Author: Python Software Foundation and documentation contributors
+Category: Computer Networks
+Tags: Computer Networks, ipaddress, library
+Source: https://docs.python.org/3.11/library/ipaddress.html
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+Source code: Lib/ipaddress.py
+
+ipaddress provides the capabilities to create, manipulate and
+operate on IPv4 and IPv6 addresses and networks.
+
+The functions and classes in this module make it straightforward to handle
+various tasks related to IP addresses, including checking whether or not two
+hosts are on the same subnet, iterating over all hosts in a particular
+subnet, checking whether or not a string represents a valid IP address or
+network definition, and so on.
+
+This is the full module API reference—for an overview and introduction, see
+An introduction to the ipaddress module.
+
+New in version 3.3.

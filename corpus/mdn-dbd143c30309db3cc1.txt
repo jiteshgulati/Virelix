@@ -1,0 +1,33 @@
+Title: StorageEvent: initStorageEvent() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/StorageEvent/initStorageEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The StorageEvent.initStorageEvent() method is used to initialize the value of a StorageEvent.
+
+Syntax
+
+Parameters
+
+- typeArg
+  - : The name of the event.
+- canBubble
+  - : A boolean indicating whether the event bubbles up through the DOM or not.
+- cancelable
+  - : A boolean indicating whether the event is cancelable.
+- key
+  - : The key whose value is changing as a result of this event.
+- oldValue
+  - : The key's old value.
+- newValue
+  - : The key's new value.
+- url
+  - : The URL of the document initiating the change.
+- storageArea
+  - : The Storage object representing the storage area on which this event occurred.
+
+Return value
+
+None (undefined).

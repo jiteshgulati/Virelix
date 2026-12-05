@@ -1,0 +1,121 @@
+Title: File System API
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/File_System_API
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The File System API — with extensions provided via the File System Access API to access files on the device file system — allows read, write and file management capabilities.
+
+See Relationship to other file-related APIs for a comparison between this API, the File and Directory Entries API, and the File API.
+
+Concepts and Usage
+
+This API allows interaction with files on a user's local device, or on a user-accessible network file system. Core functionality of this API includes reading files, writing or saving files, and access to directory structure.
+
+Most of the interaction with files and directories is accomplished through handles. A parent  class helps define two child classes:  and , for files and directories respectively.
+
+The handles represent a file or directory on the user's system. You can first gain access to them by showing the user a file or directory picker using methods such as  and . Once these are called, the file picker presents itself and the user selects either a file or directory. Once this happens successfully, a handle is returned.
+
+You can also gain access to file handles via:
+
+- The  method of the .
+- The File Handling API.
+
+Each handle provides its own functionality and there are a few differences depending on which one you are using (see the interfaces section for specific details). You then can access file data, or information (including children) of the directory selected. This API opens up potential functionality the web has been lacking. Still, security has been of utmost concern when designing the API, and access to file/directory data is disallowed unless the user specifically permits it (note that this is not the case with the Origin private file system, because it is not visible to the user).
+
+Origin private file system
+
+The origin private file system (OPFS) is a storage endpoint provided as part of the File System API, which is private to the origin of the page and not visible to the user like the regular file system. It provides access to a special kind of file that is highly optimized for performance and offers in-place write access to its content.
+
+The following are some possible use cases:
+
+- Apps with persistent uploader
+  - When a file or directory is selected for upload, you can copy the file into a local sandbox and upload a chunk at a time.
+  - The app can restart uploads after an interruption, such as the browser being closed or crashing, connectivity getting interrupted, or the computer getting shut down.
+
+- Video game or other apps with lots of media assets
+  - The app downloads one or several large tarballs and expands them locally into a directory structure.
+  - The app pre-fetches assets in the background, so the user can go to the next task or game level without waiting for a download.
+
+- Audio or photo editor with offline access or local cache (great for performance and speed)
+  - The app can write to files in place (for example, overwriting just the ID3/EXIF tags and not the entire file).
+
+- Offline video viewer
+  - The app can download large files (>1GB) for later viewing.
+  - The app can access partially downloaded files (so that you can watch the first chapter of your DVD, even if the app is still downloading the rest of the content or if the app didn't complete the download because you had to run to catch a train).
+
+- Offline web mail client
+  - The client downloads attachments and stores them locally.
+  - The client caches attachments for later upload.
+
+Read our Origin private file system for instructions on how to use it.
+
+Saving files
+
+- In the case of the asynchronous handles, use the  interface. Once the data you'd like to save is in a format of , String object, string literal or , you can open a stream and save the data to a file. This can be the existing file or a new file.
+- In the case of the synchronous , you write changes to a file using the  method. You can optionally also call  if you need the changes committed to disk at a specific time (otherwise you can leave the underlying operating system to handle this when it sees fit, which should be OK in most cases).
+
+Interfaces
+
+- FileSystemChangeRecord
+  - : Contains details of a single change observed by a FileSystemObserver.
+- FileSystemHandle
+  - : An object which represents a file or directory entry. Multiple handles can represent the same entry. For the most part you do not work with FileSystemHandle directly but rather its child interfaces  and .
+- FileSystemFileHandle
+  - : Provides a handle to a file system entry.
+- FileSystemDirectoryHandle
+  - : Provides a handle to a file system directory.
+- FileSystemObserver
+  - : Provides a mechanism to observe changes to selected files or directories.
+- FileSystemSyncAccessHandle
+  - : Provides a synchronous handle to a file system entry, which operates in-place on a single file on disk. The synchronous nature of the file reads and writes allows for higher performance for critical methods in contexts where asynchronous operations come with high overhead, e.g., WebAssembly. This class is only accessible inside dedicated Web Workers for files within the origin private file system.
+- FileSystemWritableFileStream
+  - : A  object with additional convenience methods, which operates on a single file on disk.
+
+Extensions to other interfaces
+
+- Window.showDirectoryPicker()
+  - : Displays a directory picker which allows the user to select a directory.
+- Window.showOpenFilePicker()
+  - : Shows a file picker that allows a user to select a file or multiple files.
+- Window.showSaveFilePicker()
+  - : Shows a file picker that allows a user to save a file.
+- DataTransferItem.getAsFileSystemHandle()
+  - : Returns a  that fulfills with a  if the dragged item is a file, or fulfills with a  if the dragged item is a directory.
+- StorageManager.getDirectory()
+  - : Used to obtain a reference to a FileSystemDirectoryHandle object allowing access to a directory and its contents, stored in the origin private file system. Returns a  that fulfills with a FileSystemDirectoryHandle object.
+
+Examples
+
+Accessing files
+
+The below code allows the user to choose a file from the file picker.
+
+The following asynchronous function presents a file picker and once a file is chosen, uses the getFile() method to retrieve the contents.
+
+Accessing directories
+
+The following example returns a directory handle with the specified name. If the directory does not exist, it is created.
+
+The following asynchronous function uses resolve() to find the path to a chosen file, relative to a specified directory handle.
+
+Writing to files
+
+The following asynchronous function opens the save file picker, which returns a  once a file is selected. A writable stream is then created using the  method.
+
+A user-defined  is then written to the stream which is subsequently closed.
+
+The following show different examples of options that can be passed into the write() method.
+
+Synchronously reading and writing files in OPFS
+
+This example synchronously reads and writes a file to the origin private file system.
+
+The following asynchronous event handler function is contained inside a Web Worker. On receiving a message from the main thread it:
+
+- Creates a synchronous file access handle.
+- Gets the size of the file and creates an ArrayBuffer to contain it.
+- Reads the file contents into the buffer.
+- Encodes the message and writes it to the end of the file.
+- Persists the changes to disk and closes the access handle.

@@ -1,0 +1,37 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · How to handle non-UTF-8 text encodings
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#how-to-handle-non-utf-8-text-encodings
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+By default, sqlite3 uses str to adapt SQLite values
+with the TEXT data type.
+This works well for UTF-8 encoded text, but it might fail for other encodings
+and invalid UTF-8.
+You can use a custom text_factory to handle such cases.
+
+Because of SQLite’s flexible typing, it is not uncommon to encounter table
+columns with the TEXT data type containing non-UTF-8 encodings,
+or even arbitrary data.
+To demonstrate, let’s assume we have a database with ISO-8859-2 (Latin-2)
+encoded text, for example a table of Czech-English dictionary entries.
+Assuming we now have a Connection instance con
+connected to this database,
+we can decode the Latin-2 encoded text using this text_factory:
+
+con.text_factory = lambda data: str(data, encoding="latin2")
+
+For invalid UTF-8 or arbitrary data in stored in TEXT table columns,
+you can use the following technique, borrowed from the Unicode HOWTO:
+
+con.text_factory = lambda data: str(data, errors="surrogateescape")
+
+Note
+
+The sqlite3 module API does not support strings
+containing surrogates.
+
+See also
+
+Unicode HOWTO

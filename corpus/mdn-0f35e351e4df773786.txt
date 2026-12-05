@@ -1,0 +1,32 @@
+Title: SourceBufferList
+Author: Mozilla Contributors
+Category: Browser APIs
+Tags: Browser APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The SourceBufferList interface represents a simple container list for multiple SourceBuffer objects.
+
+The source buffer list containing the SourceBuffers appended to a particular MediaSource can be retrieved using the MediaSource.sourceBuffers property.
+
+The individual source buffers can be accessed using the bracket notation [].
+
+Instance properties
+
+- SourceBufferList.length
+  - : Returns the number of SourceBuffer objects in the list.
+
+Instance methods
+
+_Inherits methods from its parent interface, EventTarget._
+
+Events
+
+- SourceBufferList.addsourcebuffer_event
+  - : Fired when a SourceBuffer is added to the list.
+- SourceBufferList.removesourcebuffer_event
+  - : Fired when a SourceBuffer is removed from the list.
+
+Examples
+
+This example shows how to access the active source buffers of the MediaSource connected to an already playing HTMLVideoElement.

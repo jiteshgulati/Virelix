@@ -1,0 +1,26 @@
+Title: MutationObserver
+Author: Mozilla Contributors
+Category: Web Performance
+Tags: Web Performance, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The MutationObserver interface provides the ability to watch for changes being made to the DOM tree. It is designed as a replacement for the older Mutation Events feature, which was part of the DOM3 Events specification.
+
+Constructor
+
+- MutationObserver.MutationObserver
+  - : Creates and returns a new MutationObserver which will invoke a specified callback function when DOM changes occur.
+
+Instance methods
+
+- MutationObserver.disconnect()
+  - : Stops the MutationObserver instance from receiving further notifications until and unless MutationObserver.observe is called again.
+- MutationObserver.observe()
+  - : Configures the MutationObserver to begin receiving notifications through its callback function when DOM changes matching the given options occur.
+- MutationObserver.takeRecords()
+  - : Removes all pending notifications from the MutationObserver's notification queue and returns them in a new Array of MutationRecord objects.
+
+Example
+
+The following example was adapted from this blog post.

@@ -1,0 +1,26 @@
+Title: SpeechRecognitionEvent
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognitionEvent
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The SpeechRecognitionEvent interface of the Web Speech API represents the event object for the SpeechRecognition.result_event and SpeechRecognition.nomatch_event events, and contains all the data associated with an interim or final speech recognition result.
+
+Constructor
+
+- SpeechRecognitionEvent.SpeechRecognitionEvent
+  - : Creates a new SpeechRecognitionEvent object.
+
+Instance properties
+
+_SpeechRecognitionEvent also inherits properties from its parent interface, Event._
+
+- SpeechRecognitionEvent.resultIndex
+  - : Returns the lowest index value result in the SpeechRecognitionResultList "array" that has actually changed.
+- SpeechRecognitionEvent.results
+  - : Returns a SpeechRecognitionResultList object representing all the speech recognition results for the current session.
+
+Examples
+
+This code is excerpted from our Speech color changer example.

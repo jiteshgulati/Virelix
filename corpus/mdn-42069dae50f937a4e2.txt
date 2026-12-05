@@ -1,0 +1,52 @@
+Title: Creating an irregular nav menu with border-shape
+Author: Mozilla Contributors
+Category: CSS
+Tags: CSS, css
+Source: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Borders_and_box_decorations/Border_shape_nav_menu
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The CSS border-shape property can be applied to elements to create precisely-shaped containers such as speech bubbles, abstract tooltip designs, and more, enabling many new creative ideas to be put into production without the need for workarounds or hacks. You can learn all about the property and see basic examples in action on the property reference page.
+
+In this guide, we show you how to use border-shape to create an irregular animated navigation menu with each nav item shaped like a jigsaw piece.
+
+Defining the nav menu markup
+
+Our HTML is fairly typical for a navigation menu — a list of links.
+
+Setting the basic page styles
+
+The basic page setup styles are as follows. We apply some rudimentary font styles, use height to cause the body to fill the viewport, and use flexbox to place the nav menu in the center of the screen.
+
+Applying the general nav styles
+
+First, we style the ul by removing the default list-style-type and padding and setting a display value of flex to lay out the contained li elements in a row. We then set a gap value of 0 and apply a transition, so that when the <ul> state changes, a change in the gap value animates smoothly.
+
+Next, we style the <li> elements. We want each nav item to be square, so we set an equal width and height.
+
+Next, we style the a elements inside the list items. We start by removing the default text-decoration and setting the color to black. We then set a width and height of 100% to make the  elements fill the full area of the <li> elements, then use flexbox to center their text horizontally and vertically.
+
+We then set box-shadow and text-shadow properties on the links, plus a transition so that any property value changes are animated smoothly when the element's state changes.
+
+We then give each jigsaw piece a different color:
+
+Handling the border shape
+
+Now it's time to set the border-shape for each nav item to get the jigsaw piece look we are after. For variety, we've shaped each odd-numbered  element like a downwards-pointing jigsaw-piece, and each even-numbered  element like an upwards-pointing jigsaw-piece:
+
+This immediately creates an issue — the notches on the jigsaw pieces that extend out from the original  area aren't filled by the  elements' background colors.
+
+There is a solution to this problem. We've deliberately included the content-box <geometry-box> value after each shape() function in the previous two rules. This means the shapes will be drawn relative to the elements' content boxes, and any applied padding won't be set inside the shape. Instead, the padding will be placed outside the shape, causing it to get smaller and forcing the background color to fill up the notches.
+
+The required padding is set like so:
+
+The padding causes the jigsaw pieces to get smaller, so there are gaps between them. We want them to touch initially, so we set a large negative margin-right value on each list item to bring them together:
+
+A side-effect of this margin-right setting is that all of the <li> items are moved to the right, so the nav menu is no longer horizontally centered. To fix this, we use relative positioning to move the <ul> back to the left:
+
+Finally, we apply some style updates on :hover and :focus that, when combined with the transition properties we set earlier, produce some animated effects on interaction with the nav items. We increase the gap set on the <ul> flexbox layout when it is hovered over or focused. To handle the focus state, we use the :has pseudo-class to select the entire <ul> when any  inside it is focused.
+
+We then set an increased brightness filter, scale factor, and outer box-shadow on the  elements themselves when they are hovered over or focused, making them appear brighter and raised up on interaction.
+
+Result
+
+Hover over or focus the nav items to see the animated effects. Note how naturally the different applied effects work with the border-shape values.

@@ -1,0 +1,10 @@
+Title: Atkinson Hyperlegible
+Author: Wikipedia contributors
+Category: Accessibility and HCI
+Tags: Accessibility and HCI
+Source: https://en.wikipedia.org/wiki/Atkinson_Hyperlegible
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-07-04
+---
+Atkinson Hyperlegible is a freely available typeface built around a grotesque sans-serif core, intended to be optimally legible for readers who are partially visually impaired, with all characters maximally distinguishable from one another. It was developed by the Braille Institute of America in collaboration with Applied Design Works and is available under the SIL Open Font License. It won Fast Company's Innovation by Design Award for Graphic Design in 2019 and was shortlisted for a graphic design award by Dezeen in 2020.
+In 2025, the Braille Institute released Atkinson Hyperlegible Next, an enhanced version of the font with variable weight and an expanded character set to support more languages, along with a monospaced version.

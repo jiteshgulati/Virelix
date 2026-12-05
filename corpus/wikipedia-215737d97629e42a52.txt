@@ -1,0 +1,10 @@
+Title: Sentient (intelligence analysis system)
+Author: Wikipedia contributors
+Category: Artificial Intelligence
+Tags: Artificial Intelligence
+Source: https://en.wikipedia.org/wiki/Sentient_(intelligence_analysis_system)
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-24
+---
+Sentient is a classified artificial intelligence (AI)–powered satellite-based intelligence analysis system developed and operated by the National Reconnaissance Office (NRO) of the United States. Described as an artificial brain, Sentient autonomously processes orbital and terrestrial sensor data to detect, track, and forecast activity on and above Earth. The system integrates machine learning with real-time tip-and-cue functionality, enabling coordinated retasking of reconnaissance satellites without human input.
+Using multimodal intelligence data—from imagery and signals to communications and environmental feeds—Sentient is said to anticipate future events, prioritize targets, and serve as the predictive core of the NRO's Future Ground Architecture. Development and core buildout occurred from 2010 to 2016 under the NRO's Advanced Systems and Technology Directorate.  Sentient is said to reduce analyst workload by automating routine surveillance tasks, enabling faster detection of threats and more responsive satellite coordination.

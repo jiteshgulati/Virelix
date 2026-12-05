@@ -1,0 +1,19 @@
+Title: Interval union-split-find
+Author: Wikipedia contributors
+Category: Data Structures
+Tags: Data Structures
+Source: https://en.wikipedia.org/wiki/Interval_union-split-find
+Summary: Adapted from English Wikipedia. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Article lead extracted as plain text; illustrations, references and quotations excluded.
+Date: 2026-08-03
+---
+In computer science, an interval union-split-find data structure is a data structure that stores a partition of the integer
+interval [1,n] into intervals. Equivalently, it stores a set of elements from [1,n] ("splitters"), which define the endpoints
+of the intervals; for example, if n=10 and the set of endpoints is {1,4,8} then the intervals are [1,3],[4,7] and [8,10]. The data structure provides the following operations:
+
+split(x) adds x as a splitter, thus splitting the interval containing it (if x has not already been a splitter)
+union(x) for merging two intervals by removing the splitter x
+find(x) for finding which interval x belongs to (returning the interval's endpoint).
+The problem is an instance of the dynamic predecessor problem, with a universe of size n.
+Using Van Emde Boas trees, the data structure can be implemented with O(log⁡log⁡n) time per operation, in O(n) space. A matching lower bound has been proved by Mehlhorn, Näher and Alt under the assumption of a pointer algorithm. Under the assumptions of the cell-probe model, Beame and Fich proved that a data structure that uses word size 2(log⁡n)1−Ω(1) must cost Ω(log⁡log⁡k/log⁡log⁡log⁡k) per operation, where k is the number of intervals.
+The Union-Split-Find problem is important for a number of applications, e.g. dynamic fractional cascading
+and computing shortest paths.

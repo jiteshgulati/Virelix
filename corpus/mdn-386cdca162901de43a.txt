@@ -1,0 +1,39 @@
+Title: File: File() constructor
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/File/File
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The File() constructor creates a new File
+object instance.
+
+Syntax
+
+Parameters
+
+- fileBits
+  - : An iterable
+    object such as an Array, having ArrayBuffers,
+    TypedArrays, DataViews, Blobs, strings,
+    or a mix of any of such elements, that will be put inside the File.
+    Note that strings here are encoded as UTF-8, unlike the usual JavaScript UTF-16 strings.
+- fileName
+  - : A string representing the file name or the path to the file.
+- options
+  - : An options object containing optional attributes for the file. Available options are
+    as follows:
+    - type
+      - : A string representing the MIME type of the
+        content that will be put into the file. Defaults to a value of "".
+    - endings
+      - : How to interpret newline characters (\n) within the contents, if
+        the data is text. The default value, transparent, copies newline
+        characters into the blob without changing them. To convert newlines to the host
+        system's native convention, specify the value native.
+    - lastModified
+      - : A number representing the number of milliseconds
+        between the Unix time epoch and when the file was last modified. Defaults to a
+        value of Date.now().
+
+Examples

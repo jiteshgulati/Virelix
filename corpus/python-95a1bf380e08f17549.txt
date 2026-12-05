@@ -1,0 +1,57 @@
+Title: sqlite3 — DB-API 2.0 interface for SQLite databases · How to use placeholders to bind values in SQL queries
+Author: Python Software Foundation and documentation contributors
+Category: Databases
+Tags: Databases, sqlite3, library
+Source: https://docs.python.org/3.11/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries
+Summary: Adapted from Python Software Foundation. PSF License Agreement (version 2) (https://docs.python.org/release/3.11.18/license.html). Rendered HTML converted to plain text, with navigation, quotations and cross-reference lists omitted; coherent sections selected.
+---
+SQL operations usually need to use values from Python variables. However,
+beware of using Python’s string operations to assemble queries, as they
+are vulnerable to SQL injection attacks. For example, an attacker can simply
+close the single quote and inject OR TRUE to select all rows:
+
+>>> # Never do this -- insecure!
+>>> symbol = input()
+' OR TRUE; --
+>>> sql = "SELECT * FROM stocks WHERE symbol = '%s'" % symbol
+>>> print(sql)
+SELECT * FROM stocks WHERE symbol = '' OR TRUE; --'
+>>> cur.execute(sql)
+
+Instead, use the DB-API’s parameter substitution. To insert a variable into a
+query string, use a placeholder in the string, and substitute the actual values
+into the query by providing them as a tuple of values to the second
+argument of the cursor’s execute() method.
+
+An SQL statement may use one of two kinds of placeholders:
+question marks (qmark style) or named placeholders (named style).
+For the qmark style, parameters must be a
+sequence whose length must match the number of placeholders,
+or a ProgrammingError is raised.
+For the named style, parameters should be
+an instance of a dict (or a subclass),
+which must contain keys for all named parameters;
+any extra items are ignored.
+Here’s an example of both styles:
+
+con = sqlite3.connect(":memory:")
+cur = con.execute("CREATE TABLE lang(name, first_appeared)")
+
+# This is the named style used with executemany():
+data = (
+    {"name": "C", "year": 1972},
+    {"name": "Fortran", "year": 1957},
+    {"name": "Python", "year": 1991},
+    {"name": "Go", "year": 2009},
+)
+cur.executemany("INSERT INTO lang VALUES(:name, :year)", data)
+
+# This is the qmark style used in a SELECT query:
+params = (1972,)
+cur.execute("SELECT * FROM lang WHERE first_appeared = ?", params)
+print(cur.fetchall())
+
+Note
+
+PEP 249 numeric placeholders are not supported.
+If used, they will be interpreted as named placeholders.

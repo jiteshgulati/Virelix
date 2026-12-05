@@ -1,0 +1,30 @@
+Title: FileSystemDirectoryEntry: createReader() method
+Author: Mozilla Contributors
+Category: Web Storage
+Tags: Web Storage, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/FileSystemDirectoryEntry/createReader
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The FileSystemDirectoryEntry interface's method
+createReader() returns a
+FileSystemDirectoryReader object which can be used to read the entries in
+the directory.
+
+Syntax
+
+Parameters
+
+None.
+
+Return value
+
+A FileSystemDirectoryReader object which can be used to read the
+directory's entries.
+
+Examples
+
+This example creates an async function called readDirectory(), which fetches all of
+the entries in the specified FileSystemDirectoryEntry and returns them in
+an array.
+
+This works by calling FileSystemDirectoryReader.readEntries repetitively to get all the entries in the directory, concatenating each batch to the array. When it returns an empty array, all entries have been read, and the loop ends.

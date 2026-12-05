@@ -1,0 +1,24 @@
+Title: URL Fragment Text Directives
+Author: Mozilla Contributors
+Category: Web APIs
+Tags: Web APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/URL_Fragment_Text_Directives
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The URL fragment text directives API allows web apps to interact with _text fragments_ in the URL. Text fragments allow linking directly to a specific portion of text in a web document, without requiring the author to annotate it with an ID, using a particular syntax in the URL fragment.
+
+Interfaces
+
+- FragmentDirective
+  - : A (currently) empty object.
+    The existence of an object of this type in document.fragmentDirective is used for feature detection.
+
+Extensions to other interfaces
+
+- Document.fragmentDirective
+  - : A property that returns a FragmentDirective object for the current document. Currently only used for feature detection.
+
+CSS selectors
+
+- ::target-text
+  - : Represents the text that has been scrolled to. It allows authors to choose how to highlight that section of text.

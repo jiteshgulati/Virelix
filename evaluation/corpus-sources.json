@@ -1,0 +1,63 @@
+{
+  "mdn": {
+    "organization": "MDN Web Docs",
+    "author": "Mozilla Contributors",
+    "revision": "72ea5f75d04d20444bad826d267ee21ff1d39a22",
+    "archive": "https://codeload.github.com/mdn/content/tar.gz/72ea5f75d04d20444bad826d267ee21ff1d39a22",
+    "sha256": "dc42ea53b0a5f44351b6b932c6e7139be4fc17ba19c01f16b5505f9ae8bef859",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "policy": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+    "archive_cache": "mdn.tgz",
+    "target": 560
+  },
+  "python": {
+    "organization": "Python Software Foundation",
+    "author": "Python Software Foundation and documentation contributors",
+    "revision": "3.11.18",
+    "archive": "https://docs.python.org/3.11/archives/python-3.11.18-docs-html.zip",
+    "sha256": "0a113caaa03d6d1cc72bc86135875cc574e73733c622bd045f0f0b2c294d3fae",
+    "license": "PSF License Agreement (version 2)",
+    "license_url": "https://docs.python.org/release/3.11.18/license.html",
+    "policy": "https://docs.python.org/3.11/license.html",
+    "archive_cache": "python.zip",
+    "target": 330
+  },
+  "wikipedia": {
+    "organization": "English Wikipedia",
+    "author": "Wikipedia contributors",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "policy": "https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content",
+    "api": "https://en.wikipedia.org/w/api.php",
+    "user_agent": "VirelixCorpusBot/1.0 (https://github.com/jiteshgulati/Virelix)",
+    "target": 578,
+    "topics": {
+      "Algorithms": ["Search algorithms", "Sorting algorithms", "Graph algorithms", "Dynamic programming", "Randomized algorithms", "Numerical algorithms", "Optimization algorithms", "Combinatorial algorithms"],
+      "Data Structures": ["Data structures", "Trees (data structures)", "Hashing", "Arrays", "Abstract data types", "Probabilistic data structures"],
+      "Databases": ["Database management systems", "Database theory", "Relational model", "Database indexes", "Transaction processing", "SQL", "NoSQL"],
+      "Operating Systems": ["Operating system technology", "Operating system kernels", "Process (computing)", "Memory management", "File systems", "Unix"],
+      "Computer Networks": ["Network protocols", "Computer networking", "Network architecture", "Internet protocols", "Routing", "Bandwidth"],
+      "Information Retrieval": ["Information retrieval", "Information science", "Search engine technology", "Information retrieval techniques", "Natural language processing", "Recommender systems"],
+      "Distributed Systems": ["Distributed computing", "Distributed algorithms", "Concurrency (computer science)", "Distributed data storage", "Consensus algorithms"],
+      "Cloud Computing": ["Cloud computing", "Cloud infrastructure", "Cloud platforms", "Virtualization", "Operating-system-level virtualization"],
+      "Software Engineering": ["Software engineering", "Software design", "Software testing", "Software development process", "Version control", "Requirements engineering"],
+      "Security": ["Computer access control", "Computer security models", "Authentication methods", "Data security", "Privacy", "Cryptographic protocols"],
+      "Artificial Intelligence": ["Artificial intelligence", "Knowledge representation", "Automated reasoning", "Intelligent agents", "Planning and scheduling", "Constraint programming"],
+      "Machine Learning": ["Machine learning", "Machine learning algorithms", "Classification algorithms", "Statistical classification", "Artificial neural networks", "Dimensionality reduction"],
+      "Computer Architecture": ["Computer architecture", "Microprocessors", "Instruction processing", "Parallel computing", "Memory hierarchy", "Computer hardware"],
+      "Accessibility and HCI": ["Human–computer interaction", "Accessibility", "Usability", "User interfaces", "Interaction design", "Assistive technology"],
+      "Programming Languages": ["Programming language concepts", "Programming paradigms", "Type theory", "Compiler construction", "Functional programming", "Object-oriented programming"]
+    },
+    "extra_titles": {
+      "Information Retrieval": ["Inverted index", "Search engine", "Search engine indexing", "Query expansion", "Positional index", "Document retrieval", "Full-text search"],
+      "Algorithms": ["Binary search algorithm", "Merge sort", "Quicksort", "Dijkstra's algorithm", "A* search algorithm"],
+      "Databases": ["Database transaction", "ACID", "SQL", "Null (SQL)", "Database normalization", "Relational database"],
+      "Operating Systems": ["Process (computing)", "Thread (computing)", "Virtual memory", "Operating system"],
+      "Cloud Computing": ["Cloud computing", "Infrastructure as a service", "Platform as a service", "Serverless computing", "Containerization (computing)", "Edge computing"],
+      "Web APIs": ["Application programming interface", "REST", "HTTP", "Web API", "HTTP caching"],
+      "Machine Learning": ["Statistical classification", "Supervised learning", "Decision tree learning", "Logistic regression"],
+      "Accessibility and HCI": ["Web accessibility", "Screen reader", "Human–computer interaction", "Accessible Rich Internet Applications"]
+    }
+  }
+}

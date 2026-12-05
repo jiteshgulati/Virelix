@@ -1,0 +1,62 @@
+Title: List of default Accept values
+Author: Mozilla Contributors
+Category: HTTP
+Tags: HTTP, http
+Source: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation/List_of_default_Accept_values
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+This article documents the default values for the HTTP Accept header for specific inputs and browser versions.
+
+Default values
+
+These are the values sent when the context doesn't give better information.
+Note that all browsers add the */* MIME Type to cover all cases.
+This is typically used for requests initiated via the address bar of a browser, or via an HTML a element.
+
+\[1] The value can be set to an arbitrary string using the network.http.accept preference (about:config).
+
+\[2] The value can be set to an arbitrary string using the network.http.accept.default preference (about:config).
+
+\[3] This is an improvement over earlier Accept headers as it no longer ranks image/png above text/html.
+
+\[4] Rechecked and added values for Safari 13.1 to 18.1 and Chrome 131. Values may have changed before specified versions.
+
+Values for an image
+
+When requesting an image, like through an HTML img element, user-agent often sets a specific list of media types to be welcomed.
+
+\[1] The value can be set to an arbitrary string using the image.http.accept parameter (_source_).
+
+\[2] Safari includes some image types only when the operating system supports them:
+
+- image/webp on macOS 11 and later, and iOS 14 and later.
+- image/avif on macOS 13 and later, and iOS 16 and later. Safari 16.4 and later also include it on macOS 11 and 12.
+- image/jxl on macOS 14 and later, and iOS 17 and later.
+
+On older systems, Safari sends the same value without those types.
+In Lockdown Mode, an optional high-security setting on Apple devices, Safari 26 and later send image/webp,video/*;q=0.8,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5 for images requested over HTTPS.
+Other browsers on iOS, such as Chrome and Firefox, use WebKit, so they send the same values as Safari.
+
+\[3] Chrome on Android has sent image/avif since Chrome 89. Chrome 85 to 88 on Android sends the string without image/avif.
+
+Values for a video
+
+When a video is requested, via the video HTML element, most browsers use specific values.
+
+Values for audio resources
+
+When an audio file is requested, like via the audio HTML element, most browsers use specific values.
+
+\[1] See bug 489071.
+
+Values for scripts
+
+When a script is requested, like via the script HTML element, some browsers use specific values.
+
+\[1] See bug 170789.
+
+Values for a CSS stylesheet
+
+When a CSS stylesheet is requested, via the <link rel="stylesheet"> HTML element, most browsers use specific values.
+
+\[1] See bug 170789.

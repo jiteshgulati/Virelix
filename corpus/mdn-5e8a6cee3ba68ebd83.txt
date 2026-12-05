@@ -1,0 +1,21 @@
+Title: RTCEncodedAudioFrame: data property
+Author: Mozilla Contributors
+Category: Browser Media APIs
+Tags: Browser Media APIs, api
+Source: https://developer.mozilla.org/en-US/docs/Web/API/RTCEncodedAudioFrame/data
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The data property of the RTCEncodedAudioFrame interface returns a buffer containing the data for an encoded frame.
+
+Value
+
+An ArrayBuffer.
+
+Examples
+
+This example WebRTC encoded transform shows how you might get the frame data in a TransformStream transform() function modify the bits.
+
+The transform() function constructs a DataView on the buffer in the frame data property, and also creates a view on a new ArrayBuffer.
+It then writes the negated bytes in the original data to the new buffer, assigns the buffer to the encoded frame data property, and enqueues the modified frame on the stream.
+
+Note that the surrounding code shown here is described in Using WebRTC Encoded Transforms.

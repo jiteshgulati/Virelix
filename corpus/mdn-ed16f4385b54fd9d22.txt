@@ -1,0 +1,18 @@
+Title: `for` HTML attribute
+Author: Mozilla Contributors
+Category: HTML
+Tags: HTML, html
+Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/for
+Summary: Adapted from MDN Web Docs. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markdown converted to plain text; macros, media, quotations, code blocks and related links removed.
+---
+The for attribute is an allowed attribute for label and output. When used on a <label> element it indicates the form element that this label describes. When used on an <output> element it allows for an explicit relationship between the elements that represent values which are used in the output.
+
+Usage notes
+
+When used as an attribute of <label>, the for attribute has a value which is the id of the form element it relates to.
+
+When used as an attribute of <output>, the for attribute has a value which is a space separated list of the id values of the elements which are used to create the output.
+
+Examples
+
+See examples of usage on the element pages for label and output.
